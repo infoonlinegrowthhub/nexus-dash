@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configure Indian & International Payment Gateways (Razorpay, Cashfree, PhonePe, Paytm, COD, Stripe, PayPal) with INR default.">
+    <title>Payment Gateways - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+        <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-wrapper">
+                    <div class="brand-badge">N</div>
+                    <div class="brand-details">
+                        <span class="brand-title site-brand-title">Nexus Dash</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
+                    <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+            <nav class="sidebar-content" id="sidebar-nav-container" aria-label="Sidebar Menu"></nav>
+            <div class="sidebar-footer">
+                <a href="profile.html" class="sidebar-user-tile">
+                    <div class="sidebar-user-avatar user-initials">AU</div>
+                    <div class="sidebar-user-details">
+                        <p class="sidebar-user-name" id="sidebar-user-name">Admin User</p>
+                        <p class="sidebar-user-role" id="sidebar-user-role">Super Admin</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle-btn" id="mobile-menu-open-btn" aria-label="Open sidebar">
+                        <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search Indian &amp; Global gateways..." aria-label="Global search">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-pill"><span class="status-dot"></span><span id="topbar-status-text">System healthy</span></span>
+                    <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
+                        <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                        <span class="btn-badge"></span>
+                    </a>
+                    <a href="seo-settings.html" class="icon-btn topbar-help-btn" aria-label="SEO and GEO Hub">
+                        <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <div class="user-menu-wrapper">
+                        <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
+                            <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Super Admin</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <p class="dropdown-header-name" id="dropdown-user-name">Admin User</p>
+                                <p class="dropdown-header-email" id="dropdown-user-email">admin@nexusdash.in</p>
+                            </div>
+                            <a href="profile.html" class="dropdown-item"><i data-lucide="user" class="dropdown-icon"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i data-lucide="settings" class="dropdown-icon"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item text-danger"><i data-lucide="log-out" class="dropdown-icon"></i> Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <section class="page-header" aria-label="Payment Gateways Header">
+                    <div>
+                        <h1 class="page-header-title">Indian &amp; International Payment Gateways</h1>
+                        <p class="page-header-subtitle">UPI Intent, RuPay, NetBanking, COD, Cards, Live/Sandbox API keys &amp; INR (â‚¹) default currency setup</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn-primary" id="btn-open-new-pg">
+                            <i data-lucide="plus" style="width: 15px;"></i>
+                            <span>Add Gateway</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- CURRENCY & REGION FILTER TOOLBAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Currency & Gateway Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="pg-search-input" class="table-search-input" placeholder="Search Razorpay, Cashfree, Stripe, UPI..." aria-label="Filter payment gateways">
+                            </div>
+                            <select id="pg-region-filter" class="form-select" aria-label="Filter by region">
+                                <option value="all">All Regions (India &amp; Global)</option>
+                                <option value="India">India Gateways (INR â‚¹)</option>
+                                <option value="International">International Gateways</option>
+                            </select>
+                            <select id="default-currency-select" class="form-select" aria-label="Default store currency">
+                                <option value="INR">Default Currency: INR (â‚¹)</option>
+                                <option value="USD">Default Currency: USD ($)</option>
+                                <option value="EUR">Default Currency: EUR (â‚¬)</option>
+                                <option value="GBP">Default Currency: GBP (Â£)</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="entity-grid" id="gateways-grid-container" aria-label="Payment Gateway Cards"></section>
+            </main>
+
+            <footer class="app-footer">
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div class="footer-links">
+                    <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855" target="_blank" rel="noopener">+91 9032666855</a></span>
+                    &bull;
+                    <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">onlinegrowthhub.in</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- CONFIGURE / ADD GATEWAY MODAL -->
+    <div class="modal-overlay" id="modal-gateway" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 580px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="pg-modal-title">Configure Payment Gateway</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="gateway-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="pg-name" class="form-label">Gateway Name</label>
+                            <input type="text" id="pg-name" class="form-input" placeholder="e.g. CCAvenue" required minlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="pg-region" class="form-label">Region</label>
+                            <select id="pg-region" class="form-select-ctrl">
+                                <option value="India">India (UPI / RuPay / Cards)</option>
+                                <option value="International">International</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="pg-mode" class="form-label">Environment Mode</label>
+                            <select id="pg-mode" class="form-select-ctrl">
+                                <option value="Live">Live Production</option>
+                                <option value="Sandbox">Sandbox / Test</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pg-fee" class="form-label">MDR / Fee Label</label>
+                            <input type="text" id="pg-fee" class="form-input" value="2.0% + GST">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="pg-key" class="form-label">Merchant Key / Publishable Key ID</label>
+                        <input type="text" id="pg-key" class="form-input" required>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="pg-methods" class="form-label">Enabled Payment Methods</label>
+                        <input type="text" id="pg-methods" class="form-input" value="UPI, Cards, NetBanking" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary">Save Gateway Credentials</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="config/site.js"></script>
+    <script src="data/mock.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const gateways = NexusStore.load("payment_gateways", MockPaymentGatewaysData);
+            const grid = document.getElementById("gateways-grid-container");
+            const searchInput = document.getElementById("pg-search-input");
+            const regionFilter = document.getElementById("pg-region-filter");
+            const curSelect = document.getElementById("default-currency-select");
+            let editingPgId = null;
+
+            curSelect.value = SiteConfig.currency || "INR";
+            curSelect.addEventListener("change", (e) => {
+                const currency = e.target.value;
+                SiteConfig.currency = currency;
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.currency = currency;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                showToast(`Default checkout & reporting currency set to ${currency}`, "success");
+            });
+
+            function renderGateways() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const reg = regionFilter?.value || "all";
+                grid.innerHTML = gateways.filter(g => {
+                    if (reg !== "all" && g.region !== reg) return false;
+                    if (q && !(`${g.name} ${g.methods} ${g.region}`.toLowerCase().includes(q))) return false;
+                    return true;
+                }).map(g => `
+                    <div class="entity-card">
+                        <div class="entity-card-header">
+                            <div class="entity-card-head-left">
+                                <div class="entity-card-icon ${g.region === 'India' ? 'tone-teal' : 'tone-info'}">
+                                    <i data-lucide="${g.region === 'India' ? 'indian-rupee' : 'globe'}" style="width: 17px; height: 17px;"></i>
+                                </div>
+                                <div class="entity-card-title-group">
+                                    <h3 class="entity-card-title">${g.name}</h3>
+                                    <p class="entity-card-subtitle">${g.region} &bull; ${g.currencies}</p>
+                                </div>
+                            </div>
+                            <label class="switch-toggle" aria-label="Toggle gateway">
+                                <input type="checkbox" class="switch-input" ${g.active ? 'checked' : ''} onchange="toggleGateway('${g.id}', this.checked)">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <p class="entity-card-desc">${g.description}</p>
+                        <div class="entity-meta-grid">
+                            <div class="entity-meta-item">
+                                <span class="entity-meta-label">MDR / Fee</span>
+                                <span class="entity-meta-value">${g.fee}</span>
+                            </div>
+                            <div class="entity-meta-item">
+                                <span class="entity-meta-label">Environment</span>
+                                <span class="entity-meta-value">${g.mode}</span>
+                            </div>
+                        </div>
+                        <div class="entity-card-footer">
+                            <span class="badge ${g.active ? 'badge-success' : 'badge-warning'}">${g.active ? 'Active' : 'Disabled'}</span>
+                            <div class="action-btn-group">
+                                <button type="button" class="action-btn action-view" title="Inspect gateway" onclick="viewGateway('${g.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                <button type="button" class="action-btn action-edit" title="Configure keys" onclick="editGateway('${g.id}')"><i data-lucide="settings" style="width: 14px; height: 14px;"></i></button>
+                                <button type="button" class="action-btn action-delete" title="Remove gateway" onclick="deleteGateway('${g.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("") || `<div class="card-panel" style="grid-column:1/-1; text-align:center; color:var(--color-text-subtle);">No matching payment gateways found.</div>`;
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            window.toggleGateway = (id, checked) => {
+                const g = gateways.find(x => x.id === id);
+                if (!g) return;
+                g.active = checked;
+                NexusStore.save("payment_gateways", gateways);
+                renderGateways();
+                showToast(`${g.name} ${checked ? "enabled" : "disabled"}`, "info");
+            };
+
+            window.viewGateway = (id) => {
+                const g = gateways.find(x => x.id === id);
+                if (!g) return;
+                openDetailModal({
+                    title: g.name,
+                    subtitle: `${g.region} Gateway â€¢ ${g.id}`,
+                    badge: g.mode,
+                    badgeClass: g.mode === "Live" ? "badge-success" : "badge-warning",
+                    fields: [
+                        { label: "Methods", value: g.methods },
+                        { label: "Currencies", value: g.currencies },
+                        { label: "Merchant / Key ID", value: g.keyId },
+                        { label: "Transaction Fee", value: g.fee }
+                    ],
+                    htmlContent: `<p>${g.description}</p>`
+                });
+            };
+
+            window.editGateway = (id) => {
+                const g = gateways.find(x => x.id === id);
+                if (!g) return;
+                editingPgId = id;
+                document.getElementById("pg-modal-title").textContent = `Configure ${g.name}`;
+                document.getElementById("pg-name").value = g.name;
+                document.getElementById("pg-region").value = g.region;
+                document.getElementById("pg-mode").value = g.mode;
+                document.getElementById("pg-fee").value = g.fee;
+                document.getElementById("pg-key").value = g.keyId;
+                document.getElementById("pg-methods").value = g.methods;
+                openModal("modal-gateway");
+            };
+
+            window.deleteGateway = (id) => {
+                const idx = gateways.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                confirmAction("Remove Gateway", `Remove ${gateways[idx].name}?`, () => {
+                    gateways.splice(idx, 1);
+                    NexusStore.save("payment_gateways", gateways);
+                    renderGateways();
+                    showToast("Payment gateway removed", "success");
+                });
+            };
+
+            document.getElementById("btn-open-new-pg").addEventListener("click", () => {
+                editingPgId = null;
+                document.getElementById("pg-modal-title").textContent = "Add Custom Payment Gateway";
+                document.getElementById("gateway-form").reset();
+                openModal("modal-gateway");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderGateways);
+            if (regionFilter) regionFilter.addEventListener("change", renderGateways);
+            renderGateways();
+
+            setupFormValidation("#gateway-form", (form) => {
+                const name = document.getElementById("pg-name").value.trim();
+                const region = document.getElementById("pg-region").value;
+                const mode = document.getElementById("pg-mode").value;
+                const fee = document.getElementById("pg-fee").value.trim();
+                const keyId = document.getElementById("pg-key").value.trim();
+                const methods = document.getElementById("pg-methods").value.trim();
+
+                if (editingPgId) {
+                    const ex = gateways.find(x => x.id === editingPgId);
+                    if (ex) Object.assign(ex, { name, region, mode, fee, keyId, methods });
+                    showToast(`Saved credentials for ${name}`, "success");
+                } else {
+                    gateways.unshift({
+                        id: "PG-" + Math.floor(10 + Math.random() * 90),
+                        name, region, methods, currencies: region === "India" ? "INR (â‚¹)" : "USD, EUR, INR",
+                        fee, mode, keyId, active: true, description: `Configured ${region} payment gateway supporting ${methods}.`
+                    });
+                    showToast(`Added ${name}`, "success");
+                }
+                editingPgId = null;
+                NexusStore.save("payment_gateways", gateways);
+                renderGateways();
+                closeModal("modal-gateway");
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nexus Dash - Team Members & Permissions">
-    <title>Team - Nexus Dash</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>Team - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -23,7 +27,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Admin Console</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -141,7 +145,7 @@
             </main>
 
             <footer class="app-footer">
-                <div>NexusDash v1.0.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
                 <div class="footer-links">
                     <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855?text=Hi%20Online%20Growth%20Hub,%20I%20am%20interested%20in%20custom%20software%20and%20web%20development." target="_blank" rel="noopener">+91 9032666855</a></span>
                     &bull;
@@ -213,7 +217,7 @@
 
                     html += `
                         <tr>
-                            <td>
+                            <td data-label="Member">
                                 <div style="display: flex; align-items: center; gap: 10px;">
                                     <div class="avatar-badge-sm">${m.avatar}</div>
                                     <div>
@@ -222,7 +226,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td data-label="Role">
                                 <select class="form-select" aria-label="Change role for ${m.name}" onchange="changeMemberRole('${m.id}', this.value)">
                                     <option value="Super Admin" ${m.role === 'Super Admin' ? 'selected' : ''}>Super Admin</option>
                                     <option value="Manager" ${m.role === 'Manager' ? 'selected' : ''}>Manager</option>
@@ -232,9 +236,9 @@
                                     <option value="Viewer" ${m.role === 'Viewer' ? 'selected' : ''}>Viewer</option>
                                 </select>
                             </td>
-                            <td><span class="badge badge-success">${m.status}</span></td>
-                            <td style="color: var(--color-text-muted);">${m.lastActive}</td>
-                            <td style="text-align: right;">
+                            <td data-label="Status" class="cell-nowrap"><span class="badge badge-success">${m.status}</span></td>
+                            <td data-label="Last Active" class="cell-nowrap" style="color: var(--color-text-muted);">${m.lastActive}</td>
+                            <td data-label="Actions" class="cell-nowrap" style="text-align: right;">
                                 <div class="action-btn-group" style="justify-content: flex-end;">
                                     <button type="button" class="action-btn action-view" title="View member" onclick="viewTeamMember('${m.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
                                     <button type="button" class="action-btn action-edit" title="Edit member" onclick="editTeamMember('${m.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
@@ -260,7 +264,7 @@
                 if (!m) return;
                 openDetailModal({
                     title: m.name,
-                    subtitle: `${m.role} • ${m.id}`,
+                    subtitle: `${m.role} â€¢ ${m.id}`,
                     badge: m.status,
                     badgeClass: "badge-success",
                     fields: [

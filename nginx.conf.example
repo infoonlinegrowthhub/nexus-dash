@@ -1,0 +1,42 @@
+# Nexus Dash - Production Nginx Server Configuration Example
+server {
+    listen 80;
+    server_name nexusdash.in www.nexusdash.in;
+    return 301 https://nexusdash.in$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name www.nexusdash.in;
+    return 301 https://nexusdash.in$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name nexusdash.in;
+    root /var/www/nexus-dash;
+    index index.html;
+
+    autoindex off;
+    error_page 404 /404.html;
+    error_page 410 /410.html;
+
+    # RFC 8288 llms.txt discovery header
+    add_header Link '</llms.txt>; rel="alternate"; type="text/plain"' always;
+
+    # CORS on Google-standard 48px-multiple favicons
+    location ~* ^/assets/images/favicon.*\.(svg|png|ico)$ {
+        add_header Access-Control-Allow-Origin "*" always;
+    }
+
+    # Block .env, .git, and sensitive config files
+    location ~ /\.(env|git) {
+        deny all;
+        return 403;
+    }
+
+    # Permanently Removed Routes -> HTTP 410 Gone
+    location ~ ^/(old-promo-2024|legacy-checkout\.php|spam-catalog-export) {
+        return 410;
+    }
+}

@@ -60,14 +60,18 @@ Use this specification whenever customizing colors, spacing, typography, charts,
 | **Base (`320px–340px`)** | Slide-in drawer `.sidebar`, single-column `.kpi-grid` / `.kpi-grid-4` / `.kpi-grid-3`, `.form-grid-2`, `.entity-grid`, `.kanban-board`, `.profile-grid`, `.settings-grid-2`, `.notification-grid`, `.messages-layout` mobile list-or-thread toggle. |
 | **`>= 341px` (Phones e.g. `360px`)** | `.kpi-grid`, `.kpi-grid-4`, `.quick-actions-grid` -> `2` columns (`repeat(2, minmax(0, 1fr))`). |
 | **`>= 480px` (Large Phones)** | `.profile-header` switches horizontal, `.detail-list` switches to `2` columns, container padding expands. |
-| **`>= 640px` (Phablet / Tablet)** | `.topbar-search` & `.user-info` shown, `.page-header` & `.table-toolbar` & `.app-footer` go horizontal, `.form-grid-2`, `.entity-grid`, `.products-grid`, `.template-pages-grid` -> `2` columns. |
-| **`>= 768px` (Tablet)** | `.status-pill` shown, `.kpi-grid` & `.kpi-grid-3` & `.quick-actions-grid` -> `3` columns, `.kanban-board` -> `2` columns. |
-| **`>= 1024px` (Small Laptop / Desktop)** | Persistent sidebar (`226px`), `.charts-grid` (`1.65fr / 1fr`), `.charts-grid-2x2` (`2×2`), `.kpi-grid-4` (`4` cols), `.entity-grid` / `.products-grid` / `.kanban-board` -> `3` columns, `.profile-grid` / `.settings-grid-2` / `.notification-grid` -> `2` columns, `.messages-layout` -> side-by-side (`300px / 1fr`). |
+| **`>= 640px` (Phablet / Tablet)** | `.topbar-search` & `.user-info` shown, `.page-header`, `.table-toolbar`, `.table-toolbar .form-select` (`width: auto` inline filter row) & `.app-footer` go horizontal, `.form-grid-2`, `.entity-grid`, `.products-grid`, `.template-pages-grid` -> `2` columns. |
+| **`< 768px` Mobile Table Cards** | Tables using `td[data-label]` automatically switch rows into stacked mobile key-value cards via `:has(td[data-label])` with right-aligned `.action-btn-group` — eliminating clipped table columns on `360px` viewports. |
+| **`>= 768px` (Tablet)** | `.status-pill` shown, `.kpi-grid` & `.kpi-grid-3` & `.quick-actions-grid` -> `3` columns, `.kanban-board` -> `2` columns, `.cell-nowrap` enforces single-line IDs/dates/INR amounts. |
+| **`>= 1024px` (Small Laptop / Desktop)** | Persistent sidebar (`226px`), `.charts-grid` (`1.65fr / 1fr`), `.charts-grid-2x2` (`2×2`), `.kpi-grid-4` (`4` cols), `.entity-grid` / `.products-grid` / `.kanban-board` -> `3` columns, `.profile-grid` / `.settings-grid-2` / `.notification-grid` -> `2` columns, `.full-editor-grid` (`1fr 340px` w/ `.editor-sidebar-sticky`), `.messages-layout` -> side-by-side (`300px / 1fr`). |
 | **`>= 1200px` (Laptops `1366×768`)** | `.kpi-grid` -> **ALL `6` KPI cards on ONE single row** (`repeat(6, minmax(0, 1fr))`) with compact typography & trend pills. |
 | **`>= 1440px` (Widescreen)** | `--sidebar-width` expands to `240px`, generous card padding & larger KPI display numerals (`1.4rem`). |
 
-### Zero-Overflow Rule
-Every flex or grid container holding tables or `<canvas>` charts MUST maintain `min-width: 0; max-width: 100%;` and grid tracks MUST use `minmax(0, ...)` or `minmax(min(100%, <min>), 1fr)`. Never use bare `1fr` or fixed pixel widths on grid/flex panels.
+### Zero-Overflow & Core Web Vitals Rules
+- Every flex or grid container holding tables or `<canvas>` charts MUST maintain `min-width: 0; max-width: 100%;` and grid tracks MUST use `minmax(0, ...)` or `minmax(min(100%, <min>), 1fr)`. Never use bare `1fr` or fixed pixel widths on grid/flex panels.
+- **LCP & Zero CLS (`0.000`)**: Animate only `transform: translate3d(...)` and `opacity` (e.g., `.toast-item`, `.toast-fade-out`); pre-declare `width`/`height` + `fetchpriority="high"` on primary hero images; set `contain: layout paint; will-change: transform;` on `.toast-container` and `.auth-theme-toggle`.
+- **Single-Icon Theme & Notification Badges**: `.theme-icon` uses a single visible `<i data-lucide>` swapped via `setTheme()`. `.btn-badge` inside `.icon-btn` MUST remain strictly positioned top-right as a dot — never grouped with `.sidebar-badge` pill padding.
+- **Print Styling**: `@media print` hides `.sidebar`, `.topbar`, `.page-header`, and modal chrome so `.print-invoice-sheet` prints crisp A4 GST invoices and `4×6` barcode courier labels directly.
 
 ---
 

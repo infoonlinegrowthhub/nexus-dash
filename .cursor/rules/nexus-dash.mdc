@@ -12,7 +12,7 @@ Always follow `.agents/skills/nexus-dash-ui/SKILL.md` and its references:
 - `.agents/skills/nexus-dash-ui/references/framework-guides.md`
 
 Non-negotiable requirements:
-1. Keep `css/styles.css` intact and load `Plus Jakarta Sans` + `Inter` Google Fonts with the early `data-theme` inline script in `<head>`.
+1. Keep `css/styles.css` intact and load `Plus Jakarta Sans` + `Inter` Google Fonts, `<link rel="preload" as="style" href="css/styles.css">`, 48px-multiple favicons, pinned `cdnjs.cloudflare.com` CDNs (zero `@latest`), and `try/catch`-guarded early `data-theme` inline script in `<head>`.
 2. Never add Bootstrap CSS or conflicting global Tailwind resets on top of `css/styles.css`.
-3. Preserve `.app-container` -> `.sidebar` + `.main-wrapper` -> `.topbar` + `.content-container` + `.app-footer`.
-4. Wrap all `.data-table` elements inside `.table-responsive-wrapper`, use `.form-grid-2` for two-column forms, keep 6 KPI cards in one row on `>= 1200px`, use `.entity-card` + `.action-btn-group` (`action-view`, `action-edit`, `action-delete`) + `.profile-grid` / `.settings-grid-2`, and ensure zero horizontal overflow on 360px mobile, 768px tablet, 1366px laptop, and 1440px+ desktop.
+3. Preserve `.app-container` -> `.sidebar` + `.main-wrapper` -> `.topbar` + `.content-container` + `.app-footer`, and use `.full-editor-grid` + `.editor-sidebar-sticky` for Product/Blog Studios.
+4. Wrap all `.data-table` elements inside `.table-responsive-wrapper` with `td[data-label]` mobile stacked cards + `.cell-nowrap` desktop columns, default currency to **INR (`₹`)**, enforce dynamic JSON-LD `@graph` + `llms.txt` + `robots.txt` + `410 Gone`, use `.form-grid-2` for two-column forms, keep 6 KPI cards in one row on `>= 1200px`, use `.entity-card` + `.action-btn-group` (`action-view`, `action-edit`, `action-delete`) + `.profile-grid` / `.settings-grid-2`, and ensure zero horizontal overflow on 360px mobile, 768px tablet, 1366px laptop, and 1440px+ desktop.

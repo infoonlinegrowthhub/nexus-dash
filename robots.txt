@@ -1,0 +1,28 @@
+# Nexus Dash - Robots & Verified AI Crawler Policy
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /.env
+Disallow: /.git/
+
+# AI Search & Generative Engine Discovery
+Llms-txt: https://nexusdash.in/llms.txt
+Sitemap: https://nexusdash.in/sitemap.xml

@@ -313,7 +313,7 @@ function initAnalyticsCharts(periodKey = "this-year") {
             data: {
                 labels: aData.revenueByChannel.labels,
                 datasets: [{
-                    label: "Gross Revenue ($)",
+                    label: "Gross Revenue (₹ INR)",
                     data: aData.revenueByChannel.values,
                     backgroundColor: ["#10b981", "#3b82f6", "#6366f1", "#f59e0b", "#ec4899"],
                     borderRadius: 6

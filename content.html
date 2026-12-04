@@ -4,18 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nexus Dash - Content Management & Post Editor">
-    <title>Content - Nexus Dash</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>Content - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
     
     <!-- Quill.js CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.2/quill.snow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.2/quill.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -27,7 +31,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Admin Console</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -102,10 +106,14 @@
                         <p class="page-header-subtitle">Manage articles, product updates, and documentation posts</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" id="btn-open-create-post">
+                        <a href="categories.html" class="btn-secondary">
+                            <i data-lucide="folder-tree" style="width: 15px;"></i>
+                            <span>Blog Categories</span>
+                        </a>
+                        <a href="post-editor.html" class="btn-primary">
                             <i data-lucide="plus" style="width: 15px;"></i>
-                            <span>Create Post</span>
-                        </button>
+                            <span>Write Blog Post</span>
+                        </a>
                     </div>
                 </section>
 
@@ -115,8 +123,11 @@
                         <div class="table-toolbar-left">
                             <div class="table-search-box">
                                 <i data-lucide="search" class="table-search-icon"></i>
-                                <input type="text" id="posts-search-input" class="table-search-input" placeholder="Search title, author, category..." aria-label="Filter posts">
+                                <input type="text" id="posts-search-input" class="table-search-input" placeholder="Search title, author, tags..." aria-label="Filter posts">
                             </div>
+                            <select id="posts-cat-filter" class="form-select" aria-label="Filter posts by category">
+                                <option value="all">All Categories</option>
+                            </select>
                             <select id="posts-status-filter" class="form-select" aria-label="Filter posts by status">
                                 <option value="all">All Statuses</option>
                                 <option value="Published">Published</option>
@@ -145,7 +156,7 @@
             </main>
 
             <footer class="app-footer">
-                <div>NexusDash v1.0.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
                 <div class="footer-links">
                     <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855?text=Hi%20Online%20Growth%20Hub,%20I%20am%20interested%20in%20custom%20software%20and%20web%20development." target="_blank" rel="noopener">+91 9032666855</a></span>
                     &bull;
@@ -155,101 +166,56 @@
         </div>
     </div>
 
-    <!-- POST EDITOR MODAL (QUILL.JS) -->
-    <div class="modal-overlay" id="modal-post-editor" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="modal-dialog" style="max-width: 760px;">
-            <div class="modal-header">
-                <h3 class="modal-title" id="post-editor-modal-title">New Post</h3>
-                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
-            </div>
-            <form id="post-editor-form" novalidate>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="post-title" class="form-label">Post Title</label>
-                        <input type="text" id="post-title" class="form-input" placeholder="e.g. Q4 Platform Release Notes" required minlength="4">
-                    </div>
-
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label for="post-category" class="form-label">Category</label>
-                            <select id="post-category" class="form-select-ctrl">
-                                <option value="Announcements">Announcements</option>
-                                <option value="Engineering">Engineering</option>
-                                <option value="Architecture">Architecture</option>
-                                <option value="DevOps">DevOps</option>
-                                <option value="Design">Design</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="post-status" class="form-label">Status</label>
-                            <select id="post-status" class="form-select-ctrl">
-                                <option value="Published">Published</option>
-                                <option value="Draft">Draft</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Quill Rich Text Editor Container -->
-                    <div class="form-group">
-                        <label class="form-label">Post Body</label>
-                        <input type="hidden" id="post-body-hidden" name="post_body">
-                        <div id="content-quill-editor"></div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-                    <button type="submit" class="btn-primary" id="post-submit-btn">Save Post</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
     <script src="js/modals.js"></script>
-    <script src="js/forms.js"></script>
-    <script src="js/editor.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            const posts = NexusStore.load("posts", MockContentPostsData);
+            const blogCats = NexusStore.load("categories", MockCategoriesData).filter(c => c.type === "Blog");
             const tbody = document.getElementById("content-posts-tbody");
             const searchInput = document.getElementById("posts-search-input");
+            const catFilter = document.getElementById("posts-cat-filter");
             const statusFilter = document.getElementById("posts-status-filter");
-            let editingPostId = null;
 
-            const postEditor = initEditor("#content-quill-editor", {
-                placeholder: "Draft your post content, code blocks, lists, and headings...",
-                hiddenInputId: "post-body-hidden",
-                ariaLabel: "Post Body Content Editor"
-            });
+            if (catFilter) {
+                const knownCats = new Set(blogCats.map(c => c.name));
+                posts.forEach(p => { if (p.category) knownCats.add(p.category); });
+                catFilter.innerHTML = `<option value="all">All Categories</option>` + Array.from(knownCats).map(n => `<option value="${n}">${n}</option>`).join("");
+            }
 
             function renderPosts() {
                 const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+                const catVal = catFilter ? catFilter.value : "all";
                 const statusVal = statusFilter ? statusFilter.value : "all";
                 let html = "";
-                MockContentPostsData.forEach((post) => {
+
+                posts.forEach((post) => {
                     if (statusVal !== "all" && post.status !== statusVal) return;
-                    if (query && !(`${post.title} ${post.author} ${post.category}`.toLowerCase().includes(query))) return;
+                    if (catVal !== "all" && post.category !== catVal) return;
+                    if (query && !(`${post.title} ${post.author} ${post.category} ${post.tags || ""}`.toLowerCase().includes(query))) return;
+
                     const badgeClass = post.status === "Published" ? "badge-success" : "badge-warning";
                     html += `
                         <tr>
-                            <td style="font-weight: 600; color: var(--color-text-muted);">${post.id}</td>
-                            <td style="font-weight: 600;">${post.title}</td>
-                            <td>${post.author}</td>
-                            <td>${post.category}</td>
-                            <td><span class="badge ${badgeClass}">${post.status}</span></td>
-                            <td>${post.date}</td>
-                            <td>${post.views}</td>
-                            <td style="text-align: right;">
+                            <td data-label="ID" class="cell-nowrap" style="font-weight: 600; color: var(--color-text-muted);">${post.id}</td>
+                            <td data-label="Article Title" style="font-weight: 600;">${post.title}</td>
+                            <td data-label="Author" class="cell-nowrap">${post.author}</td>
+                            <td data-label="Category" class="cell-nowrap">${post.category}</td>
+                            <td data-label="Status" class="cell-nowrap"><span class="badge ${badgeClass}">${post.status}</span></td>
+                            <td data-label="Date" class="cell-nowrap">${post.date}</td>
+                            <td data-label="Views" class="cell-nowrap">${post.views}</td>
+                            <td data-label="Actions" class="cell-nowrap" style="text-align: right;">
                                 <div class="action-btn-group" style="justify-content: flex-end;">
-                                    <button type="button" class="action-btn action-view" title="Preview post" onclick="viewPost('${post.id}')">
+                                    <button type="button" class="action-btn action-view" title="Preview article" onclick="viewPost('${post.id}')">
                                         <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
                                     </button>
-                                    <button type="button" class="action-btn action-edit" title="Edit post" onclick="editPost('${post.id}')">
+                                    <a href="post-editor.html?id=${post.id}" class="action-btn action-edit" title="Edit in full-page Blog Studio">
                                         <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i>
-                                    </button>
+                                    </a>
                                     <button type="button" class="action-btn action-delete" title="Delete post" onclick="deletePost('${post.id}')">
                                         <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
                                     </button>
@@ -258,105 +224,49 @@
                         </tr>
                     `;
                 });
+
                 if (!html) {
-                    html = `<tr><td colspan="8" style="text-align: center; padding: 28px; color: var(--color-text-muted);">No matching posts found</td></tr>`;
+                    html = `<tr><td colspan="8" style="text-align: center; padding: 28px; color: var(--color-text-muted);">No matching blog posts found</td></tr>`;
                 }
                 if (tbody) tbody.innerHTML = html;
                 if (window.lucide) window.lucide.createIcons();
             }
 
             if (searchInput) searchInput.addEventListener("input", renderPosts);
+            if (catFilter) catFilter.addEventListener("change", renderPosts);
             if (statusFilter) statusFilter.addEventListener("change", renderPosts);
 
             renderPosts();
 
             window.viewPost = function(id) {
-                const post = MockContentPostsData.find(p => p.id === id);
+                const post = posts.find(p => p.id === id);
                 if (!post) return;
                 openDetailModal({
                     title: post.title,
-                    subtitle: `${post.author} • ${post.date}`,
+                    subtitle: `${post.author} â€¢ ${post.date} â€¢ /blog/${post.slug || post.id}`,
                     badge: post.status,
                     badgeClass: post.status === "Published" ? "badge-success" : "badge-warning",
                     fields: [
                         { label: "Category", value: post.category },
-                        { label: "Total Views", value: post.views }
+                        { label: "Tags", value: post.tags || "General" },
+                        { label: "Reading Time", value: post.readingTime || "5 min" },
+                        { label: "Views", value: post.views }
                     ],
                     htmlContent: post.body
                 });
             };
 
-            window.editPost = function(id) {
-                const post = MockContentPostsData.find(p => p.id === id);
-                if (!post) return;
-                editingPostId = id;
-                document.getElementById("post-editor-modal-title").textContent = "Edit Post";
-                document.getElementById("post-submit-btn").textContent = "Save Changes";
-                document.getElementById("post-title").value = post.title;
-                document.getElementById("post-category").value = post.category;
-                document.getElementById("post-status").value = post.status;
-                if (postEditor) {
-                    postEditor.clipboard.dangerouslyPasteHTML(post.body || "");
-                }
-                openModal("modal-post-editor");
-            };
-
             window.deletePost = function(id) {
-                const idx = MockContentPostsData.findIndex(p => p.id === id);
+                const idx = posts.findIndex(p => p.id === id);
                 if (idx === -1) return;
-                const post = MockContentPostsData[idx];
+                const post = posts[idx];
                 confirmAction("Delete Article", `Delete "${post.title}" (${post.id}) permanently?`, () => {
-                    MockContentPostsData.splice(idx, 1);
+                    posts.splice(idx, 1);
+                    NexusStore.save("posts", posts);
                     renderPosts();
                     showToast(`Removed article ${post.id}`, "success");
                 });
             };
-
-            document.getElementById("btn-open-create-post").addEventListener("click", () => {
-                editingPostId = null;
-                document.getElementById("post-editor-modal-title").textContent = "New Post";
-                document.getElementById("post-submit-btn").textContent = "Publish Post";
-                document.getElementById("post-editor-form").reset();
-                if (postEditor) postEditor.setText("");
-                openModal("modal-post-editor");
-            });
-
-            setupFormValidation("#post-editor-form", (form) => {
-                const title = document.getElementById("post-title").value.trim();
-                const category = document.getElementById("post-category").value;
-                const status = document.getElementById("post-status").value;
-                const body = postEditor ? postEditor.root.innerHTML : "";
-
-                if (editingPostId) {
-                    const existing = MockContentPostsData.find(p => p.id === editingPostId);
-                    if (existing) {
-                        existing.title = title;
-                        existing.category = category;
-                        existing.status = status;
-                        existing.body = body;
-                    }
-                    showToast(`Updated article "${title}"`, "success");
-                } else {
-                    MockContentPostsData.unshift({
-                        id: "POST-" + Math.floor(10 + Math.random() * 90),
-                        title,
-                        author: "Admin User",
-                        category,
-                        status,
-                        views: "0",
-                        date: "Just now",
-                        body
-                    });
-                    showToast("Post saved cleanly", "success");
-                }
-
-                editingPostId = null;
-                renderPosts();
-                closeModal("modal-post-editor");
-                form.reset();
-                if (postEditor) postEditor.setText("");
-                showToast(`Post "${title}" saved successfully`, "success");
-            });
         });
     </script>
 </body>

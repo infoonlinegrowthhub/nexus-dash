@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise SEO, AI Search GEO (@graph JSON-LD, /llms.txt, AI Bots), Core Web Vitals, 48px Favicons & 410 Gone Security Center.">
+    <title>SEO &amp; AI GEO Hub - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+        <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-wrapper">
+                    <div class="brand-badge">N</div>
+                    <div class="brand-details">
+                        <span class="brand-title site-brand-title">Nexus Dash</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
+                    <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+            <nav class="sidebar-content" id="sidebar-nav-container" aria-label="Sidebar Menu"></nav>
+            <div class="sidebar-footer">
+                <a href="profile.html" class="sidebar-user-tile">
+                    <div class="sidebar-user-avatar user-initials">AU</div>
+                    <div class="sidebar-user-details">
+                        <p class="sidebar-user-name" id="sidebar-user-name">Admin User</p>
+                        <p class="sidebar-user-role" id="sidebar-user-role">Super Admin</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle-btn" id="mobile-menu-open-btn" aria-label="Open sidebar">
+                        <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search SEO, @graph, llms.txt, 410 routes..." aria-label="Global search">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-pill"><span class="status-dot"></span><span id="topbar-status-text">System healthy</span></span>
+                    <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
+                        <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                        <span class="btn-badge"></span>
+                    </a>
+                    <a href="settings.html" class="icon-btn topbar-help-btn" aria-label="System Settings">
+                        <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <div class="user-menu-wrapper">
+                        <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
+                            <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Super Admin</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <p class="dropdown-header-name" id="dropdown-user-name">Admin User</p>
+                                <p class="dropdown-header-email" id="dropdown-user-email">admin@nexusdash.in</p>
+                            </div>
+                            <a href="profile.html" class="dropdown-item"><i data-lucide="user" class="dropdown-icon"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i data-lucide="settings" class="dropdown-icon"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item text-danger"><i data-lucide="log-out" class="dropdown-icon"></i> Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <section class="page-header" aria-label="SEO & GEO Hub Header">
+                    <div>
+                        <h1 class="page-header-title">SEO, AI Search (GEO), CWV &amp; Security Hub</h1>
+                        <p class="page-header-subtitle">Entity disambiguation, JSON-LD @graph, /llms.txt, AI bot permissions, 48px favicons, 410 Gone &amp; hardening</p>
+                    </div>
+                </section>
+
+                <div class="tab-container card-panel">
+                    <div class="tab-navigation" role="tablist">
+                        <button type="button" class="tab-btn active" data-tab-target="tab-geo" role="tab" aria-selected="true">1. AI Search &amp; GEO (@graph / llms.txt)</button>
+                        <button type="button" class="tab-btn" data-tab-target="tab-hygiene" role="tab" aria-selected="false">2. SEO Hygiene, Robots &amp; Favicons</button>
+                        <button type="button" class="tab-btn" data-tab-target="tab-cwv" role="tab" aria-selected="false">3. Core Web Vitals &amp; Assets</button>
+                        <button type="button" class="tab-btn" data-tab-target="tab-security410" role="tab" aria-selected="false">4. Security Hardening &amp; 410 Gone</button>
+                    </div>
+
+                    <!-- TAB 1: AI SEARCH & GEO -->
+                    <div class="tab-pane active" id="tab-geo" role="tabpanel">
+                        <div class="settings-grid-2">
+                            <form id="geo-entity-form" novalidate class="settings-stack">
+                                <div class="form-group">
+                                    <label for="geo-brand" class="form-label">Official Brand Name</label>
+                                    <input type="text" id="geo-brand" class="form-input" value="Nexus Dash" required>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="geo-domain" class="form-label">Canonical Domain</label>
+                                        <input type="text" id="geo-domain" class="form-input" value="nexusdash.in" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="geo-gstin" class="form-label">GSTIN / Tax ID</label>
+                                        <input type="text" id="geo-gstin" class="form-input" value="27AABCU9603R1ZM">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="geo-legal" class="form-label">Legal Entity Identity</label>
+                                    <input type="text" id="geo-legal" class="form-input" value="Online Growth Hub Pvt. Ltd." required>
+                                </div>
+                                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                    <button type="submit" class="btn-primary">Save Entity &amp; Regenerate @graph</button>
+                                </div>
+                            </form>
+
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Dynamic Schema.org @graph &amp; RFC 8288</div>
+                                        <div class="settings-row-desc">HTTP Header: <code>Link: &lt;/llms.txt&gt;; rel="alternate"; type="text/plain"</code></div>
+                                    </div>
+                                    <button type="button" class="btn-secondary btn-sm" onclick="copyElementText('seo-jsonld-out', '@graph JSON-LD')">Copy Schema</button>
+                                </div>
+                                <pre class="code-snippet-box" id="seo-jsonld-out"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: SEO HYGIENE, ROBOTS & 48px FAVICONS -->
+                    <div class="tab-pane" id="tab-hygiene" role="tabpanel">
+                        <div class="settings-grid-2">
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Google-Standard Square 48px Favicons + CORS</div>
+                                        <div class="settings-row-desc">48Ã—48, 96Ã—96, 144Ã—144, 192Ã—192 assets active with <code>Access-Control-Allow-Origin: "*"</code></div>
+                                    </div>
+                                    <span class="badge badge-success">Verified</span>
+                                </div>
+                                <div style="display:flex; gap:12px; align-items:center; padding:12px; border:1px solid var(--color-border-subtle); border-radius:var(--radius-sm); background:var(--color-surface-subtle);">
+                                    <img src="assets/images/favicon-48.svg" alt="48x48 Favicon" width="36" height="36">
+                                    <img src="assets/images/favicon-96.svg" alt="96x96 Favicon" width="44" height="44">
+                                    <img src="assets/images/favicon-144.svg" alt="144x144 Favicon" width="52" height="52">
+                                    <img src="assets/images/favicon-192.svg" alt="192x192 Favicon" width="60" height="60">
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">AI Crawler Permissions (robots.txt)</div>
+                                        <div class="settings-row-desc">Allow GPTBot, ClaudeBot, PerplexityBot &amp; Google-Extended</div>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="toggle-ai-bots" class="switch-input" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Title Format Standard</div>
+                                        <div class="settings-row-desc"><code>&lt;title&gt;{PageName} - Nexus Dash | nexusdash.in&lt;/title&gt;</code></div>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                            </div>
+
+                            <div class="settings-stack">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="form-label">Live robots.txt Output</span>
+                                    <button type="button" class="btn-secondary btn-sm" onclick="copyElementText('seo-robots-out', 'robots.txt')">Copy robots.txt</button>
+                                </div>
+                                <pre class="code-snippet-box" id="seo-robots-out"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: CORE WEB VITALS & PINNED CDNS -->
+                    <div class="tab-pane" id="tab-cwv" role="tabpanel">
+                        <div class="kpi-grid-4">
+                            <div class="kpi-card">
+                                <div class="kpi-card-header"><div class="kpi-icon-box tone-primary"><i data-lucide="gauge"></i></div><span class="badge badge-success">Good</span></div>
+                                <div class="kpi-card-body"><div class="kpi-value">0.9s</div><div class="kpi-label">Target LCP (&lt; 1.5s)</div><div class="kpi-caption">fetchpriority="high" + preload</div></div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-card-header"><div class="kpi-icon-box tone-teal"><i data-lucide="move"></i></div><span class="badge badge-success">0.000</span></div>
+                                <div class="kpi-card-body"><div class="kpi-value">0.000</div><div class="kpi-label">Cumulative Layout Shift</div><div class="kpi-caption">transform: translate3d &amp; opacity</div></div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-card-header"><div class="kpi-icon-box tone-info"><i data-lucide="layers"></i></div><span class="badge badge-info">CSS</span></div>
+                                <div class="kpi-card-body"><div class="kpi-value">Contained</div><div class="kpi-label">Floating Containers</div><div class="kpi-caption">contain: layout paint;</div></div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-card-header"><div class="kpi-icon-box tone-purple"><i data-lucide="shield-check"></i></div><span class="badge badge-success">Pinned</span></div>
+                                <div class="kpi-card-body"><div class="kpi-value">cdnjs</div><div class="kpi-label">Direct CDN Versions</div><div class="kpi-caption">lucide 1.86, Chart 4.4.1, Quill 2.0.2</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: SECURITY HARDENING & HTTP 410 GONE MANAGER -->
+                    <div class="tab-pane" id="tab-security410" role="tabpanel">
+                        <div class="settings-grid-2">
+                            <div class="settings-stack">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                    <h3 class="panel-title">HTTP 410 Gone Retired Routes</h3>
+                                    <button type="button" class="btn-primary btn-sm" data-open-modal="modal-add-gone">
+                                        <i data-lucide="plus" style="width:14px;"></i><span>Add 410 Route</span>
+                                    </button>
+                                </div>
+                                <div class="table-responsive-wrapper">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr><th>Retired URL Path</th><th>Reason</th><th>Hits</th><th style="text-align:right;">Action</th></tr>
+                                        </thead>
+                                        <tbody id="gone-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="settings-stack">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="form-label">Generated Apache Hardening &amp; 410 Rules (.htaccess)</span>
+                                    <button type="button" class="btn-secondary btn-sm" onclick="copyElementText('seo-htaccess-out', '.htaccess rules')">Copy .htaccess</button>
+                                </div>
+                                <pre class="code-snippet-box" id="seo-htaccess-out"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="app-footer">
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div class="footer-links">
+                    <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855" target="_blank" rel="noopener">+91 9032666855</a></span>
+                    &bull;
+                    <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">onlinegrowthhub.in</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ADD 410 ROUTE MODAL -->
+    <div class="modal-overlay" id="modal-add-gone" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Add HTTP 410 Gone Route</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="gone-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="gone-path" class="form-label">Retired URL Path</label>
+                        <input type="text" id="gone-path" class="form-input" placeholder="/old-spam-product" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gone-reason" class="form-label">De-index Reason</label>
+                        <input type="text" id="gone-reason" class="form-input" value="Permanently discontinued SKU / purge from search index" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary">Add 410 Rule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="config/site.js"></script>
+    <script src="data/mock.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const goneUrls = NexusStore.load("gone_urls", MockGoneUrlsData);
+            document.getElementById("geo-brand").value = SiteConfig.appName;
+            document.getElementById("geo-domain").value = SiteConfig.brandDomain || "nexusdash.in";
+            document.getElementById("geo-legal").value = SiteConfig.legalEntityName || "Online Growth Hub Pvt. Ltd.";
+            document.getElementById("geo-gstin").value = SiteConfig.gstin || "27AABCU9603R1ZM";
+
+            window.copyElementText = (elId, label) => {
+                const text = document.getElementById(elId)?.textContent || "";
+                try {
+                    navigator.clipboard.writeText(text);
+                    showToast(`Copied ${label} to clipboard`, "success");
+                } catch (e) {
+                    showToast(`Select and copy ${label} manually`, "info");
+                }
+            };
+
+            function renderAllSnippets() {
+                const brand = document.getElementById("geo-brand").value.trim() || "Nexus Dash";
+                const domain = document.getElementById("geo-domain").value.trim() || "nexusdash.in";
+                const legal = document.getElementById("geo-legal").value.trim() || brand;
+                const allowAI = document.getElementById("toggle-ai-bots").checked;
+
+                document.getElementById("seo-jsonld-out").textContent = JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        { "@type": "Organization", "@id": `https://${domain}/#org`, "name": brand, "legalName": legal, "url": `https://${domain}` },
+                        { "@type": "WebSite", "@id": `https://${domain}/#website`, "url": `https://${domain}`, "name": brand, "publisher": { "@id": `https://${domain}/#org` } },
+                        { "@type": "WebPage", "@id": `https://${domain}/#home`, "url": `https://${domain}/`, "name": `Dashboard - ${brand} | ${domain}`, "isPartOf": { "@id": `https://${domain}/#website` } }
+                    ]
+                }, null, 2);
+
+                const aiPolicy = allowAI ? "Allow: /" : "Disallow: /";
+                document.getElementById("seo-robots-out").textContent =
+`User-agent: Googlebot\nAllow: /\n\nUser-agent: GPTBot\n${aiPolicy}\n\nUser-agent: ClaudeBot\n${aiPolicy}\n\nUser-agent: PerplexityBot\n${aiPolicy}\n\nUser-agent: Google-Extended\n${aiPolicy}\n\nLlms-txt: https://${domain}/llms.txt`;
+
+                const goneRules = goneUrls.map(g => {
+                    const clean = g.path.replace(/^\//, "");
+                    return `RewriteRule ^${clean}/?$ - [G,L]`;
+                }).join("\n    ");
+
+                document.getElementById("seo-htaccess-out").textContent =
+`Options -Indexes\n<IfModule mod_rewrite.c>\n    RewriteEngine On\n    RewriteCond %{HTTPS} off [OR]\n    RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\n    RewriteRule ^ https://${domain}%{REQUEST_URI} [R=301,L,NE]\n    ${goneRules}\n</IfModule>\nErrorDocument 410 /410.html\n<FilesMatch "^\\.(env|git)|config/site\\.js$">\n    Require all denied\n</FilesMatch>`;
+            }
+
+            function renderGoneTable() {
+                document.getElementById("gone-tbody").innerHTML = goneUrls.map(g => `
+                    <tr>
+                        <td data-label="URL Path" class="cell-nowrap" style="font-weight:700; color:var(--color-danger-text);">${g.path}</td>
+                        <td data-label="Reason">${g.reason}</td>
+                        <td data-label="Hits" class="cell-nowrap">${g.hits}</td>
+                        <td data-label="Action" style="text-align:right;">
+                            <button type="button" class="action-btn action-delete" title="Remove 410 rule" onclick="deleteGone('${g.id}')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                        </td>
+                    </tr>
+                `).join("");
+                if (window.lucide) window.lucide.createIcons();
+                renderAllSnippets();
+            }
+
+            window.deleteGone = (id) => {
+                const idx = goneUrls.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                confirmAction("Remove 410 Rule", `Remove HTTP 410 rule for ${goneUrls[idx].path}?`, () => {
+                    goneUrls.splice(idx, 1);
+                    NexusStore.save("gone_urls", goneUrls);
+                    renderGoneTable();
+                    showToast("410 route removed", "success");
+                });
+            };
+
+            document.getElementById("toggle-ai-bots").addEventListener("change", renderAllSnippets);
+            renderGoneTable();
+
+            setupFormValidation("#geo-entity-form", () => {
+                SiteConfig.appName = document.getElementById("geo-brand").value.trim();
+                SiteConfig.brandDomain = document.getElementById("geo-domain").value.trim();
+                SiteConfig.legalEntityName = document.getElementById("geo-legal").value.trim();
+                SiteConfig.gstin = document.getElementById("geo-gstin").value.trim();
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    Object.assign(saved, { appName: SiteConfig.appName, brandDomain: SiteConfig.brandDomain, legalEntityName: SiteConfig.legalEntityName, gstin: SiteConfig.gstin });
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (e) {}
+                populateSiteConfig();
+                injectDynamicKnowledgeGraph();
+                renderAllSnippets();
+                showToast("Entity disambiguation & @graph updated cleanly", "success");
+            });
+
+            setupFormValidation("#gone-form", (form) => {
+                let path = document.getElementById("gone-path").value.trim();
+                if (!path.startsWith("/")) path = "/" + path;
+                const reason = document.getElementById("gone-reason").value.trim();
+                goneUrls.unshift({ id: "GNE-" + Date.now(), path, reason, added: "Today", hits: 0 });
+                NexusStore.save("gone_urls", goneUrls);
+                renderGoneTable();
+                closeModal("modal-add-gone");
+                form.reset();
+                showToast(`Added HTTP 410 rule for ${path}`, "success");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nexus Dash - Page Not Found">
-    <title>404 Not Found - Nexus Dash</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>404 Not Found - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
 </head>
 <body class="auth-layout">
     <button type="button" class="icon-btn theme-toggle-btn auth-theme-toggle" aria-label="Toggle Light/Dark theme">
@@ -41,7 +45,7 @@
                 btn.addEventListener("click", () => {
                     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
                     document.documentElement.setAttribute("data-theme", next);
-                    localStorage.setItem("nexus_theme", next);
+                    try { localStorage.setItem("nexus_theme", next); } catch (e) {}
                 });
             });
         });

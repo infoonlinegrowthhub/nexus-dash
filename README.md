@@ -5,9 +5,9 @@
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%7C%20Tablet%20%7C%20Desktop-purple.svg)](index.html)
 [![Dark Mode](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-slate.svg)](index.html)
 
-A modern, lightweight, and fully responsive administrative dashboard template built with **pure HTML5, modern CSS3, and vanilla JavaScript**. 
+A modern, lightweight, enterprise-grade and fully responsive **SaaS, CRM, CMS & Indian E-Commerce Administrative Console** built with **pure HTML5, modern CSS3, and vanilla JavaScript**. 
 
-Nexus Dash provides a robust, production-grade starting point for web applications, SaaS dashboards, e-commerce admin panels, CRM systems, schools, non-profits, and developer internal tools—**with zero build steps, zero npm dependencies, and zero framework lock-in**.
+Nexus Dash provides a robust, production-grade starting point with **32 responsive screens**, **INR (`₹`) default formatting**, **GST Invoices & `4×6` Shipping Labels**, **Indian & International Payment Gateways**, **SEO / AI Search (GEO) / Core Web Vitals tooling**, full client-side CRUD (`NexusStore`), zero build steps, zero npm dependencies, and zero framework lock-in.
 
 ---
 
@@ -26,11 +26,12 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 
 - **Zero Build Step:** Double-click `index.html` to run immediately in any browser. No Webpack, Vite, npm, or transpilation required.
 - **Pure Vanilla Stack:** Semantic HTML5, modern CSS custom properties (variables), and clean vanilla ES6 JavaScript.
-- **Prebuilt Complete Screens:** 22 ready-to-use HTML pages covering every common administrative workflow.
-- **Native Dark Mode:** Instant light/dark theme toggle stored in `localStorage` with zero layout flicker.
-- **Rich Text Editing:** Pinned CDN integration with **Quill.js** for articles, products, campaigns, message replies, and notification templates.
-- **Interactive Visualizations:** Responsive charts powered by **Chart.js** CDN (Line, Bar, Donut, Pie, Horizontal Bar).
-- **Clean Vector Icons:** Scalable vector icons via **Lucide Icons** CDN.
+- **Prebuilt Complete Screens:** **32 ready-to-use HTML pages** covering SaaS ops, CRM, full-page Product & Blog Studios, Categories, Coupons, GST Invoices & Shipping Labels, Indian & International Gateways, Legal Policies, SEO/GEO/CWV Hub, and HTTP 410 Gone.
+- **INR (`₹`) Default & E-Commerce Complete:** All revenue, GST slabs (`0%–28%`), HSN codes, shipping zones, promo thresholds, and invoices default to **Indian Rupees (`₹` / `en-IN` grouping)** via `formatCurrency()`, with instant currency switching in `payments.html`.
+- **Full-Page Studios & Mobile-Card Tables:** Dedicated full-page `.full-editor-grid` studios (`product-editor.html`, `post-editor.html`) replace cramped modals, and every `.data-table` automatically converts `td[data-label]` rows into stacked mobile key-value cards below `768px` while enforcing `.cell-nowrap` on desktop.
+- **SEO, AI Search (GEO), CWV & Server Hardening Ready:** Dynamic Schema.org `@graph` JSON-LD (`js/app.js`), `/llms.txt`, `/robots.txt` AI crawler permissions (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), brand-first `<title>{PageName} - Nexus Dash | nexusdash.in</title>`, square 48px-multiple favicons (`48/96/144/192`), pinned `cdnjs.cloudflare.com` assets (zero `@latest` links), `try/catch` storage guards, GPU-only motion (`CLS = 0.000`), and `.htaccess.example` / `nginx.conf.example` security + `410.html` configs.
+- **Native Dark Mode:** Instant light/dark theme toggle stored safely in `localStorage` with crisp single-icon Lucide swapping and zero layout flicker.
+- **Rich Text Editing, Charts & Icons:** Pinned **Quill.js (`2.0.2`)**, **Chart.js (`4.4.1`)**, and **Lucide Icons (`1.86.0`)** via `cdnjs.cloudflare.com`.
 - **Interactive Components:** Accessible modals, confirm dialogs, toast notifications, drag-and-drop Kanban pipeline, searchable/sortable/paginated data tables with multi-select checkboxes, and real CSV downloads.
 - **Crisp Modern Typography:** Loaded with **Plus Jakarta Sans** (headings & KPI numerals with `tabular-nums`) and **Inter** (UI & tables) plus clean system-UI fallbacks—eliminating thin Windows font rendering.
 - **Mobile-First 100% Responsive & Zero Overflow:** Rebuilt with progressive `min-width` breakpoints (`320px+` -> `341px` -> `480px` -> `640px` -> `768px` -> `1024px` -> `1200px` -> `1440px+`): all **6 KPI cards fit cleanly on a single row at `>= 1200px`** (`1366×768` laptops and desktops), with zero horizontal clipping and accessible touch controls.
@@ -39,32 +40,39 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 
 ---
 
-## Complete Prebuilt Pages (22 Available)
+## Complete Prebuilt Pages (32 Ready Views)
 
 | Category | Page | File | Key Capabilities |
 | :--- | :--- | :--- | :--- |
-| **Overview** | **Dashboard** | [`index.html`](index.html) | 6 KPI tiles on 1 row (`>=1200px`), interactive charts, showcase category filters, CSV export & detail view |
-| | **Analytics** | [`analytics.html`](analytics.html) | 4 KPI summary cards, period filter (`Current/Previous Year`, `Quarter`), 4 Chart.js charts & CSV export |
-| | **Reports** | [`reports.html`](reports.html) | Financial summary strip, working month filter, Create/Edit/View/Delete modal & CSV export |
-| **Management** | **Users** | [`users.html`](users.html) | Paginated table, multi-select checkboxes + Bulk Delete, View/Edit/Delete actions & Add/Edit modal |
-| | **Customers** | [`customers.html`](customers.html) | CRM directory with Create/Edit/View/Delete customer modals, lifetime spend & CSV export |
-| | **Orders** | [`orders.html`](orders.html) | Order ledger with Create/Edit/View/Delete order modals, status filters & CSV export |
-| | **Products** | [`products.html`](products.html) | Search & Category/Stock filters, rich `.product-card` Grid/Table toggle, CRUD + Quill editor |
-| | **Content** | [`content.html`](content.html) | Article table with draft/published filter, View/Edit-in-place/Delete CRUD & Quill editor |
+| **Overview** | **Dashboard** | [`index.html`](index.html) | 6 KPI tiles on 1 row (`>=1200px`), INR metrics, interactive charts, showcase category filters, CSV export & detail view |
+| | **Analytics** | [`analytics.html`](analytics.html) | 4 INR KPI cards, period filter (`Current/Previous Year`, `Quarter`), 4 Chart.js charts & CSV export |
+| | **Reports** | [`reports.html`](reports.html) | INR financial summary strip, working month filter, Create/Edit/View/Delete modal & CSV export |
+| **Management** | **Users** | [`users.html`](users.html) | Paginated mobile-card table, multi-select checkboxes + Bulk Delete, View/Edit/Delete actions & Add/Edit modal |
+| | **Customers** | [`customers.html`](customers.html) | CRM directory with INR lifetime spend, Create/Edit/View/Delete modals & CSV export |
+| | **Content & Blog** | [`content.html`](content.html) | Blog publishing ledger synced with Blog Categories, View/Delete & full-page Studio edit links |
+| | **Blog & GEO Studio** | [`post-editor.html`](post-editor.html) | Full-page article editor with Quill.js `2.0.2`, Blog Category sync, SERP/GEO char meters & `BlogPosting` JSON-LD |
 | | **Messages** | [`messages.html`](messages.html) | Mobile-first list/thread switcher (`< 1024px` back button), New Message modal & Delete Thread |
-| **Operations** | **Campaigns** | [`campaigns.html`](campaigns.html) | Search/filter bar, 6 rich `.entity-card` outreach items, toggles, View/Edit/Delete & Quill modal |
+| **Commerce** | **Orders** | [`orders.html`](orders.html) | INR order ledger (`UPI`, `Razorpay`, `Cashfree`, `COD`), status filters, CRUD modals & CSV export |
+| | **Products** | [`products.html`](products.html) | Search, dynamic Category/Stock filters, rich `.product-card` Grid/Table toggle, LCP `fetchpriority="high"` & Studio link |
+| | **Product Studio** | [`product-editor.html`](product-editor.html) | Full-page SKU workspace with INR MRP/Cost/Margin%/GST/HSN, variants table, Quill.js & `Product` JSON-LD |
+| | **Categories** | [`categories.html`](categories.html) | Product & Blog taxonomy cards with `.cat-thumb` preview images, parent slug, SEO meta & full CRUD |
+| | **Coupons & Promos** | [`coupons.html`](coupons.html) | INR flat/percentage coupons, min cart spend rules, `.usage-progress` redemption bar, CSV & CRUD |
+| | **GST Invoices & Labels** | [`invoices.html`](invoices.html) | Printable A4 CGST/SGST/IGST Tax Invoice & `4×6` Barcode Courier Label preview (`@media print`) + CRUD |
+| | **Shipping & Logistics** | [`shipping.html`](shipping.html) | Shiprocket, Delhivery, Blue Dart, DTDC, DHL & FedEx toggles + INR zone weight-rate table CRUD |
+| | **Payment Gateways** | [`payments.html`](payments.html) | Razorpay, Cashfree, PhonePe, Paytm UPI, COD & Stripe key modals + live INR/USD currency switcher |
+| **Operations** | **Campaigns** | [`campaigns.html`](campaigns.html) | Search/filter bar, INR `.entity-card` outreach items, toggles, View/Edit/Delete & Quill modal |
 | | **Tasks** | [`tasks.html`](tasks.html) | Filter bar, 3-column priority-accented Kanban board, drag-and-drop & Create/View/Edit/Delete tasks |
-| | **Automations** | [`automations.html`](automations.html) | Filter bar, 6 `.entity-card` workflow rules with trigger/action boxes, toggles & full CRUD modal |
-| | **Integrations** | [`integrations.html`](integrations.html) | Filter bar, 6 connectors with Configure credentials modal, toggles, View inspect & Remove |
-| **Settings** | **Templates** | [`templates.html`](templates.html) | Search & category filters, 6 `.entity-card` schemas, View/Duplicate/Edit-in-place/Delete + Quill |
+| | **Automations** | [`automations.html`](automations.html) | Filter bar, `.entity-card` workflow rules with trigger/action boxes, toggles & full CRUD modal |
+| | **Integrations** | [`integrations.html`](integrations.html) | Filter bar, connectors with Configure credentials modal, toggles, View inspect & Remove |
+| | **Templates** | [`templates.html`](templates.html) | Search & category filters, `.entity-card` schemas, View/Duplicate/Edit-in-place/Delete + Quill |
 | | **Notifications** | [`notifications.html`](notifications.html) | 4 summary KPIs, 2-col `.notification-grid`, Broadcast Alert modal, filter pills & dismiss/toggle |
+| **Settings** | **SEO, GEO & CWV Hub** | [`seo-settings.html`](seo-settings.html) | `@graph` JSON-LD, `llms.txt` + RFC 8288, `robots.txt` AI bots, 48px favicons, pinned CDNs & `410` URL manager |
+| | **Legal Policies** | [`policies.html`](policies.html) | Privacy, Terms, Refund/Cancellation, Grievance Officer (India Consumer Act) & Cookie policy Quill CRUD |
 | | **Team** | [`team.html`](team.html) | Search/Role filters, inline role selector, Invite/Edit member modal, View & real Revoke |
 | | **Settings** | [`settings.html`](settings.html) | Balanced 2-col `.settings-grid-2` tabs, persistent workspace branding & password visibility toggles |
-| **Account** | **Profile** | [`profile.html`](profile.html) | Balanced 2-col `.profile-grid` identity telemetry & persistent profile editor |
-| **Auth** | **Sign In** | [`login.html`](login.html) | Responsive auth card with Dark Mode toggle, password show/hide toggle & field validation |
-| | **Register** | [`register.html`](register.html) | Onboarding card with Dark Mode toggle, password show/hide toggle & terms check |
-| | **Forgot Password** | [`forgot-password.html`](forgot-password.html) | Password recovery request form with Dark Mode toggle & validation |
-| **Error** | **Not Found (404)** | [`404.html`](404.html) | Standalone error screen with Dark Mode toggle and dashboard link |
+| | **Profile** | [`profile.html`](profile.html) | Balanced 2-col `.profile-grid` identity telemetry & persistent profile editor |
+| **Auth & System** | **Sign In / Register / Forgot** | [`login.html`](login.html) / [`register.html`](register.html) / [`forgot-password.html`](forgot-password.html) | Responsive auth cards with Dark Mode toggle, password show/hide toggle & validation |
+| | **Error 404 & 410 Gone** | [`404.html`](404.html) / [`410.html`](410.html) | Standalone Not Found (`404`) and Permanent SEO De-Index (`410`) screens |
 
 ---
 
@@ -84,25 +92,29 @@ nexus-dash/
 ├── .github/copilot-instructions.md      # GitHub Copilot instructions
 ├── AGENTS.md / CLAUDE.md / GEMINI.md    # Root multi-agent discovery files
 ├── assets/
-│   └── images/          # Clean SVG vector assets (avatar, product, empty-state, favicon)
+│   └── images/          # Vector SVGs (favicon-48..192, product-placeholder, avatar, empty-state)
 ├── config/
-│   └── site.js          # App branding, user info, and configuration values
+│   └── site.js          # App branding, legal entity/GSTIN, INR default & GEO config
 ├── css/
-│   └── styles.css       # Complete layout, design values, dark mode & responsive rules
+│   └── styles.css       # Mobile-first layout, dark mode, print styles & zero-CLS motion
 ├── data/
-│   └── mock.js          # KPI metrics, chart datasets, users, products, tasks & table rows
+│   └── mock.js          # INR datasets, NexusStore localStorage wrapper, commerce & SEO entities
 ├── js/
-│   ├── app.js           # Theme toggle, mobile drawer, dropdowns & global search controller
-│   ├── charts.js        # Theme-aware Chart.js initialization (Dashboard & Analytics)
-│   ├── editor.js        # Quill.js wrapper with character/word counters & hidden input sync
+│   ├── app.js           # formatCurrency, @graph JSON-LD, theme toggle, drawer, dropdowns & search
+│   ├── charts.js        # Theme-aware Chart.js 4.4.1 initialization (INR revenue labels)
+│   ├── editor.js        # Quill.js 2.0.2 wrapper with character/word counters & hidden input sync
 │   ├── forms.js         # Client-side form validation with accessible error states
-│   ├── menu.js          # Sidebar grouped menu configuration and dynamic renderer
-│   ├── modals.js        # Accessible modal dialogs with focus trapping and Escape key
+│   ├── menu.js          # Sidebar 6-group menu config with sub-editor aliases
+│   ├── modals.js        # Accessible modal dialogs with flex scroll, focus trap & Escape key
 │   ├── tables.js        # DataTable engine (search, sort, pagination, multi-select, CSV export)
-│   └── toast.js         # Lightweight floating toast notification controller
+│   └── toast.js         # GPU-composited floating toast notification controller
 ├── .env.example         # Optional environment configuration placeholder
 ├── .gitignore           # Version control exclusions
-├── index.html           # Main dashboard view (+ 21 additional prebuilt HTML views)
+├── .htaccess.example    # Apache 301 canonical redirect, 410 Gone, CORS favicons & Indexes off
+├── nginx.conf.example   # Nginx canonical redirect, RFC 8288 Link header & file hardening
+├── robots.txt           # Search + AI crawler permissions (GPTBot, ClaudeBot, PerplexityBot)
+├── llms.txt             # Structured Markdown site manifest for LLMs & GEO
+├── index.html           # Main dashboard view (+ 31 additional prebuilt HTML views)
 ├── LICENSE              # MIT License
 └── README.md            # Documentation and usage guide
 ```
@@ -150,14 +162,20 @@ npx serve .
 Open `config/site.js` and modify `SiteConfig`:
 ```javascript
 const SiteConfig = {
-    appName: "Your App Name",
-    appSubtitle: "Admin Console",
+    appName: "Nexus Dash",
+    appSubtitle: "Enterprise Commerce & Ops",
+    brandDomain: "nexusdash.in",
+    canonicalOrigin: "https://nexusdash.in",
+    legalEntityName: "Online Growth Hub Pvt. Ltd.",
+    gstin: "29AABCO1234F1Z5",
+    currency: "INR",
+    currencySymbol: "₹",
     statusText: "System healthy",
     currentUser: {
         name: "Admin User",
         initials: "AU",
         role: "Administrator",
-        email: "admin@example.com"
+        email: "admin@nexusdash.in"
     }
 };
 ```

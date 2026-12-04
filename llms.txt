@@ -1,0 +1,18 @@
+# Nexus Dash (nexusdash.in)
+
+> Enterprise-grade open-source e-commerce, SaaS, CRM, and CMS administrative console engineered by Online Growth Hub (https://onlinegrowthhub.in/). Default currency: Indian Rupee (INR ₹) with multi-currency support.
+
+## Primary Documentation & Blueprints
+- [Project Overview & Agent Skill](https://nexusdash.in/README.md): Complete stack overview and AI framework guides
+- [SEO, AI Search (GEO) & Web Vitals Controls](https://nexusdash.in/seo-settings.html): JSON-LD @graph, /llms.txt, robots.txt, 301 canonical, and security configuration
+
+## Storefront & Admin Capabilities
+- [Dashboard](https://nexusdash.in/index.html): 6 single-row KPIs, charts, quick actions, and module directory
+- [Product Catalog](https://nexusdash.in/products.html): INR catalog grid/table with full-page SEO Product Studio
+- [Full-Page Product Studio](https://nexusdash.in/product-editor.html): Variants, GST tax slabs, margin calculator, Quill description, and Schema.org Product JSON-LD
+- [Categories Manager](https://nexusdash.in/categories.html): Product & Blog categories with square thumbnails and SEO meta
+- [Coupons & Discounts](https://nexusdash.in/coupons.html): Promo code rules in INR and percentage with usage tracking
+- [Billing & GST Invoices](https://nexusdash.in/invoices.html): INR tax invoices (CGST/SGST/IGST) and printable AWB shipping labels
+- [Payment Gateways](https://nexusdash.in/payments.html): Razorpay, Cashfree, PhonePe, Paytm, CCAvenue, COD, Stripe, and PayPal integrations
+- [Shipping Partners](https://nexusdash.in/shipping.html): Shiprocket, Delhivery, Blue Dart, DTDC, DHL Express, and zone rate cards
+- [Dynamic Store Policies](https://nexusdash.in/policies.html): Privacy, Terms, Refund, Shipping, and Grievance officer policies

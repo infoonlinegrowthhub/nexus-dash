@@ -4,18 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nexus Dash - Marketing & Outreach Campaigns">
-    <title>Campaigns - Nexus Dash</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>Campaigns - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
     
     <!-- Quill.js CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.2/quill.snow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.2/quill.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -27,7 +31,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Admin Console</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -132,7 +136,7 @@
             </main>
 
             <footer class="app-footer">
-                <div>NexusDash v1.0.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
                 <div class="footer-links">
                     <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855?text=Hi%20Online%20Growth%20Hub,%20I%20am%20interested%20in%20custom%20software%20and%20web%20development." target="_blank" rel="noopener">+91 9032666855</a></span>
                     &bull;
@@ -169,8 +173,8 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="cmp-budget" class="form-label">Budget ($)</label>
-                            <input type="text" id="cmp-budget" class="form-input" placeholder="$1,000" required>
+                            <label for="cmp-budget" class="form-label">Budget (₹ INR)</label>
+                            <input type="text" id="cmp-budget" class="form-input" placeholder="₹85,000" required>
                         </div>
                     </div>
 
@@ -283,7 +287,7 @@
                 if (!c) return;
                 openDetailModal({
                     title: c.name,
-                    subtitle: `${c.channel} • ${c.id}`,
+                    subtitle: `${c.channel} â€¢ ${c.id}`,
                     badge: c.active ? "Active" : "Paused",
                     badgeClass: c.active ? "badge-success" : "badge-warning",
                     fields: [
@@ -340,7 +344,7 @@
                 const name = document.getElementById("cmp-name").value.trim();
                 const channel = document.getElementById("cmp-channel").value;
                 const budgetRaw = document.getElementById("cmp-budget").value.trim();
-                const budget = budgetRaw.startsWith("$") ? budgetRaw : `$${budgetRaw}`;
+                const budget = budgetRaw.startsWith("₹") || budgetRaw.startsWith("$") ? budgetRaw : `₹${budgetRaw}`;
                 const audience = document.getElementById("cmp-audience").value.trim();
                 const body = campaignEditor ? campaignEditor.root.innerHTML : "";
 

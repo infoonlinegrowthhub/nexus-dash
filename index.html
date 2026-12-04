@@ -4,19 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nexus Dash - Clean, modular, responsive open-source admin template built with vanilla web technologies.">
-    <title>Dashboard - Nexus Dash</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>Dashboard - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 
     <!-- Global Stylesheet -->
+    <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- CDN Libraries: Lucide Icons & Chart.js -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -31,7 +35,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Admin Console</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -240,20 +244,21 @@
                     </div>
                 </section>
 
-                <!-- PREBUILT TEMPLATE PAGES DIRECTORY (22 VIEWS) -->
+                <!-- PREBUILT TEMPLATE PAGES DIRECTORY (32 VIEWS) -->
                 <section class="card-panel" aria-label="Prebuilt Pages Directory">
                     <div class="card-panel-header">
                         <div>
-                            <h2 class="panel-title">Prebuilt Template Pages (22 Available)</h2>
-                            <p class="panel-subtitle">Every administrative screen is prebuilt, responsive, and ready for customization</p>
+                            <h2 class="panel-title">Prebuilt Template Pages (32 Ready Views)</h2>
+                            <p class="panel-subtitle">Complete SaaS, CRM, CMS &amp; Indian e-commerce admin screens with full CRUD, SEO/GEO &amp; zero-overflow layout</p>
                         </div>
                         <div class="notification-filter-pills" id="showcase-filter-pills">
-                            <button type="button" class="filter-pill active" data-category="all">All (22)</button>
+                            <button type="button" class="filter-pill active" data-category="all">All (32)</button>
                             <button type="button" class="filter-pill" data-category="Overview">Overview</button>
+                            <button type="button" class="filter-pill" data-category="Commerce">Commerce</button>
                             <button type="button" class="filter-pill" data-category="Management">Management</button>
                             <button type="button" class="filter-pill" data-category="Operations">Operations</button>
                             <button type="button" class="filter-pill" data-category="Settings">Workspace</button>
-                            <button type="button" class="filter-pill" data-category="Authentication">Auth</button>
+                            <button type="button" class="filter-pill" data-category="Auth">Auth &amp; System</button>
                         </div>
                     </div>
 
@@ -317,10 +322,10 @@
                         <div class="template-page-card">
                             <div class="template-page-card-header">
                                 <div class="template-page-icon"><i data-lucide="shopping-cart" style="width: 16px; height: 16px;"></i></div>
-                                <span class="badge badge-info">Management</span>
+                                <span class="badge badge-info">Commerce</span>
                             </div>
                             <h3 class="template-page-title">Orders</h3>
-                            <p class="template-page-desc">Order ledger with payment methods, status filters, and CSV export functionality.</p>
+                            <p class="template-page-desc">Order ledger in INR (â‚¹) with UPI/Razorpay methods, status filters, and CSV export.</p>
                             <a href="orders.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
                         </div>
 
@@ -328,10 +333,10 @@
                         <div class="template-page-card">
                             <div class="template-page-card-header">
                                 <div class="template-page-icon"><i data-lucide="package" style="width: 16px; height: 16px;"></i></div>
-                                <span class="badge badge-info">Management</span>
+                                <span class="badge badge-info">Commerce</span>
                             </div>
                             <h3 class="template-page-title">Products</h3>
-                            <p class="template-page-desc">Card-grid & table view switcher, stock badges, and Add Product modal with Quill editor.</p>
+                            <p class="template-page-desc">INR card-grid &amp; mobile-card table switcher, live category filters, and Product Studio handoff.</p>
                             <a href="products.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
                         </div>
 
@@ -341,8 +346,8 @@
                                 <div class="template-page-icon"><i data-lucide="file-edit" style="width: 16px; height: 16px;"></i></div>
                                 <span class="badge badge-info">Management</span>
                             </div>
-                            <h3 class="template-page-title">Content</h3>
-                            <p class="template-page-desc">Post publishing with draft/published filters, Quill editor & live word/char counters.</p>
+                            <h3 class="template-page-title">Content &amp; Blog</h3>
+                            <p class="template-page-desc">Blog publishing ledger with category filters and full-page SEO &amp; GEO Blog Studio integration.</p>
                             <a href="content.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
                         </div>
 
@@ -499,6 +504,116 @@
                             <p class="template-page-desc">Standalone not-found screen with illustration and return button.</p>
                             <a href="404.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
                         </div>
+
+                        <!-- 23. Product Studio -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="package-plus" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Commerce</span>
+                            </div>
+                            <h3 class="template-page-title">Product Studio</h3>
+                            <p class="template-page-desc">Full-page catalog editor with INR pricing, GST/HSN slabs, variants, Quill.js, and Product JSON-LD.</p>
+                            <a href="product-editor.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 24. Blog & GEO Studio -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="pen-tool" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Management</span>
+                            </div>
+                            <h3 class="template-page-title">Blog &amp; GEO Studio</h3>
+                            <p class="template-page-desc">Full-page article composer synced with Blog Categories, SERP/GEO score, and BlogPosting schema.</p>
+                            <a href="post-editor.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 25. Categories -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="folder-tree" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Commerce</span>
+                            </div>
+                            <h3 class="template-page-title">Categories</h3>
+                            <p class="template-page-desc">Unified Product &amp; Blog taxonomy manager with category images, slugs, SEO titles, and full CRUD.</p>
+                            <a href="categories.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 26. Coupons & Promos -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="ticket-percent" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Commerce</span>
+                            </div>
+                            <h3 class="template-page-title">Coupons &amp; Promos</h3>
+                            <p class="template-page-desc">INR flat/percentage discounts, min cart spend rules, redemption meters, CSV export &amp; CRUD.</p>
+                            <a href="coupons.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 27. GST Invoices & Labels -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="receipt" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Commerce</span>
+                            </div>
+                            <h3 class="template-page-title">GST Invoices &amp; Labels</h3>
+                            <p class="template-page-desc">CGST/SGST/IGST tax invoice generator and printable 4&times;6 barcode courier shipping labels.</p>
+                            <a href="invoices.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 28. Shipping & Logistics -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="truck" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Commerce</span>
+                            </div>
+                            <h3 class="template-page-title">Shipping &amp; Logistics</h3>
+                            <p class="template-page-desc">Shiprocket, Delhivery, Blue Dart, DTDC, DHL &amp; FedEx carriers with INR zone rate CRUD.</p>
+                            <a href="shipping.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 29. Payment Gateways -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="credit-card" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Commerce</span>
+                            </div>
+                            <h3 class="template-page-title">Payment Gateways</h3>
+                            <p class="template-page-desc">Razorpay, Cashfree, PhonePe, Paytm UPI, COD &amp; Stripe gateway keys and INR/USD switcher.</p>
+                            <a href="payments.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 30. Legal Policies -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="scale" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Settings</span>
+                            </div>
+                            <h3 class="template-page-title">Legal Policies</h3>
+                            <p class="template-page-desc">Privacy, Terms, Refund/Cancellation, Grievance Officer (India) &amp; Cookie compliance editor.</p>
+                            <a href="policies.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 31. SEO, GEO & CWV Hub -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="globe" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Settings</span>
+                            </div>
+                            <h3 class="template-page-title">SEO, GEO &amp; CWV Hub</h3>
+                            <p class="template-page-desc">@graph schema, llms.txt, robots.txt AI bots, 48px favicons, pinned CDNs &amp; 410 Gone manager.</p>
+                            <a href="seo-settings.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 32. 410 Gone -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="trash-2" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">System</span>
+                            </div>
+                            <h3 class="template-page-title">410 Gone</h3>
+                            <p class="template-page-desc">Permanent SEO removal screen instructing search &amp; AI crawlers to de-index retired URLs.</p>
+                            <a href="410.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
                     </div>
                 </section>
 
@@ -506,7 +621,7 @@
 
             <!-- FOOTER -->
             <footer class="app-footer">
-                <div>NexusDash v1.0.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
                 <div class="footer-links">
                     <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855?text=Hi%20Online%20Growth%20Hub,%20I%20am%20interested%20in%20custom%20software%20and%20web%20development." target="_blank" rel="noopener">+91 9032666855</a></span>
                     &bull;
@@ -585,13 +700,13 @@
                     if (item.statusType === "warning") badgeClass = "badge-warning";
                     html += `
                         <tr>
-                            <td style="font-weight: 600; color: var(--color-text-muted);">${item.id}</td>
-                            <td style="font-weight: 600;">${item.title}</td>
-                            <td>${item.category}</td>
-                            <td>${item.account}</td>
-                            <td style="font-weight: 600;">${item.budget}</td>
-                            <td><span class="badge ${badgeClass}">${item.status}</span></td>
-                            <td style="text-align: right;">
+                            <td data-label="Ref ID" class="cell-nowrap" style="font-weight: 600; color: var(--color-text-muted);">${item.id}</td>
+                            <td data-label="Activity" style="font-weight: 600;">${item.title}</td>
+                            <td data-label="Category" class="cell-nowrap">${item.category}</td>
+                            <td data-label="Account" class="cell-nowrap">${item.account}</td>
+                            <td data-label="Budget (â‚¹)" class="cell-nowrap" style="font-weight: 700;">${item.budget}</td>
+                            <td data-label="Status" class="cell-nowrap"><span class="badge ${badgeClass}">${item.status}</span></td>
+                            <td data-label="Actions" class="cell-nowrap" style="text-align: right;">
                                 <div class="action-btn-group" style="justify-content: flex-end;">
                                     <button type="button" class="action-btn action-view" title="View details" onclick="viewRecentRecord('${item.id}')">
                                         <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
@@ -646,11 +761,13 @@
                 pill.addEventListener("click", () => {
                     showcasePills.forEach(p => p.classList.remove("active"));
                     pill.classList.add("active");
-                    const selectedCat = pill.getAttribute("data-category");
+                    const selectedCat = pill.getAttribute("data-category").toLowerCase();
                     showcaseCards.forEach(card => {
                         const badgeEl = card.querySelector(".template-page-card-header .badge");
-                        const catText = badgeEl ? badgeEl.textContent.trim() : "";
-                        const match = selectedCat === "all" || catText.toLowerCase() === selectedCat.toLowerCase();
+                        const catText = badgeEl ? badgeEl.textContent.trim().toLowerCase() : "";
+                        let match = selectedCat === "all" || catText === selectedCat;
+                        if (selectedCat === "settings" && catText === "account") match = true;
+                        if (selectedCat === "auth" && (catText === "auth" || catText === "system")) match = true;
                         card.style.display = match ? "" : "none";
                     });
                 });

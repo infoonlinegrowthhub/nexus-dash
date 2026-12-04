@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Full-Page SEO & GEO Blog Article Studio with BlogPosting JSON-LD and Quill.js editor.">
+    <title>Blog Studio - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.2/quill.snow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.2/quill.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+        <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-wrapper">
+                    <div class="brand-badge">N</div>
+                    <div class="brand-details">
+                        <span class="brand-title site-brand-title">Nexus Dash</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
+                    <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+            <nav class="sidebar-content" id="sidebar-nav-container" aria-label="Sidebar Menu"></nav>
+            <div class="sidebar-footer">
+                <a href="profile.html" class="sidebar-user-tile">
+                    <div class="sidebar-user-avatar user-initials">AU</div>
+                    <div class="sidebar-user-details">
+                        <p class="sidebar-user-name" id="sidebar-user-name">Admin User</p>
+                        <p class="sidebar-user-role" id="sidebar-user-role">Super Admin</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle-btn" id="mobile-menu-open-btn" aria-label="Open sidebar">
+                        <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search admin workspace..." aria-label="Global search">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-pill"><span class="status-dot"></span><span id="topbar-status-text">System healthy</span></span>
+                    <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
+                        <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                        <span class="btn-badge"></span>
+                    </a>
+                    <a href="seo-settings.html" class="icon-btn topbar-help-btn" aria-label="SEO and GEO Hub">
+                        <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <div class="user-menu-wrapper">
+                        <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
+                            <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Super Admin</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <p class="dropdown-header-name" id="dropdown-user-name">Admin User</p>
+                                <p class="dropdown-header-email" id="dropdown-user-email">admin@nexusdash.in</p>
+                            </div>
+                            <a href="profile.html" class="dropdown-item"><i data-lucide="user" class="dropdown-icon"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i data-lucide="settings" class="dropdown-icon"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item text-danger"><i data-lucide="log-out" class="dropdown-icon"></i> Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <section class="page-header" aria-label="Blog Studio Header">
+                    <div>
+                        <h1 class="page-header-title" id="post-studio-heading">Write Blog Article</h1>
+                        <p class="page-header-subtitle">Full-page article editor with category mapping, featured LCP visual, and BlogPosting GEO schema</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="content.html" class="btn-secondary">
+                            <i data-lucide="arrow-left" style="width: 15px;"></i>
+                            <span>Back to Posts</span>
+                        </a>
+                        <button type="submit" form="post-studio-form" class="btn-primary">
+                            <i data-lucide="save" style="width: 15px;"></i>
+                            <span id="post-studio-save-label">Publish Article</span>
+                        </button>
+                    </div>
+                </section>
+
+                <form id="post-studio-form" novalidate>
+                    <div class="full-editor-grid">
+                        <div class="editor-main-column">
+                            <section class="card-panel">
+                                <div class="form-group">
+                                    <label for="be-title" class="form-label">Article Headline (H1)</label>
+                                    <input type="text" id="be-title" class="form-input" placeholder="e.g. Q4 E-Commerce & GEO Playbook" required minlength="4">
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="be-slug" class="form-label">URL Permalink Slug</label>
+                                        <input type="text" id="be-slug" class="form-input" placeholder="q4-ecommerce-geo-playbook" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="be-tags" class="form-label">Topic Tags (comma-separated)</label>
+                                        <input type="text" id="be-tags" class="form-input" value="GEO, E-Commerce, Optimization">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-top: 12px;">
+                                    <label class="form-label">Article Body (Rich Text)</label>
+                                    <input type="hidden" id="be-body-hidden" name="body">
+                                    <div id="be-quill-editor"></div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="editor-side-column editor-sidebar-sticky">
+                            <section class="card-panel">
+                                <div class="card-panel-header">
+                                    <h2 class="panel-title">Publishing &amp; Category</h2>
+                                </div>
+                                <div class="form-group">
+                                    <label for="be-category" class="form-label">Blog Category</label>
+                                    <select id="be-category" class="form-select-ctrl"></select>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="be-status" class="form-label">Publish Status</label>
+                                        <select id="be-status" class="form-select-ctrl">
+                                            <option value="Published">Published</option>
+                                            <option value="Draft">Draft</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="be-author" class="form-label">Author</label>
+                                        <input type="text" id="be-author" class="form-input" value="Admin User" required>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-top: 12px;">
+                                    <label for="be-image" class="form-label">Featured LCP Image URL</label>
+                                    <input type="text" id="be-image" class="form-input" value="assets/images/product-placeholder.svg">
+                                </div>
+                            </section>
+
+                            <section class="card-panel">
+                                <div class="card-panel-header">
+                                    <div>
+                                        <h2 class="panel-title">Article SEO &amp; GEO Schema</h2>
+                                        <p class="panel-subtitle">Live BlogPosting JSON-LD preview</p>
+                                    </div>
+                                    <span class="badge badge-info">JSON-LD</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="be-seo-title" class="form-label">Meta Title</label>
+                                    <input type="text" id="be-seo-title" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="be-seo-desc" class="form-label">Meta Description</label>
+                                    <textarea id="be-seo-desc" class="form-input" rows="3"></textarea>
+                                </div>
+                                <pre class="code-snippet-box" id="be-jsonld-preview"></pre>
+                            </section>
+                        </div>
+                    </div>
+                </form>
+            </main>
+
+            <footer class="app-footer">
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div class="footer-links">
+                    <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855" target="_blank" rel="noopener">+91 9032666855</a></span>
+                    &bull;
+                    <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">onlinegrowthhub.in</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="config/site.js"></script>
+    <script src="data/mock.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const posts = NexusStore.load("posts", MockContentPostsData);
+            const blogCats = NexusStore.load("categories", MockCategoriesData).filter(c => c.type === "Blog");
+            const catSelect = document.getElementById("be-category");
+            catSelect.innerHTML = blogCats.map(c => `<option value="${c.name}">${c.name}</option>`).join("") || `<option value="Announcements">Announcements</option>`;
+
+            const editor = initEditor("#be-quill-editor", {
+                placeholder: "Write your full SEO & GEO optimized blog article here...",
+                hiddenInputId: "be-body-hidden",
+                ariaLabel: "Blog Article Rich Text Editor"
+            });
+
+            const params = new URLSearchParams(window.location.search);
+            const editId = params.get("id");
+
+            function syncSchema() {
+                const title = document.getElementById("be-title").value.trim() || "Untitled Article";
+                const slug = document.getElementById("be-slug").value.trim() || "article";
+                const author = document.getElementById("be-author").value.trim() || "Admin User";
+                document.getElementById("be-jsonld-preview").textContent = JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BlogPosting",
+                    "headline": title,
+                    "url": `${SiteConfig.canonicalOrigin || "https://nexusdash.in"}/blog/${slug}`,
+                    "author": { "@type": "Person", "name": author },
+                    "publisher": { "@type": "Organization", "name": SiteConfig.appName }
+                }, null, 2);
+            }
+
+            if (editId) {
+                const found = posts.find(p => p.id === editId);
+                if (found) {
+                    document.getElementById("post-studio-heading").textContent = `Edit Post: ${found.title}`;
+                    document.getElementById("post-studio-save-label").textContent = "Update Post";
+                    document.getElementById("be-title").value = found.title || "";
+                    document.getElementById("be-slug").value = found.slug || "";
+                    document.getElementById("be-tags").value = found.tags || "";
+                    document.getElementById("be-author").value = found.author || "Admin User";
+                    document.getElementById("be-status").value = found.status || "Published";
+                    document.getElementById("be-image").value = found.image || "assets/images/product-placeholder.svg";
+                    document.getElementById("be-seo-title").value = found.seoTitle || "";
+                    document.getElementById("be-seo-desc").value = found.seoDesc || "";
+                    if (found.category) {
+                        if (!Array.from(catSelect.options).some(o => o.value === found.category)) {
+                            catSelect.insertAdjacentHTML("beforeend", `<option value="${found.category}">${found.category}</option>`);
+                        }
+                        catSelect.value = found.category;
+                    }
+                    if (editor && found.body) editor.clipboard.dangerouslyPasteHTML(found.body);
+                }
+            }
+
+            document.getElementById("be-title").addEventListener("input", (e) => {
+                if (!editId) {
+                    document.getElementById("be-slug").value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+                    document.getElementById("be-seo-title").value = e.target.value ? `${e.target.value} - Nexus Dash | nexusdash.in` : "";
+                }
+                syncSchema();
+            });
+            ["be-slug", "be-author"].forEach(id => document.getElementById(id).addEventListener("input", syncSchema));
+            syncSchema();
+
+            setupFormValidation("#post-studio-form", () => {
+                const title = document.getElementById("be-title").value.trim();
+                const words = editor ? editor.getText().trim().split(/\s+/).filter(Boolean).length : 120;
+                const readMins = Math.max(1, Math.ceil(words / 200)) + " min read";
+
+                const payload = {
+                    id: editId || ("POST-" + Math.floor(10 + Math.random() * 90)),
+                    title,
+                    slug: document.getElementById("be-slug").value.trim() || "post",
+                    author: document.getElementById("be-author").value.trim(),
+                    category: catSelect.value,
+                    tags: document.getElementById("be-tags").value.trim(),
+                    status: document.getElementById("be-status").value,
+                    views: editId ? (posts.find(p => p.id === editId)?.views || "0") : "0",
+                    date: "Today",
+                    readingTime: readMins,
+                    image: document.getElementById("be-image").value.trim(),
+                    seoTitle: document.getElementById("be-seo-title").value.trim(),
+                    seoDesc: document.getElementById("be-seo-desc").value.trim(),
+                    body: editor ? editor.root.innerHTML : ""
+                };
+
+                const idx = editId ? posts.findIndex(p => p.id === editId) : -1;
+                if (idx !== -1) {
+                    posts[idx] = payload;
+                    showToast(`Updated "${title}"`, "success");
+                } else {
+                    posts.unshift(payload);
+                    showToast(`Published "${title}"`, "success");
+                }
+                NexusStore.save("posts", posts);
+                setTimeout(() => { window.location.href = "content.html"; }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

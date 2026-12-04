@@ -21,15 +21,19 @@ Place Nexus Dash files under `public/nexus/` (`public/nexus/css/styles.css`, `pu
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Nexus Dash') }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('nexus/assets/images/favicon.svg') }}">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Nexus Dash') }} | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="{{ asset('nexus/assets/images/favicon-48.svg') }}">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="{{ asset('nexus/assets/images/favicon-96.svg') }}">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="{{ asset('nexus/assets/images/favicon-144.svg') }}">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="{{ asset('nexus/assets/images/favicon-192.svg') }}">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="{{ asset('nexus/css/styles.css') }}">
     <link rel="stylesheet" href="{{ asset('nexus/css/styles.css') }}">
     @stack('styles')
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -41,7 +45,7 @@ Place Nexus Dash files under `public/nexus/` (`public/nexus/css/styles.css`, `pu
                     <div class="brand-badge">{{ strtoupper(substr(config('app.name', 'N'), 0, 1)) }}</div>
                     <div class="brand-details">
                         <span class="brand-title">{{ config('app.name', 'Nexus Dash') }}</span>
-                        <span class="brand-subtitle">Admin Console</span>
+                        <span class="brand-subtitle">Enterprise Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -238,3 +242,4 @@ Across every generated backend view (Laravel, CodeIgniter, Core PHP, Django, Exp
 1. **Standard Table & Card Row Actions**: Always render `.action-btn-group` with `.action-view` (`eye`), `.action-edit` (`edit-2`), and `.action-delete` (`trash-2`) buttons. For view/inspect modals, call `openDetailModal({ title, subtitle, badge, badgeClass, fields, htmlContent })` from `js/modals.js`.
 2. **Rich Card Views**: Whenever displaying non-tabular entities (products, campaigns, rules, integrations, templates), render `.entity-grid` (3 columns on `>= 1024px`) containing `.entity-card` -> `.entity-card-icon.tone-*` + `.entity-meta-grid` + `.entity-card-footer`.
 3. **Zero-Void Settings & Profile**: Wrap profile and settings tabs in `.profile-grid` and `.settings-grid-2` (automatically 2 columns on desktop `>= 1024px`, 1 column on mobile) and use `.password-wrapper` + `.password-toggle-btn` for every password input.
+4. **Full-Page Studios & Mobile Table Cards**: Use `.full-editor-grid` + `.editor-sidebar-sticky` for product/article CRUD pages, put `data-label` on every `<td data-label="...">` with `.cell-nowrap` on IDs/dates/INR values, default currency to **INR (`₹`)**, pin `cdnjs.cloudflare.com` CDNs (`lucide/1.86.0`, `Chart.js/4.4.1`, `quill/2.0.2`), and include `@graph` JSON-LD, `/llms.txt`, `/robots.txt`, and HTTP `410` gone handlers for retired routes.

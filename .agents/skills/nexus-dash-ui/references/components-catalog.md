@@ -12,14 +12,18 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Title - App Name</title>
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <title>Page Title - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -31,7 +35,7 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Admin Console</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -131,9 +135,9 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
             </main>
 
             <footer class="app-footer">
-                <div>App Name v1.0.0</div>
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
                 <div class="footer-links">
-                    <a href="#">Privacy</a> &bull; <a href="#">Support</a>
+                    <a href="policies.html">Policies</a> &bull; <a href="seo-settings.html">SEO &amp; GEO</a>
                 </div>
             </footer>
         </div>
@@ -236,18 +240,18 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
             </thead>
             <tbody>
                 <tr>
-                    <td>#001</td>
-                    <td>
+                    <td data-label="ID" class="cell-nowrap">#001</td>
+                    <td data-label="User">
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <div class="avatar-badge-sm">SJ</div>
                             <div>
                                 <div class="table-cell-primary">Sarah Jenkins</div>
-                                <div class="table-cell-secondary">sarah@example.com</div>
+                                <div class="table-cell-secondary">sarah@nexusdash.in</div>
                             </div>
                         </div>
                     </td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td style="text-align: right;">
+                    <td data-label="Status" class="cell-nowrap"><span class="badge badge-success">Active</span></td>
+                    <td data-label="Actions" class="cell-nowrap" style="text-align: right;">
                         <div class="action-btn-group" style="justify-content: flex-end;">
                             <button type="button" class="action-btn action-view" title="View"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
                             <button type="button" class="action-btn action-edit" title="Edit"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
@@ -330,7 +334,7 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
               <label class="switch-toggle"><input type="checkbox" class="switch-input" checked><span class="switch-slider"></span></label>
           </div>
           <div class="entity-meta-grid">
-              <div class="entity-meta-item"><span class="entity-meta-label">Budget</span><span class="entity-meta-value">$1,200</span></div>
+              <div class="entity-meta-item"><span class="entity-meta-label">Budget</span><span class="entity-meta-value">₹85,000</span></div>
               <div class="entity-meta-item"><span class="entity-meta-label">Conversion</span><span class="entity-meta-value">4.8%</span></div>
           </div>
           <div class="entity-card-footer">
@@ -348,5 +352,8 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
 - **Kanban Board**: `.kanban-board-wrapper` -> `.kanban-board` -> 3 `.kanban-column` -> `.kanban-card-list` -> `.kanban-card.priority-high|.priority-medium|.priority-low` (with `.kanban-status-select` and `.action-btn-group`).
 - **Mobile-First Two-Pane Chat Inbox**: `.messages-layout` (add `.thread-active` on `< 1024px` when thread selected, with `.messages-back-btn` inside `.message-thread-header`) -> `.messages-sidebar` + `.message-thread-pane` (`.message-bubbles-area` + `.message-reply-container`).
 - **Notifications Center (Zero Double Box)**: `.kpi-grid-4` summary cards + `.notification-filter-bar` + `.notification-grid` -> `.notification-item.unread` with `.entity-card-icon.tone-*` and `.action-btn-group` (`View`, `Toggle Read`, `Delete`).
+- **Full-Page Studios (`product-editor.html`, `post-editor.html`)**: `.full-editor-grid` splits into a main content/Quill column and `.editor-sidebar-sticky` (`340px`) holding publish status, dynamic category dropdowns (`Categories`), live SERP preview, `.char-meter`, INR/GST margin calculators, and `.code-snippet-box` JSON-LD preview.
+- **Categories (`categories.html`) & Coupons (`coupons.html`)**: Unified Product & Blog category `.entity-card` cards with `.cat-thumb` (`44×44`) previews + INR/percentage coupon table with `.usage-progress` -> `.usage-progress-fill`.
+- **GST Invoices, Labels, Shipping, Indian Gateways, Policies & SEO (`invoices.html`, `shipping.html`, `payments.html`, `policies.html`, `seo-settings.html`)**: Uses `.print-invoice-sheet` (`A4` CGST/SGST/IGST Tax Invoice & `4×6` Barcode Courier Label), Indian carrier toggles (`Shiprocket`, `Delhivery`, `Blue Dart`, `DTDC`, `DHL`, `FedEx`), Gateway cards (`Razorpay`, `Cashfree`, `PhonePe`, `Paytm UPI`, `COD`, `Stripe`) with INR/USD switcher, dynamic Store Policy composer, and 4-tab GEO/@graph/`llms.txt`/`robots.txt`/48px Favicon/CWV/`410 Gone` hub.
 - **Balanced Two-Column Settings & Profile**: `.profile-grid` (`>= 1024px` 2-col identity card + edit form) and `.tab-container.card-panel` -> `.tab-pane` -> `.settings-grid-2` (`>= 1024px` 2-col settings cards/forms).
 - **Auth & 404**: `<body class="auth-layout">` + `.auth-theme-toggle` + `<div class="auth-card">` + `.password-wrapper` with `.password-toggle-btn`.

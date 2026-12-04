@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage INR & Percentage Promo Codes, Flash Coupons, and Minimum Cart Thresholds.">
+    <title>Coupons &amp; Promos - Nexus Dash | nexusdash.in</title>
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="assets/images/favicon-48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="96x96" href="assets/images/favicon-96.svg">
+    <link rel="icon" type="image/svg+xml" sizes="144x144" href="assets/images/favicon-144.svg">
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="assets/images/favicon-192.svg">
+    <script>try { document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light"); } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+        <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-wrapper">
+                    <div class="brand-badge">N</div>
+                    <div class="brand-details">
+                        <span class="brand-title site-brand-title">Nexus Dash</span>
+                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
+                    <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+            <nav class="sidebar-content" id="sidebar-nav-container" aria-label="Sidebar Menu"></nav>
+            <div class="sidebar-footer">
+                <a href="profile.html" class="sidebar-user-tile">
+                    <div class="sidebar-user-avatar user-initials">AU</div>
+                    <div class="sidebar-user-details">
+                        <p class="sidebar-user-name" id="sidebar-user-name">Admin User</p>
+                        <p class="sidebar-user-role" id="sidebar-user-role">Super Admin</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle-btn" id="mobile-menu-open-btn" aria-label="Open sidebar">
+                        <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search promo codes..." aria-label="Global search">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-pill"><span class="status-dot"></span><span id="topbar-status-text">System healthy</span></span>
+                    <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
+                        <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                        <span class="btn-badge"></span>
+                    </a>
+                    <a href="seo-settings.html" class="icon-btn topbar-help-btn" aria-label="SEO and GEO Hub">
+                        <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <div class="user-menu-wrapper">
+                        <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
+                            <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Super Admin</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <p class="dropdown-header-name" id="dropdown-user-name">Admin User</p>
+                                <p class="dropdown-header-email" id="dropdown-user-email">admin@nexusdash.in</p>
+                            </div>
+                            <a href="profile.html" class="dropdown-item"><i data-lucide="user" class="dropdown-icon"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i data-lucide="settings" class="dropdown-icon"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item text-danger"><i data-lucide="log-out" class="dropdown-icon"></i> Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <section class="page-header" aria-label="Coupons Header">
+                    <div>
+                        <h1 class="page-header-title">Coupons &amp; Discounts</h1>
+                        <p class="page-header-subtitle">Configure INR flat discounts, percentage codes, UPI offers, and expiry caps</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn-secondary" id="btn-export-coupons">
+                            <i data-lucide="download" style="width: 15px;"></i>
+                            <span>Export CSV</span>
+                        </button>
+                        <button type="button" class="btn-primary" id="btn-open-new-coupon">
+                            <i data-lucide="plus" style="width: 15px;"></i>
+                            <span>Create Coupon</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Coupon Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="cpn-search-input" class="table-search-input" placeholder="Search coupon code, description..." aria-label="Filter coupons">
+                            </div>
+                            <select id="cpn-type-filter" class="form-select" aria-label="Filter by discount type">
+                                <option value="all">All Discount Types</option>
+                                <option value="Percentage">Percentage (%)</option>
+                                <option value="Flat INR">Flat INR (â‚¹)</option>
+                                <option value="Free Shipping">Free Shipping</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="entity-grid" id="coupons-grid-container" aria-label="Coupon Cards"></section>
+            </main>
+
+            <footer class="app-footer">
+                <div>NexusDash v2.0 &bull; Engineered by <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">Online Growth Hub</a></div>
+                <div class="footer-links">
+                    <span>Hire Us for Custom Development: <a href="https://wa.me/919032666855" target="_blank" rel="noopener">+91 9032666855</a></span>
+                    &bull;
+                    <a href="https://onlinegrowthhub.in/" target="_blank" rel="noopener">onlinegrowthhub.in</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- CREATE / EDIT COUPON MODAL -->
+    <div class="modal-overlay" id="modal-coupon" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 580px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="cpn-modal-title">Create Promo Coupon</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="coupon-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="cpn-code" class="form-label">Coupon Code</label>
+                            <input type="text" id="cpn-code" class="form-input" style="text-transform: uppercase; font-weight: 700;" placeholder="e.g. MEGA500" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="cpn-type" class="form-label">Discount Type</label>
+                            <select id="cpn-type" class="form-select-ctrl">
+                                <option value="Percentage">Percentage (%)</option>
+                                <option value="Flat INR">Flat INR (â‚¹)</option>
+                                <option value="Free Shipping">Free Shipping</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="cpn-discount" class="form-label">Discount Display Value</label>
+                            <input type="text" id="cpn-discount" class="form-input" placeholder="20% or â‚¹500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpn-min" class="form-label">Min Order Value (â‚¹)</label>
+                            <input type="text" id="cpn-min" class="form-input" value="â‚¹999" required>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="cpn-limit" class="form-label">Usage Limit</label>
+                            <input type="number" id="cpn-limit" class="form-input" value="500" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpn-expiry" class="form-label">Expiry Date</label>
+                            <input type="text" id="cpn-expiry" class="form-input" value="31 Dec 2026" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="cpn-desc" class="form-label">Offer Terms Description</label>
+                        <textarea id="cpn-desc" class="form-input" rows="2" required minlength="4"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary" id="cpn-submit-btn">Save Coupon</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="config/site.js"></script>
+    <script src="data/mock.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const coupons = NexusStore.load("coupons", MockCouponsData);
+            const container = document.getElementById("coupons-grid-container");
+            const searchInput = document.getElementById("cpn-search-input");
+            const typeFilter = document.getElementById("cpn-type-filter");
+            let editingCpnId = null;
+
+            function renderCoupons() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const typeVal = typeFilter?.value || "all";
+                let html = "";
+
+                coupons.forEach((c) => {
+                    if (typeVal !== "all" && c.type !== typeVal) return;
+                    if (q && !(`${c.code} ${c.desc} ${c.type}`.toLowerCase().includes(q))) return;
+
+                    const pct = Math.min(100, Math.round((c.used / Math.max(1, c.limit)) * 100));
+                    html += `
+                        <div class="entity-card">
+                            <div class="entity-card-header">
+                                <div class="entity-card-head-left">
+                                    <div class="entity-card-icon tone-warning"><i data-lucide="ticket" style="width: 17px; height: 17px;"></i></div>
+                                    <div class="entity-card-title-group">
+                                        <h3 class="entity-card-title">${c.code}</h3>
+                                        <p class="entity-card-subtitle">${c.type} &bull; Expires ${c.expiry}</p>
+                                    </div>
+                                </div>
+                                <label class="switch-toggle" aria-label="Toggle coupon status">
+                                    <input type="checkbox" class="switch-input" ${c.active ? 'checked' : ''} onchange="toggleCoupon('${c.id}', this.checked)">
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <p class="entity-card-desc">${c.desc}</p>
+                            <div class="entity-meta-grid">
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Discount</span>
+                                    <span class="entity-meta-value" style="color: var(--color-primary-text);">${c.discount}</span>
+                                </div>
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Min Order</span>
+                                    <span class="entity-meta-value">${c.minOrder}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--color-text-subtle); font-weight:600;">
+                                    <span>Redemptions</span>
+                                    <span>${c.used} / ${c.limit} (${pct}%)</span>
+                                </div>
+                                <div class="usage-progress"><div class="usage-progress-bar" style="width:${pct}%"></div></div>
+                            </div>
+                            <div class="entity-card-footer">
+                                <span class="badge ${c.active ? 'badge-success' : 'badge-warning'}">${c.active ? 'Active' : 'Paused'}</span>
+                                <div class="action-btn-group">
+                                    <button type="button" class="action-btn action-view" title="Inspect coupon" onclick="viewCoupon('${c.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit coupon" onclick="editCoupon('${c.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete coupon" onclick="deleteCoupon('${c.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html || `<div class="card-panel" style="grid-column:1/-1; text-align:center; color:var(--color-text-subtle);">No matching promo coupons found.</div>`;
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            window.toggleCoupon = (id, checked) => {
+                const c = coupons.find(x => x.id === id);
+                if (!c) return;
+                c.active = checked;
+                NexusStore.save("coupons", coupons);
+                renderCoupons();
+                showToast(`Coupon ${c.code} ${checked ? "activated" : "paused"}`, "info");
+            };
+
+            window.viewCoupon = (id) => {
+                const c = coupons.find(x => x.id === id);
+                if (!c) return;
+                openDetailModal({
+                    title: c.code,
+                    subtitle: `${c.type} Offer â€¢ ${c.id}`,
+                    badge: c.active ? "Active" : "Paused",
+                    badgeClass: c.active ? "badge-success" : "badge-warning",
+                    fields: [
+                        { label: "Discount Value", value: c.discount },
+                        { label: "Min Cart Subtotal", value: c.minOrder },
+                        { label: "Redemptions", value: `${c.used} of ${c.limit}` },
+                        { label: "Valid Until", value: c.expiry }
+                    ],
+                    htmlContent: `<p>${c.desc}</p>`
+                });
+            };
+
+            window.editCoupon = (id) => {
+                const c = coupons.find(x => x.id === id);
+                if (!c) return;
+                editingCpnId = id;
+                document.getElementById("cpn-modal-title").textContent = `Edit ${c.code}`;
+                document.getElementById("cpn-submit-btn").textContent = "Save Changes";
+                document.getElementById("cpn-code").value = c.code;
+                document.getElementById("cpn-type").value = c.type;
+                document.getElementById("cpn-discount").value = c.discount;
+                document.getElementById("cpn-min").value = c.minOrder;
+                document.getElementById("cpn-limit").value = c.limit;
+                document.getElementById("cpn-expiry").value = c.expiry;
+                document.getElementById("cpn-desc").value = c.desc;
+                openModal("modal-coupon");
+            };
+
+            window.deleteCoupon = (id) => {
+                const idx = coupons.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const c = coupons[idx];
+                confirmAction("Delete Coupon", `Delete promo code ${c.code}?`, () => {
+                    coupons.splice(idx, 1);
+                    NexusStore.save("coupons", coupons);
+                    renderCoupons();
+                    showToast(`Removed coupon ${c.code}`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-new-coupon").addEventListener("click", () => {
+                editingCpnId = null;
+                document.getElementById("cpn-modal-title").textContent = "Create Promo Coupon";
+                document.getElementById("cpn-submit-btn").textContent = "Create Coupon";
+                document.getElementById("coupon-form").reset();
+                document.getElementById("cpn-min").value = "â‚¹999";
+                document.getElementById("cpn-limit").value = 500;
+                document.getElementById("cpn-expiry").value = "31 Dec 2026";
+                openModal("modal-coupon");
+            });
+
+            document.getElementById("btn-export-coupons").addEventListener("click", () => {
+                const csv = "Code,Type,Discount,MinOrder,Used,Limit,Expiry,Active\n" +
+                    coupons.map(c => `"${c.code}","${c.type}","${c.discount}","${c.minOrder}",${c.used},${c.limit},"${c.expiry}",${c.active}`).join("\n");
+                const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "coupons-export.csv";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast("Exported coupons-export.csv", "success");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderCoupons);
+            if (typeFilter) typeFilter.addEventListener("change", renderCoupons);
+            renderCoupons();
+
+            setupFormValidation("#coupon-form", (form) => {
+                const code = document.getElementById("cpn-code").value.trim().toUpperCase();
+                const type = document.getElementById("cpn-type").value;
+                const discount = document.getElementById("cpn-discount").value.trim();
+                const minOrder = document.getElementById("cpn-min").value.trim();
+                const limit = parseInt(document.getElementById("cpn-limit").value, 10) || 100;
+                const expiry = document.getElementById("cpn-expiry").value.trim();
+                const desc = document.getElementById("cpn-desc").value.trim();
+
+                if (editingCpnId) {
+                    const existing = coupons.find(x => x.id === editingCpnId);
+                    if (existing) Object.assign(existing, { code, type, discount, minOrder, limit, expiry, desc });
+                    showToast(`Updated coupon ${code}`, "success");
+                } else {
+                    coupons.unshift({
+                        id: "CPN-" + Math.floor(10 + Math.random() * 90),
+                        code, type, discount, value: parseFloat(discount.replace(/[^0-9.]/g, "")) || 0,
+                        minOrder, maxCap: "â‚¹1,000", used: 0, limit, expiry, active: true, desc
+                    });
+                    showToast(`Created coupon ${code}`, "success");
+                }
+
+                editingCpnId = null;
+                NexusStore.save("coupons", coupons);
+                renderCoupons();
+                closeModal("modal-coupon");
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
