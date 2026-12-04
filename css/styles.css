@@ -144,6 +144,7 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -156,7 +157,6 @@ body {
   min-height: 100vh;
   max-width: 100%;
   overflow-x: clip;
-  transition: background-color var(--transition-smooth), color var(--transition-smooth);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -304,7 +304,6 @@ svg {
   position: fixed;
   inset: 0;
   background-color: rgba(15, 23, 42, 0.52);
-  backdrop-filter: blur(2px);
   z-index: 998;
   display: none;
   opacity: 0;
@@ -725,7 +724,7 @@ svg {
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text-muted);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .icon-btn:hover {
@@ -972,7 +971,7 @@ html[data-theme="dark"] .moon-icon {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-primary {
@@ -1039,7 +1038,7 @@ html[data-theme="dark"] .moon-icon {
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .table-action-icon-btn:hover,
@@ -1088,7 +1087,7 @@ html[data-theme="dark"] .moon-icon {
   height: 30px;
   border-radius: var(--radius-xs);
   color: var(--color-text-subtle);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .view-toggle-btn.active {
@@ -1360,7 +1359,7 @@ html[data-theme="dark"] .moon-icon {
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-xs);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
   text-align: left;
   width: 100%;
   min-width: 0;
@@ -2194,7 +2193,6 @@ html[data-theme="dark"] .moon-icon {
   position: fixed;
   inset: 0;
   background-color: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(3px);
   z-index: 1200;
   display: none;
   align-items: center;
@@ -2683,7 +2681,7 @@ html[data-theme="dark"] .moon-icon {
   color: var(--color-text-muted);
   font-size: 0.8rem;
   font-weight: 600;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .filter-pill:hover {

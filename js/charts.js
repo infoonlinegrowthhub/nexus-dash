@@ -27,6 +27,7 @@ if (window.Chart) {
     Chart.defaults.font.family = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
     Chart.defaults.font.size = 12;
     Chart.defaults.borderColor = colors.grid;
+    Chart.defaults.animation = { duration: 280 };
 }
 
 function refreshChartsTheme() {
