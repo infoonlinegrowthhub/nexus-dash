@@ -199,6 +199,13 @@ class DataTableController {
         `;
 
         for (let p = 1; p <= totalPages; p++) {
+            const shouldRender = totalPages <= 7 || p === 1 || p === totalPages || Math.abs(p - this.currentPage) <= 1;
+            if (!shouldRender) {
+                if (p === 2 || p === totalPages - 1) {
+                    paginationHtml += `<span style="padding: 0 4px; color: var(--color-text-subtle);">…</span>`;
+                }
+                continue;
+            }
             const activeClass = p === this.currentPage ? " active" : "";
             paginationHtml += `
                 <button type="button" class="pagination-btn page-num${activeClass}" data-page="${p}">

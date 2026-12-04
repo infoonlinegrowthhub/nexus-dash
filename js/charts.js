@@ -7,11 +7,72 @@ let activityChartInstance = null;
 let statusDonutChartInstance = null;
 let analyticsInstances = {};
 
-// Configure global Chart.js defaults for high visibility
+function getChartThemeColors() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    return {
+        isDark,
+        text: isDark ? "#cbd5e1" : "#334155",
+        mutedText: isDark ? "#94a3b8" : "#475569",
+        grid: isDark ? "#1e293b" : "#e2e8f0",
+        surface: isDark ? "#131c2e" : "#ffffff",
+        secondaryLine: isDark ? "#94a3b8" : "#64748b",
+        tooltipBg: isDark ? "#020617" : "#0f172a"
+    };
+}
+
+// Configure global Chart.js defaults for crisp typography
 if (window.Chart) {
-    Chart.defaults.color = "#334155";
-    Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
-    Chart.defaults.borderColor = "#e2e8f0";
+    const colors = getChartThemeColors();
+    Chart.defaults.color = colors.text;
+    Chart.defaults.font.family = "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    Chart.defaults.font.size = 12;
+    Chart.defaults.borderColor = colors.grid;
+}
+
+function refreshChartsTheme() {
+    if (!window.Chart) return;
+    const colors = getChartThemeColors();
+    Chart.defaults.color = colors.text;
+    Chart.defaults.borderColor = colors.grid;
+
+    if (activityChartInstance) {
+        const dsSecondary = activityChartInstance.data.datasets[1];
+        if (dsSecondary) dsSecondary.borderColor = colors.secondaryLine;
+        const dsPrimary = activityChartInstance.data.datasets[0];
+        if (dsPrimary) dsPrimary.pointBackgroundColor = colors.surface;
+        activityChartInstance.options.plugins.legend.labels.color = colors.text;
+        activityChartInstance.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+        activityChartInstance.options.scales.x.ticks.color = colors.mutedText;
+        activityChartInstance.options.scales.y.ticks.color = colors.mutedText;
+        activityChartInstance.options.scales.y.grid.color = colors.grid;
+        activityChartInstance.update();
+    }
+
+    if (statusDonutChartInstance) {
+        statusDonutChartInstance.data.datasets[0].borderColor = colors.surface;
+        statusDonutChartInstance.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+        statusDonutChartInstance.update();
+    }
+
+    Object.values(analyticsInstances).forEach(chart => {
+        if (!chart) return;
+        if (chart.options.plugins?.legend?.labels) {
+            chart.options.plugins.legend.labels.color = colors.text;
+        }
+        if (chart.options.plugins?.tooltip) {
+            chart.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+        }
+        if (chart.config.type === "pie" || chart.config.type === "doughnut") {
+            chart.data.datasets.forEach(ds => { ds.borderColor = colors.surface; });
+        }
+        if (chart.options.scales) {
+            Object.values(chart.options.scales).forEach(scale => {
+                if (scale.ticks) scale.ticks.color = colors.mutedText;
+                if (scale.grid) scale.grid.color = colors.grid;
+            });
+        }
+        chart.update();
+    });
 }
 
 function initCharts() {
@@ -23,11 +84,12 @@ function initActivityLineChart(initialRange = "7d") {
     const canvas = document.getElementById("activity-line-chart");
     if (!canvas || !window.Chart) return;
 
+    const colors = getChartThemeColors();
     const dataConfig = ChartDataSets.activity[initialRange] || ChartDataSets.activity["7d"];
     const ctx = canvas.getContext("2d");
 
     const primaryGradient = ctx.createLinearGradient(0, 0, 0, 300);
-    primaryGradient.addColorStop(0, "rgba(16, 185, 129, 0.2)");
+    primaryGradient.addColorStop(0, "rgba(16, 185, 129, 0.22)");
     primaryGradient.addColorStop(1, "rgba(16, 185, 129, 0.0)");
 
     if (activityChartInstance) {
@@ -47,7 +109,7 @@ function initActivityLineChart(initialRange = "7d") {
                     borderWidth: 2.5,
                     fill: true,
                     tension: 0.35,
-                    pointBackgroundColor: "#ffffff",
+                    pointBackgroundColor: colors.surface,
                     pointBorderColor: "#10b981",
                     pointBorderWidth: 2,
                     pointRadius: 4,
@@ -56,7 +118,7 @@ function initActivityLineChart(initialRange = "7d") {
                 {
                     label: "Previous Period",
                     data: dataConfig.secondarySeries,
-                    borderColor: "#64748b",
+                    borderColor: colors.secondaryLine,
                     borderWidth: 1.8,
                     borderDash: [4, 4],
                     fill: false,
@@ -78,12 +140,12 @@ function initActivityLineChart(initialRange = "7d") {
                         boxWidth: 12,
                         boxHeight: 12,
                         usePointStyle: true,
-                        color: "#334155",
-                        font: { weight: "600" }
+                        color: colors.text,
+                        font: { weight: "600", size: 12 }
                     }
                 },
                 tooltip: {
-                    backgroundColor: "#0f172a",
+                    backgroundColor: colors.tooltipBg,
                     padding: 10,
                     cornerRadius: 8
                 }
@@ -91,14 +153,14 @@ function initActivityLineChart(initialRange = "7d") {
             scales: {
                 x: {
                     grid: { display: false },
-                    ticks: { color: "#64748b", font: { weight: "500" } }
+                    ticks: { color: colors.mutedText, font: { weight: "500", size: 12 } }
                 },
                 y: {
                     border: { dash: [3, 3] },
-                    grid: { color: "#e2e8f0" },
+                    grid: { color: colors.grid },
                     ticks: {
-                        color: "#64748b",
-                        font: { weight: "500" },
+                        color: colors.mutedText,
+                        font: { weight: "500", size: 12 },
                         callback: function (val) {
                             return val >= 1000 ? (val / 1000) + "k" : val;
                         }
@@ -124,6 +186,7 @@ function initStatusDonutChart() {
     const canvas = document.getElementById("status-donut-chart");
     if (!canvas || !window.Chart) return;
 
+    const colors = getChartThemeColors();
     const dataset = ChartDataSets.statusBreakdown;
 
     if (statusDonutChartInstance) {
@@ -138,8 +201,8 @@ function initStatusDonutChart() {
                 {
                     data: dataset.values,
                     backgroundColor: dataset.colors,
-                    borderWidth: 2,
-                    borderColor: "#ffffff",
+                    borderWidth: 2.5,
+                    borderColor: colors.surface,
                     hoverOffset: 4
                 }
             ]
@@ -147,11 +210,11 @@ function initStatusDonutChart() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: "75%",
+            cutout: "74%",
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: "#0f172a",
+                    backgroundColor: colors.tooltipBg,
                     padding: 10,
                     cornerRadius: 8,
                     callbacks: {
@@ -174,7 +237,19 @@ function initStatusDonutChart() {
  */
 function initAnalyticsCharts() {
     if (!window.Chart) return;
+    const colors = getChartThemeColors();
     const aData = ChartDataSets.analytics;
+
+    const sharedScales = {
+        x: {
+            grid: { display: false },
+            ticks: { color: colors.mutedText, font: { weight: "500", size: 12 } }
+        },
+        y: {
+            grid: { color: colors.grid },
+            ticks: { color: colors.mutedText, font: { weight: "500", size: 12 } }
+        }
+    };
 
     // 1. Traffic Trend Line Chart
     const trafficCanvas = document.getElementById("chart-traffic-trend");
@@ -188,24 +263,34 @@ function initAnalyticsCharts() {
                         label: "Organic Search",
                         data: aData.trafficTrend.organic,
                         borderColor: "#10b981",
-                        backgroundColor: "rgba(16, 185, 129, 0.1)",
+                        backgroundColor: "rgba(16, 185, 129, 0.12)",
+                        borderWidth: 2.5,
                         fill: true,
-                        tension: 0.3
+                        tension: 0.35
                     },
                     {
                         label: "Referral / Direct",
                         data: aData.trafficTrend.referral,
                         borderColor: "#3b82f6",
-                        borderDash: [3, 3],
+                        borderWidth: 2,
+                        borderDash: [4, 4],
                         fill: false,
-                        tension: 0.3
+                        tension: 0.35
                     }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { position: "top", align: "end" } }
+                plugins: {
+                    legend: {
+                        position: "top",
+                        align: "end",
+                        labels: { color: colors.text, font: { weight: "600", size: 12 } }
+                    },
+                    tooltip: { backgroundColor: colors.tooltipBg, padding: 10, cornerRadius: 8 }
+                },
+                scales: sharedScales
             }
         });
     }
@@ -227,7 +312,11 @@ function initAnalyticsCharts() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } }
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { backgroundColor: colors.tooltipBg, padding: 10, cornerRadius: 8 }
+                },
+                scales: sharedScales
             }
         });
     }
@@ -241,13 +330,21 @@ function initAnalyticsCharts() {
                 labels: aData.deviceBreakdown.labels,
                 datasets: [{
                     data: aData.deviceBreakdown.values,
-                    backgroundColor: aData.deviceBreakdown.colors
+                    backgroundColor: aData.deviceBreakdown.colors,
+                    borderWidth: 2,
+                    borderColor: colors.surface
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { position: "bottom" } }
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: { color: colors.text, font: { weight: "600", size: 12 }, padding: 14 }
+                    },
+                    tooltip: { backgroundColor: colors.tooltipBg, padding: 10, cornerRadius: 8 }
+                }
             }
         });
     }
@@ -270,7 +367,20 @@ function initAnalyticsCharts() {
                 indexAxis: "y",
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } }
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { backgroundColor: colors.tooltipBg, padding: 10, cornerRadius: 8 }
+                },
+                scales: {
+                    x: {
+                        grid: { color: colors.grid },
+                        ticks: { color: colors.mutedText, font: { weight: "500", size: 12 } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: colors.mutedText, font: { weight: "500", size: 12 } }
+                    }
+                }
             }
         });
     }

@@ -6,6 +6,10 @@
     <meta name="description" content="Nexus Dash - Administrator Profile">
     <title>Profile - Nexus Dash</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -50,6 +54,10 @@
                     </div>
                 </div>
                 <div class="topbar-right">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        <span id="topbar-status-text">System healthy</span>
+                    </span>
                     <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
                         <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
                     </button>
@@ -57,9 +65,16 @@
                         <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
                         <span class="btn-badge"></span>
                     </a>
+                    <a href="settings.html" class="icon-btn topbar-help-btn" aria-label="Help and settings">
+                        <i data-lucide="help-circle" style="width: 18px; height: 18px;"></i>
+                    </a>
                     <div class="user-menu-wrapper">
                         <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
                             <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Administrator</span>
+                            </div>
                             <i data-lucide="chevron-down" class="dropdown-chevron"></i>
                         </button>
                         <div class="user-dropdown" id="user-dropdown-menu" role="menu">
@@ -84,14 +99,14 @@
                     </div>
                 </section>
 
-                <div class="card-panel" style="max-width: 640px;">
-                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
-                        <div style="width: 64px; height: 64px; border-radius: var(--radius-md); background: #334155; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700;">
+                <div class="card-panel profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-lg">
                             <span class="user-initials">AU</span>
                         </div>
                         <div>
                             <h2 style="font-size: 18px; font-weight: 700;" id="profile-display-name">Admin User</h2>
-                            <p style="font-size: 13px; color: var(--color-text-muted);" id="profile-display-role">Administrator &bull; Primary Workspace Owner</p>
+                            <p style="font-size: 13.5px; color: var(--color-text-muted); margin-top: 2px;" id="profile-display-role">Administrator &bull; Primary Workspace Owner</p>
                         </div>
                     </div>
 
@@ -111,7 +126,7 @@
                             <input type="text" id="prof-title" class="form-input" value="Administrator" required>
                         </div>
 
-                        <div style="display: flex; gap: 10px; margin-top: 8px;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
                             <button type="submit" class="btn-primary">Update Profile</button>
                             <button type="reset" class="btn-secondary">Revert</button>
                         </div>

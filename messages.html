@@ -6,6 +6,10 @@
     <meta name="description" content="Nexus Dash - Messages & Communications Inbox">
     <title>Messages - Nexus Dash</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="css/styles.css">
     
     <!-- Quill.js CDN -->
@@ -54,6 +58,10 @@
                     </div>
                 </div>
                 <div class="topbar-right">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        <span id="topbar-status-text">System healthy</span>
+                    </span>
                     <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
                         <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
                     </button>
@@ -61,9 +69,16 @@
                         <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
                         <span class="btn-badge"></span>
                     </a>
+                    <a href="settings.html" class="icon-btn topbar-help-btn" aria-label="Help and settings">
+                        <i data-lucide="help-circle" style="width: 18px; height: 18px;"></i>
+                    </a>
                     <div class="user-menu-wrapper">
                         <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
                             <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Administrator</span>
+                            </div>
                             <i data-lucide="chevron-down" class="dropdown-chevron"></i>
                         </button>
                         <div class="user-dropdown" id="user-dropdown-menu" role="menu">
@@ -93,7 +108,7 @@
                     <!-- Left: Conversation list -->
                     <div class="messages-sidebar">
                         <div class="messages-sidebar-header">
-                            <input type="text" class="search-input" placeholder="Filter chats..." aria-label="Filter chats" style="height: 34px;">
+                            <input type="text" id="chat-filter-input" class="search-input" placeholder="Filter chats..." aria-label="Filter chats" style="height: 36px; padding-left: 12px;">
                         </div>
                         <div class="messages-list" id="conversations-list-container">
                             <!-- Populated dynamically -->
@@ -153,30 +168,49 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Render Conversations
             const convContainer = document.getElementById("conversations-list-container");
-            let convHtml = "";
-            MockMessagesData.conversations.forEach((c, idx) => {
-                convHtml += `
-                    <div class="conversation-item ${idx === 0 ? 'active' : ''}">
-                        <div class="conversation-avatar">${c.avatar}</div>
-                        <div class="conversation-details">
-                            <div class="conversation-top">
-                                <span class="conversation-name">${c.name}</span>
-                                <span class="conversation-time">${c.time}</span>
-                            </div>
-                            <div class="conversation-preview">${c.lastMessage}</div>
-                        </div>
-                    </div>
-                `;
-            });
-            if (convContainer) convContainer.innerHTML = convHtml;
-
-            // Render Thread
             const bubblesContainer = document.getElementById("message-bubbles-container");
+            const chatFilterInput = document.getElementById("chat-filter-input");
+            const threadAvatar = document.getElementById("thread-avatar");
+            const threadName = document.getElementById("thread-name");
+            const threadStatus = document.getElementById("thread-status");
+
+            let activeConvId = MockMessagesData.conversations[0]?.id || "MSG-1";
+
+            function renderConversations() {
+                if (!convContainer) return;
+                const query = (chatFilterInput ? chatFilterInput.value : "").trim().toLowerCase();
+                let convHtml = "";
+                MockMessagesData.conversations.forEach((c) => {
+                    if (query && !(`${c.name} ${c.lastMessage}`.toLowerCase().includes(query))) return;
+                    const isActive = c.id === activeConvId;
+                    convHtml += `
+                        <div class="conversation-item ${isActive ? 'active' : ''}" data-conv-id="${c.id}" role="button" tabindex="0">
+                            <div class="conversation-avatar">${c.avatar}</div>
+                            <div class="conversation-details">
+                                <div class="conversation-top">
+                                    <span class="conversation-name">${c.name}</span>
+                                    <span class="conversation-time">${c.time}</span>
+                                </div>
+                                <div class="conversation-preview">${c.lastMessage}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                convContainer.innerHTML = convHtml || `<div style="padding: 20px; text-align: center; color: var(--color-text-muted); font-size: 13px;">No matching chats</div>`;
+            }
+
             function renderThread() {
+                const activeConv = MockMessagesData.conversations.find(c => c.id === activeConvId) || MockMessagesData.conversations[0];
+                if (activeConv) {
+                    if (threadAvatar) threadAvatar.textContent = activeConv.avatar;
+                    if (threadName) threadName.textContent = activeConv.name;
+                    if (threadStatus) threadStatus.textContent = `Active now • ${activeConv.role || "Contact"}`;
+                }
+
+                const messages = (MockMessagesData.threads && MockMessagesData.threads[activeConvId]) || MockMessagesData.thread || [];
                 let threadHtml = "";
-                MockMessagesData.thread.forEach(msg => {
+                messages.forEach(msg => {
                     const sideClass = msg.isMe ? "mine" : "theirs";
                     threadHtml += `
                         <div class="message-bubble-wrapper ${sideClass}">
@@ -187,8 +221,27 @@
                         </div>
                     `;
                 });
-                if (bubblesContainer) bubblesContainer.innerHTML = threadHtml;
+                if (bubblesContainer) {
+                    bubblesContainer.innerHTML = threadHtml;
+                    bubblesContainer.scrollTop = bubblesContainer.scrollHeight;
+                }
             }
+
+            if (convContainer) {
+                convContainer.addEventListener("click", (e) => {
+                    const item = e.target.closest(".conversation-item");
+                    if (!item) return;
+                    activeConvId = item.getAttribute("data-conv-id");
+                    renderConversations();
+                    renderThread();
+                });
+            }
+
+            if (chatFilterInput) {
+                chatFilterInput.addEventListener("input", renderConversations);
+            }
+
+            renderConversations();
             renderThread();
 
             // Initialize Compact Quill Editor
@@ -212,18 +265,28 @@
                         return;
                     }
 
-                    MockMessagesData.thread.push({
+                    if (!MockMessagesData.threads) MockMessagesData.threads = {};
+                    if (!MockMessagesData.threads[activeConvId]) MockMessagesData.threads[activeConvId] = [];
+
+                    const newMsg = {
                         id: "th-" + Date.now(),
                         sender: "Admin User",
                         avatar: "AU",
                         isMe: true,
                         time: "Just now",
                         text: text
-                    });
+                    };
+                    MockMessagesData.threads[activeConvId].push(newMsg);
 
+                    const conv = MockMessagesData.conversations.find(c => c.id === activeConvId);
+                    if (conv) {
+                        conv.lastMessage = text;
+                        conv.time = "Just now";
+                    }
+
+                    renderConversations();
                     renderThread();
                     replyEditor.setText("");
-                    bubblesContainer.scrollTop = bubblesContainer.scrollHeight;
                     showToast("Message delivered", "success");
                 });
             }

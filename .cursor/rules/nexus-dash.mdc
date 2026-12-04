@@ -1,0 +1,18 @@
+---
+description: Enforce Nexus Dash UI/UX design system, exact HTML shell, mobile/desktop responsiveness, and multi-framework conversion standards.
+globs: "**/*"
+alwaysApply: true
+---
+
+# Nexus Dash UI Rules
+
+Always follow `.agents/skills/nexus-dash-ui/SKILL.md` and its references:
+- `.agents/skills/nexus-dash-ui/references/design-system.md`
+- `.agents/skills/nexus-dash-ui/references/components-catalog.md`
+- `.agents/skills/nexus-dash-ui/references/framework-guides.md`
+
+Non-negotiable requirements:
+1. Keep `css/styles.css` intact and load `Plus Jakarta Sans` + `Inter` Google Fonts with the early `data-theme` inline script in `<head>`.
+2. Never add Bootstrap CSS or conflicting global Tailwind resets on top of `css/styles.css`.
+3. Preserve `.app-container` -> `.sidebar` + `.main-wrapper` -> `.topbar` + `.content-container` + `.app-footer`.
+4. Wrap all `.data-table` elements inside `.table-responsive-wrapper`, use `.form-grid-2` for two-column forms, and ensure zero horizontal overflow on 360px mobile, 768px tablet, 1366px laptop, and 1440px+ desktop.

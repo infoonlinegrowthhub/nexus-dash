@@ -6,6 +6,10 @@
     <meta name="description" content="Nexus Dash - Clean, modular, responsive open-source admin template built with vanilla web technologies.">
     <title>Dashboard - Nexus Dash</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 
     <!-- Global Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
@@ -82,7 +86,7 @@
                         <span class="btn-badge"></span>
                     </a>
 
-                    <a href="settings.html" class="icon-btn" aria-label="Help and settings">
+                    <a href="settings.html" class="icon-btn topbar-help-btn" aria-label="Help and settings">
                         <i data-lucide="help-circle" style="width: 18px; height: 18px;"></i>
                     </a>
 
@@ -246,7 +250,18 @@
                     </div>
 
                     <div class="template-pages-grid">
-                        <!-- 1. Analytics -->
+                        <!-- 1. Dashboard -->
+                        <div class="template-page-card">
+                            <div class="template-page-card-header">
+                                <div class="template-page-icon"><i data-lucide="layout-grid" style="width: 16px; height: 16px;"></i></div>
+                                <span class="badge badge-info">Overview</span>
+                            </div>
+                            <h3 class="template-page-title">Dashboard</h3>
+                            <p class="template-page-desc">Executive overview with 6 KPI cards, activity trends, status donut, quick actions & activity feed.</p>
+                            <a href="index.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
+                        </div>
+
+                        <!-- 2. Analytics -->
                         <div class="template-page-card">
                             <div class="template-page-card-header">
                                 <div class="template-page-icon"><i data-lucide="bar-chart-2" style="width: 16px; height: 16px;"></i></div>

@@ -6,6 +6,10 @@
     <meta name="description" content="Nexus Dash - Kanban Project Board">
     <title>Tasks - Nexus Dash</title>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -50,6 +54,10 @@
                     </div>
                 </div>
                 <div class="topbar-right">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        <span id="topbar-status-text">System healthy</span>
+                    </span>
                     <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
                         <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
                     </button>
@@ -57,9 +65,16 @@
                         <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
                         <span class="btn-badge"></span>
                     </a>
+                    <a href="settings.html" class="icon-btn topbar-help-btn" aria-label="Help and settings">
+                        <i data-lucide="help-circle" style="width: 18px; height: 18px;"></i>
+                    </a>
                     <div class="user-menu-wrapper">
                         <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
                             <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Administrator</span>
+                            </div>
                             <i data-lucide="chevron-down" class="dropdown-chevron"></i>
                         </button>
                         <div class="user-dropdown" id="user-dropdown-menu" role="menu">
@@ -147,7 +162,7 @@
                         <label for="task-title" class="form-label">Task Summary</label>
                         <input type="text" id="task-title" class="form-input" placeholder="e.g. Upgrade payment API webhooks" required minlength="4">
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-grid-2">
                         <div class="form-group">
                             <label for="task-category" class="form-label">Category</label>
                             <input type="text" id="task-category" class="form-input" placeholder="e.g. Backend" required>
@@ -202,6 +217,11 @@
                                     <span class="badge ${badgeClass}">${t.priority}</span>
                                     <span>Due ${t.dueDate}</span>
                                 </div>
+                                <select class="kanban-status-select" aria-label="Move task status" onchange="moveTaskToColumn('${t.id}', '${colKey}', this.value)">
+                                    <option value="todo" ${colKey === 'todo' ? 'selected' : ''}>Status: To do</option>
+                                    <option value="in_progress" ${colKey === 'in_progress' ? 'selected' : ''}>Status: In progress</option>
+                                    <option value="done" ${colKey === 'done' ? 'selected' : ''}>Status: Done</option>
+                                </select>
                             </div>
                         `;
                     });
@@ -212,6 +232,18 @@
                 attachDragEvents();
                 if (window.lucide) window.lucide.createIcons();
             }
+
+            window.moveTaskToColumn = function(taskId, fromCol, targetCol) {
+                if (fromCol === targetCol) return;
+                const items = MockTasksData[fromCol] || [];
+                const idx = items.findIndex(t => t.id === taskId);
+                if (idx !== -1) {
+                    const [moved] = items.splice(idx, 1);
+                    MockTasksData[targetCol].push(moved);
+                    renderBoard();
+                    showToast(`Task moved to ${targetCol.replace('_', ' ')}`, "success");
+                }
+            };
 
             function attachDragEvents() {
                 const cards = document.querySelectorAll(".kanban-card");
@@ -231,27 +263,24 @@
                 columns.forEach(col => {
                     col.addEventListener("dragover", (e) => {
                         e.preventDefault();
-                        col.style.backgroundColor = "var(--color-surface-hover)";
+                        col.classList.add("drag-over");
                     });
 
                     col.addEventListener("dragleave", () => {
-                        col.style.backgroundColor = "var(--color-bg)";
+                        col.classList.remove("drag-over");
                     });
 
                     col.addEventListener("drop", (e) => {
                         e.preventDefault();
-                        col.style.backgroundColor = "var(--color-bg)";
+                        col.classList.remove("drag-over");
                         const targetStatus = col.getAttribute("data-status");
 
                         // Find the dragged card across all columns
                         let foundItem = null;
-                        let sourceCol = null;
-
                         for (const key of ["todo", "in_progress", "done"]) {
                             const idx = MockTasksData[key].findIndex(t => t.id === draggedCardId);
                             if (idx !== -1) {
                                 foundItem = MockTasksData[key].splice(idx, 1)[0];
-                                sourceCol = key;
                                 break;
                             }
                         }

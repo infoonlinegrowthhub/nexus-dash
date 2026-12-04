@@ -36,9 +36,11 @@ function setTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("nexus_theme", theme);
 
-    if (window.Chart) {
+    if (typeof refreshChartsTheme === "function") {
+        refreshChartsTheme(theme);
+    } else if (window.Chart) {
         Chart.defaults.color = theme === "dark" ? "#cbd5e1" : "#334155";
-        Chart.defaults.borderColor = theme === "dark" ? "#334155" : "#e2e8f0";
+        Chart.defaults.borderColor = theme === "dark" ? "#1e293b" : "#e2e8f0";
     }
 
     // Update icon states if toggle button exists
@@ -130,6 +132,46 @@ function setupGlobalEventListeners() {
     if (openBtn) openBtn.addEventListener("click", openMobileSidebar);
     if (closeBtn) closeBtn.addEventListener("click", closeMobileSidebar);
     if (backdrop) backdrop.addEventListener("click", closeMobileSidebar);
+
+    // Close drawer automatically after tapping any sidebar link on mobile
+    if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+            if (e.target.closest(".sidebar-link") && window.innerWidth < 1024) {
+                closeMobileSidebar();
+            }
+        });
+    }
+
+    // Global Topbar Search Filter (syncs with table search or filters page cards/rows)
+    const globalSearchInput = document.querySelector(".topbar-search .search-input");
+    if (globalSearchInput) {
+        globalSearchInput.addEventListener("input", (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            const tableSearch = document.querySelector(".table-search-input");
+            if (tableSearch) {
+                tableSearch.value = e.target.value;
+                tableSearch.dispatchEvent(new Event("input", { bubbles: true }));
+                return;
+            }
+
+            const filterables = document.querySelectorAll(
+                ".template-page-card, .toggle-card, .product-card, .notification-item, .kanban-card, .conversation-item"
+            );
+            if (filterables.length > 0) {
+                filterables.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    item.style.display = query === "" || text.includes(query) ? "" : "none";
+                });
+                return;
+            }
+
+            const tableRows = document.querySelectorAll(".data-table tbody tr");
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = query === "" || text.includes(query) ? "" : "none";
+            });
+        });
+    }
 
     // User Dropdown
     const userMenuBtn = document.getElementById("user-menu-btn");

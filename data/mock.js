@@ -59,7 +59,7 @@ const ChartDataSets = {
 };
 
 const QuickActionsData = [
-    { id: "action-add-user", title: "Add User", description: "Create a new user account and assign roles", icon: "user-plus", modalId: "modal-add-user" },
+    { id: "action-add-user", title: "Add User", description: "Create a new user account and assign roles", icon: "user-plus", url: "users.html?action=add" },
     { id: "action-create-product", title: "Create Product", description: "Add an item to the catalog and inventory", icon: "package-plus", url: "products.html" },
     { id: "action-new-post", title: "New Post", description: "Publish a fresh article, notice, or update", icon: "file-plus", url: "content.html" },
     { id: "action-export-report", title: "Export Report", description: "Download analytical metrics as CSV", icon: "download", url: "reports.html" },
@@ -130,11 +130,29 @@ const MockContentPostsData = [
 
 const MockMessagesData = {
     conversations: [
-        { id: "MSG-1", name: "Sarah Jenkins", email: "sarah.j@example.com", avatar: "SJ", lastMessage: "Let's review the quarterly metrics before noon.", time: "10:32 AM", unread: 2 },
-        { id: "MSG-2", name: "Apex Global Dynamics", email: "mfoster@apexglobal.example", avatar: "AG", lastMessage: "Invoice for PO-9801 has been settled.", time: "Yesterday", unread: 0 },
-        { id: "MSG-3", name: "Michael Chang", email: "m.chang@example.com", avatar: "MC", lastMessage: "The database index update is completed.", time: "Nov 03", unread: 0 },
-        { id: "MSG-4", name: "Elena Rostova", email: "elena.r@example.com", avatar: "ER", lastMessage: "Can you review the draft post when free?", time: "Nov 01", unread: 0 }
+        { id: "MSG-1", name: "Sarah Jenkins", role: "Super Admin", email: "sarah.j@example.com", avatar: "SJ", lastMessage: "Let's review the quarterly metrics before noon.", time: "10:32 AM", unread: 2 },
+        { id: "MSG-2", name: "Apex Global Dynamics", role: "Enterprise Client", email: "mfoster@apexglobal.example", avatar: "AG", lastMessage: "Invoice for PO-9801 has been settled.", time: "Yesterday", unread: 0 },
+        { id: "MSG-3", name: "Michael Chang", role: "Manager", email: "m.chang@example.com", avatar: "MC", lastMessage: "The database index update is completed.", time: "Nov 03", unread: 0 },
+        { id: "MSG-4", name: "Elena Rostova", role: "Editor", email: "elena.r@example.com", avatar: "ER", lastMessage: "Can you review the draft post when free?", time: "Nov 01", unread: 0 }
     ],
+    threads: {
+        "MSG-1": [
+            { id: "th-1", sender: "Sarah Jenkins", avatar: "SJ", isMe: false, time: "10:15 AM", text: "Good morning! Did you get a chance to inspect the new analytics pipeline?" },
+            { id: "th-2", sender: "Admin User", avatar: "AU", isMe: true, time: "10:20 AM", text: "Yes, I verified the throughput rates. Everything is running within the sub-50ms latency window." },
+            { id: "th-3", sender: "Sarah Jenkins", avatar: "SJ", isMe: false, time: "10:32 AM", text: "Great news. Let's review the quarterly metrics before noon." }
+        ],
+        "MSG-2": [
+            { id: "th-201", sender: "Apex Global Dynamics", avatar: "AG", isMe: false, time: "Yesterday, 2:10 PM", text: "Hi team, we just processed the wire transfer for purchase order PO-9801." },
+            { id: "th-202", sender: "Admin User", avatar: "AU", isMe: true, time: "Yesterday, 2:45 PM", text: "Thank you! Invoice status has been marked as settled in your portal." }
+        ],
+        "MSG-3": [
+            { id: "th-301", sender: "Michael Chang", avatar: "MC", isMe: false, time: "Nov 03, 9:05 AM", text: "Composite index migration finished with zero downtime across all replicas." },
+            { id: "th-302", sender: "Admin User", avatar: "AU", isMe: true, time: "Nov 03, 9:18 AM", text: "Awesome work! Report query times dropped by 64%." }
+        ],
+        "MSG-4": [
+            { id: "th-401", sender: "Elena Rostova", avatar: "ER", isMe: false, time: "Nov 01, 4:20 PM", text: "Can you review the Q4 release notes draft when free?" }
+        ]
+    },
     thread: [
         { id: "th-1", sender: "Sarah Jenkins", avatar: "SJ", isMe: false, time: "10:15 AM", text: "Good morning! Did you get a chance to inspect the new analytics pipeline?" },
         { id: "th-2", sender: "Admin User", avatar: "AU", isMe: true, time: "10:20 AM", text: "Yes, I verified the throughput rates. Everything is running within the sub-50ms latency window." },

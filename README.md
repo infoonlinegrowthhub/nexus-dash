@@ -32,7 +32,9 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 - **Interactive Visualizations:** Responsive charts powered by **Chart.js** CDN (Line, Bar, Donut, Pie, Horizontal Bar).
 - **Clean Vector Icons:** Scalable vector icons via **Lucide Icons** CDN.
 - **Interactive Components:** Accessible modals, confirm dialogs, toast notifications, drag-and-drop Kanban pipeline, searchable/sortable/paginated data tables with multi-select checkboxes, and real CSV downloads.
-- **100% Responsive Grid:** Tested across mobile (360px, 390px), tablet (768px, 1024px), laptop (1280px), and desktop (1440px, 1920px) viewports with zero horizontal overflow and touch targets $\ge$ 44px.
+- **Crisp Modern Typography:** Loaded with **Plus Jakarta Sans** (headings & KPI numerals with `tabular-nums`) and **Inter** (UI & tables) plus clean system-UI fallbacks—eliminating thin Windows font rendering.
+- **100% Responsive & Zero Overflow:** Verified across compact phones (`360×800`, `390×844`), tablets (`768×1024`), laptops (`1280×720`, `1366×768`), and desktops (`1440×900+`) with zero horizontal clipping and accessible mobile touch targets.
+- **AI Agent & Multi-Framework Ready:** Ships with a universal Agent Skill ([`.agents/skills/nexus-dash-ui/SKILL.md`](.agents/skills/nexus-dash-ui/SKILL.md)), [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md), Cursor rules, and Copilot instructions—plus complete integration blueprints for **Laravel (Blade)**, **CodeIgniter 3/4**, **Core PHP**, **Django/Flask**, and **Express/React**.
 
 ---
 
@@ -69,6 +71,17 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 
 ```text
 nexus-dash/
+├── .agents/
+│   └── skills/
+│       └── nexus-dash-ui/
+│           ├── SKILL.md                 # Universal AI Agent Skill specification
+│           └── references/
+│               ├── design-system.md     # Tokens, typography, breakpoints & dark mode
+│               ├── components-catalog.md# Copy-paste HTML5 blueprints for all views
+│               └── framework-guides.md  # Laravel, CodeIgniter, Core PHP, Python & JS
+├── .cursor/rules/nexus-dash.mdc         # Cursor AI IDE auto-rule
+├── .github/copilot-instructions.md      # GitHub Copilot instructions
+├── AGENTS.md / CLAUDE.md / GEMINI.md    # Root multi-agent discovery files
 ├── assets/
 │   └── images/          # Clean SVG vector assets (avatar, product, empty-state, favicon)
 ├── config/
@@ -78,8 +91,8 @@ nexus-dash/
 ├── data/
 │   └── mock.js          # KPI metrics, chart datasets, users, products, tasks & table rows
 ├── js/
-│   ├── app.js           # Theme toggle, mobile drawer, dropdowns & navigation controller
-│   ├── charts.js        # Chart.js initialization (Dashboard & Analytics)
+│   ├── app.js           # Theme toggle, mobile drawer, dropdowns & global search controller
+│   ├── charts.js        # Theme-aware Chart.js initialization (Dashboard & Analytics)
 │   ├── editor.js        # Quill.js wrapper with character/word counters & hidden input sync
 │   ├── forms.js         # Client-side form validation with accessible error states
 │   ├── menu.js          # Sidebar grouped menu configuration and dynamic renderer
@@ -88,10 +101,28 @@ nexus-dash/
 │   └── toast.js         # Lightweight floating toast notification controller
 ├── .env.example         # Optional environment configuration placeholder
 ├── .gitignore           # Version control exclusions
-├── index.html           # Main dashboard view
+├── index.html           # Main dashboard view (+ 21 additional prebuilt HTML views)
 ├── LICENSE              # MIT License
 └── README.md            # Documentation and usage guide
 ```
+
+---
+
+## 🤖 Use with AI Coding Agents & Any Framework
+
+Want your AI coding agent (**Antigravity, Claude Code, Cursor, OpenAI Codex, Gemini CLI, Windsurf, or GitHub Copilot**) to build your **Laravel, CodeIgniter, Core PHP, Django, Flask, Express, or React/Next.js** admin panel using this exact Nexus Dash UI?
+
+### Option 1: Install the Skill into Any Existing Project
+Copy `.agents/skills/nexus-dash-ui/` (and optionally `AGENTS.md`) from this repo into your project root, plus copy `css/styles.css`, `assets/images/`, and `js/` into your framework's public static folder (e.g. `public/nexus/`).
+
+Then prompt your agent:
+> *"Use the `nexus-dash-ui` skill to build the admin layout, sidebar, dashboard KPIs, CRUD tables, and forms for this project, keeping the exact Nexus Dash UI and responsiveness."*
+
+### Option 2: Point Directly to GitHub
+Share `https://github.com/infoonlinegrowthhub/nexus-dash` with your agent and ask it to read:
+- `.agents/skills/nexus-dash-ui/SKILL.md`
+- `.agents/skills/nexus-dash-ui/references/framework-guides.md` (contains complete drop-in layouts for **Laravel Blade**, **CodeIgniter 3 & 4**, **Core PHP**, **Django/Flask**, and **Node/React**)
+- `.agents/skills/nexus-dash-ui/references/components-catalog.md` (copy-paste HTML5 components)
 
 ---
 
@@ -140,7 +171,8 @@ All colors and metrics are defined at the top of `css/styles.css`:
     --color-primary: #10b981;        /* Primary brand accent */
     --color-primary-hover: #059669;  /* Hover state */
     --color-surface: #ffffff;        /* Card surface */
-    --color-bg: #f8fafc;             /* Page background */
+    --color-bg: #f1f5f9;             /* Page background */
+    --color-border: #cbd5e1;         /* Crisp card & input borders */
     --radius-md: 10px;               /* Default border radius */
 }
 
@@ -148,6 +180,7 @@ All colors and metrics are defined at the top of `css/styles.css`:
 [data-theme="dark"] {
     --color-bg: #090d16;
     --color-surface: #131c2e;
+    --color-border: #334155;
 }
 ```
 

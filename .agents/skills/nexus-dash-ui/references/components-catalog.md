@@ -1,0 +1,323 @@
+# Nexus Dash — Complete Component & Page Blueprints
+
+Use these exact HTML structures and CSS classes when generating new pages or translating Nexus Dash views into any framework.
+
+---
+
+## 1. Master App Shell (Authenticated Pages)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title - App Name</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("nexus_theme") || "light");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+        <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-wrapper">
+                    <div class="brand-badge">N</div>
+                    <div class="brand-details">
+                        <span class="brand-title site-brand-title">Nexus Dash</span>
+                        <span class="brand-subtitle site-brand-subtitle">Admin Console</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
+                    <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+
+            <!-- Static/Server-Rendered Sidebar Groups (or #sidebar-nav-container for menu.js) -->
+            <nav class="sidebar-content" id="sidebar-nav-container" aria-label="Sidebar Menu">
+                <div class="sidebar-group">
+                    <h3 class="sidebar-group-title">Overview</h3>
+                    <ul class="sidebar-menu-list">
+                        <li class="sidebar-menu-item">
+                            <a href="/dashboard" class="sidebar-link active" aria-current="page">
+                                <div class="sidebar-link-content">
+                                    <i data-lucide="layout-grid" class="sidebar-icon"></i>
+                                    <span class="sidebar-link-label">Dashboard</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="profile.html" class="sidebar-user-tile">
+                    <div class="sidebar-user-avatar user-initials">AU</div>
+                    <div class="sidebar-user-details">
+                        <p class="sidebar-user-name" id="sidebar-user-name">Admin User</p>
+                        <p class="sidebar-user-role" id="sidebar-user-role">Administrator</p>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle-btn" id="mobile-menu-open-btn" aria-label="Open sidebar">
+                        <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search records..." aria-label="Global search">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        <span id="topbar-status-text">System healthy</span>
+                    </span>
+                    <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle theme">
+                        <i data-lucide="moon" class="theme-icon" style="width: 18px; height: 18px;"></i>
+                    </button>
+                    <a href="notifications.html" class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                        <span class="btn-badge"></span>
+                    </a>
+                    <a href="settings.html" class="icon-btn topbar-help-btn" aria-label="Settings">
+                        <i data-lucide="help-circle" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <div class="user-menu-wrapper">
+                        <button type="button" class="user-menu-btn" id="user-menu-btn" aria-label="User menu">
+                            <div class="user-avatar user-initials">AU</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Admin User</span>
+                                <span class="user-role" id="topbar-user-role">Administrator</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+                        </button>
+                        <div class="user-dropdown" id="user-dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <p class="dropdown-header-name">Admin User</p>
+                                <p class="dropdown-header-email">admin@example.com</p>
+                            </div>
+                            <a href="profile.html" class="dropdown-item"><i data-lucide="user" style="width: 15px;"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i data-lucide="settings" style="width: 15px;"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item"><i data-lucide="log-out" style="width: 15px;"></i> Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <section class="page-header">
+                    <div>
+                        <h1 class="page-header-title">Page Heading</h1>
+                        <p class="page-header-subtitle">Concise page summary</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn-secondary">Export CSV</button>
+                        <button type="button" class="btn-primary" data-open-modal="modal-create">New Record</button>
+                    </div>
+                </section>
+                <!-- Page content sections -->
+            </main>
+
+            <footer class="app-footer">
+                <div>App Name v1.0.0</div>
+                <div class="footer-links">
+                    <a href="#">Privacy</a> &bull; <a href="#">Support</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+```
+
+---
+
+## 2. KPI Metrics Grid
+
+```html
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-card-header">
+            <div class="kpi-icon-box"><i data-lucide="users" style="width: 17px; height: 17px;"></i></div>
+            <span class="kpi-trend-pill up"><i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +12.4%</span>
+        </div>
+        <div class="kpi-card-body">
+            <div class="kpi-value">24,582</div>
+            <div class="kpi-label">Total Users</div>
+            <div class="kpi-caption">vs previous 30 days</div>
+        </div>
+    </div>
+</section>
+```
+*(Use `.kpi-trend-pill down` with `trending-down` for negative deltas.)*
+
+---
+
+## 3. Charts Layout (Dashboard & Analytics)
+
+- **Dashboard Split (`1.65fr / 1.35fr`)**:
+  ```html
+  <section class="charts-grid">
+      <div class="card-panel">
+          <div class="card-panel-header">
+              <div>
+                  <h2 class="panel-title">Activity Overview</h2>
+                  <p class="panel-subtitle">Performance trends</p>
+              </div>
+              <select class="time-range-select"><option>Last 7 Days</option></select>
+          </div>
+          <div class="chart-wrapper"><canvas id="activity-line-chart"></canvas></div>
+      </div>
+      <div class="card-panel">
+          <div class="card-panel-header">
+              <div>
+                  <h2 class="panel-title">Status Breakdown</h2>
+                  <p class="panel-subtitle">Distribution by outcome</p>
+              </div>
+          </div>
+          <div class="donut-wrapper"><canvas id="status-donut-chart"></canvas></div>
+          <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span><span>Completed (65%)</span></div>
+          </div>
+      </div>
+  </section>
+  ```
+- **2×2 Analytics Grid**: `<section class="charts-grid-2x2">` containing 4 `.card-panel` -> `.chart-wrapper` cards.
+
+---
+
+## 4. CRUD Data Table, Toolbar, Badges & Pagination
+
+```html
+<section class="card-panel">
+    <div class="table-toolbar">
+        <div class="table-toolbar-left">
+            <div class="table-search-box">
+                <i data-lucide="search" class="table-search-icon"></i>
+                <input type="text" class="table-search-input" placeholder="Search records...">
+            </div>
+            <select class="form-select">
+                <option value="all">All Statuses</option>
+                <option value="active">Active</option>
+            </select>
+        </div>
+        <div class="table-toolbar-right">
+            <button type="button" class="btn-secondary">Filter</button>
+        </div>
+    </div>
+
+    <div class="table-responsive-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#001</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="avatar-badge-sm">SJ</div>
+                            <div>
+                                <div class="table-cell-primary">Sarah Jenkins</div>
+                                <div class="table-cell-secondary">sarah@example.com</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td style="text-align: right;">
+                        <div class="table-row-actions" style="justify-content: flex-end;">
+                            <button type="button" class="table-action-icon-btn" title="Edit"><i data-lucide="edit-2" style="width: 14px;"></i></button>
+                            <button type="button" class="table-action-icon-btn" title="Delete"><i data-lucide="trash-2" style="width: 14px; color: var(--color-danger);"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-pagination-footer">
+        <div class="pagination-info">Showing <strong>1</strong> to <strong>10</strong> of <strong>48</strong> entries</div>
+        <div class="pagination-controls">
+            <button type="button" class="pagination-btn" disabled>Previous</button>
+            <button type="button" class="pagination-btn active">1</button>
+            <button type="button" class="pagination-btn">2</button>
+            <button type="button" class="pagination-btn">Next</button>
+        </div>
+    </div>
+</section>
+```
+**Badges:** `.badge-success`, `.badge-info`, `.badge-warning`, `.badge-danger`.
+
+---
+
+## 5. Modals, Forms & Rich Text Editor
+
+```html
+<div class="modal-overlay" id="modal-create" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 class="modal-title">Create Record</h3>
+            <button type="button" class="modal-close-btn" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        <form id="create-form" novalidate>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" class="form-input" required minlength="2">
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="role" class="form-label">Role</label>
+                        <select id="role" class="form-select-ctrl"><option>Admin</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status" class="form-label">Status</label>
+                        <select id="status" class="form-select-ctrl"><option>Active</option></select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                <button type="submit" class="btn-primary">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+```
+- **Validation Error State**: Add `.input-error` to `.form-input` / `.form-textarea` and render `<span class="field-error-message" role="alert">Error text</span>` inside `.form-group`.
+- **Quill.js Editor**: `<input type="hidden" id="body-hidden" name="body"><div id="editor"></div>` initialized via `initEditor("#editor", { hiddenInputId: "body-hidden" })`.
+
+---
+
+## 6. Specialized Views
+
+- **Toggle Cards (`campaigns`, `automations`, `integrations`, `templates`)**: `.toggle-cards-grid` -> `.toggle-card` -> `.toggle-card-header` + `.switch-toggle` (`input.switch-input` + `span.switch-slider`) + `.card-divider-row`.
+- **Products Grid & Table Toggle**: `.view-toggle-group` -> `.view-toggle-btn.active` switching `.products-grid` (`.product-card`) and `.card-panel` table.
+- **Kanban Board**: `.kanban-board-wrapper` -> `.kanban-board` -> 3 `.kanban-column` -> `.kanban-card-list` -> `.kanban-card` (with `.kanban-status-select` for touch devices).
+- **Two-Pane Chat Inbox**: `.messages-layout` -> `.messages-sidebar` (`.conversation-item.active`) + `.message-thread-pane` (`.message-bubbles-area` + `.message-reply-container`).
+- **Notifications**: `.card-panel` -> `.notification-filter-bar` (`.filter-pill.active`) + `.notification-list` -> `.notification-item.unread`.
+- **Tabs & Settings**: `.tab-container.card-panel` -> `.tab-navigation` (`.tab-btn.active` with `data-tab-target="tab-id"`) -> `.tab-pane.active#tab-id` containing `.settings-stack` and `.settings-row`.
+- **Profile**: `.card-panel.profile-card` -> `.profile-header` (`.profile-avatar-lg`) + form.
+- **Auth & 404**: `<body class="auth-layout">` -> `<div class="auth-card">` -> `.auth-header` (`.brand-badge`, `.auth-title`, `.auth-subtitle`) + form.
