@@ -98,10 +98,50 @@
                         <p class="page-header-subtitle">Aggregated transaction volumes, gross receipts, and net margin statements</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" id="btn-export-real-csv">
+                        <button type="button" class="btn-secondary" id="btn-export-real-csv">
                             <i data-lucide="download" style="width: 15px;"></i>
                             <span>Export CSV</span>
                         </button>
+                        <button type="button" class="btn-primary" id="btn-open-create-report">
+                            <i data-lucide="plus" style="width: 15px;"></i>
+                            <span>Add Report</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- REPORTS SUMMARY STRIP -->
+                <section aria-label="Financial Totals">
+                    <div class="kpi-grid-3">
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-teal"><i data-lucide="dollar-sign"></i></div>
+                                <span class="badge badge-success">Gross</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="rpt-total-gross">$0</div>
+                                <div class="kpi-label">Total Gross Revenue</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-primary"><i data-lucide="trending-up"></i></div>
+                                <span class="badge badge-info">Net</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="rpt-total-net">$0</div>
+                                <div class="kpi-label">Total Net Margin</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-purple"><i data-lucide="layers"></i></div>
+                                <span class="badge badge-neutral">Volume</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="rpt-total-tx">0</div>
+                                <div class="kpi-label">Logged Transactions</div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -130,6 +170,7 @@
                                     <th data-sort="grossRevenue">Gross Revenue</th>
                                     <th data-sort="netProfit">Net Margin</th>
                                     <th data-sort="date">Accounting Date</th>
+                                    <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="reports-tbody"></tbody>
@@ -151,38 +192,203 @@
         </div>
     </div>
 
+    <!-- CREATE / EDIT REPORT MODAL -->
+    <div class="modal-overlay" id="modal-report" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="report-modal-title">Add Report Entry</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close">&times;</button>
+            </div>
+            <form id="report-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="rpt-category" class="form-label">Revenue Category</label>
+                        <input type="text" id="rpt-category" class="form-input" placeholder="e.g. Enterprise Licenses" required minlength="2">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="rpt-transactions" class="form-label">Transactions</label>
+                            <input type="number" id="rpt-transactions" class="form-input" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rpt-date" class="form-label">Accounting Date</label>
+                            <input type="date" id="rpt-date" class="form-input" value="2026-10-31" required>
+                        </div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="rpt-gross" class="form-label">Gross Revenue ($)</label>
+                            <input type="number" id="rpt-gross" class="form-input" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rpt-net" class="form-label">Net Margin ($)</label>
+                            <input type="number" id="rpt-net" class="form-input" min="0" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary" id="report-submit-btn">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/tables.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            let editingReportId = null;
+
+            function getFilteredReports() {
+                const dateFilter = document.getElementById("reports-date-filter")?.value || "all";
+                if (dateFilter === "all") return [...MockReportsData];
+                return MockReportsData.filter(r => r.date === dateFilter);
+            }
+
+            function updateReportTotals(list) {
+                const gross = list.reduce((s, r) => s + Number(r.grossRevenue || 0), 0);
+                const net = list.reduce((s, r) => s + Number(r.netProfit || 0), 0);
+                const tx = list.reduce((s, r) => s + Number(r.transactions || 0), 0);
+                document.getElementById("rpt-total-gross").textContent = "$" + gross.toLocaleString();
+                document.getElementById("rpt-total-net").textContent = "$" + net.toLocaleString();
+                document.getElementById("rpt-total-tx").textContent = tx.toLocaleString();
+            }
+
             const tableController = new DataTableController({
                 tableId: "reports-table",
                 tbodyId: "reports-tbody",
                 paginationId: "reports-pagination",
                 searchInputId: "reports-search-input",
-                statusFilterId: "reports-date-filter",
-                pageSize: 5,
+                pageSize: 6,
                 defaultSortColumn: "id",
-                data: MockReportsData,
+                data: getFilteredReports(),
                 rowRenderer: (r) => {
                     return `
                         <tr>
                             <td style="font-weight: 600; color: var(--color-text-muted);">${r.id}</td>
                             <td style="font-weight: 600;">${r.category}</td>
                             <td>${r.transactions} trans</td>
-                            <td style="font-weight: 600;">$${r.grossRevenue.toLocaleString()}</td>
-                            <td style="font-weight: 600; color: var(--color-success);">$${r.netProfit.toLocaleString()}</td>
+                            <td style="font-weight: 600;">$${Number(r.grossRevenue).toLocaleString()}</td>
+                            <td style="font-weight: 700; color: var(--color-primary-text);">$${Number(r.netProfit).toLocaleString()}</td>
                             <td>${r.date}</td>
+                            <td style="text-align: right;">
+                                <div class="action-btn-group" style="justify-content: flex-end;">
+                                    <button type="button" class="action-btn action-view" title="View entry" onclick="viewReport('${r.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit entry" onclick="editReport('${r.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete entry" onclick="deleteReport('${r.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
+                            </td>
                         </tr>
                     `;
                 }
             });
 
-            // Real CSV Export Action
+            function refreshReportsTable() {
+                const list = getFilteredReports();
+                updateReportTotals(list);
+                tableController.setData(list);
+            }
+
+            updateReportTotals(getFilteredReports());
+
+            const dateFilterEl = document.getElementById("reports-date-filter");
+            if (dateFilterEl) {
+                dateFilterEl.addEventListener("change", refreshReportsTable);
+            }
+
+            window.viewReport = (id) => {
+                const r = MockReportsData.find(x => x.id === id);
+                if (!r) return;
+                openDetailModal({
+                    title: r.category,
+                    subtitle: `Statement Ref ${r.id}`,
+                    badge: r.date,
+                    badgeClass: "badge-info",
+                    fields: [
+                        { label: "Transactions", value: `${r.transactions} orders` },
+                        { label: "Accounting Period", value: r.date },
+                        { label: "Gross Revenue", value: `$${Number(r.grossRevenue).toLocaleString()}` },
+                        { label: "Net Margin", value: `$${Number(r.netProfit).toLocaleString()}` }
+                    ]
+                });
+            };
+
+            window.editReport = (id) => {
+                const r = MockReportsData.find(x => x.id === id);
+                if (!r) return;
+                editingReportId = id;
+                document.getElementById("report-modal-title").textContent = "Edit Report Entry";
+                document.getElementById("report-submit-btn").textContent = "Save Changes";
+                document.getElementById("rpt-category").value = r.category;
+                document.getElementById("rpt-transactions").value = r.transactions;
+                document.getElementById("rpt-date").value = r.date;
+                document.getElementById("rpt-gross").value = r.grossRevenue;
+                document.getElementById("rpt-net").value = r.netProfit;
+                openModal("modal-report");
+            };
+
+            window.deleteReport = (id) => {
+                const idx = MockReportsData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const r = MockReportsData[idx];
+                confirmAction("Delete Statement Row", `Remove ledger row ${r.id} (${r.category})?`, () => {
+                    MockReportsData.splice(idx, 1);
+                    refreshReportsTable();
+                    showToast(`Removed report ${r.id}`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-create-report").addEventListener("click", () => {
+                editingReportId = null;
+                document.getElementById("report-modal-title").textContent = "Add Report Entry";
+                document.getElementById("report-submit-btn").textContent = "Create Entry";
+                document.getElementById("report-form").reset();
+                document.getElementById("rpt-date").value = "2026-10-31";
+                openModal("modal-report");
+            });
+
+            setupFormValidation("#report-form", (form) => {
+                const category = document.getElementById("rpt-category").value.trim();
+                const transactions = parseInt(document.getElementById("rpt-transactions").value, 10) || 1;
+                const date = document.getElementById("rpt-date").value;
+                const grossRevenue = parseFloat(document.getElementById("rpt-gross").value) || 0;
+                const netProfit = parseFloat(document.getElementById("rpt-net").value) || 0;
+
+                if (editingReportId) {
+                    const existing = MockReportsData.find(x => x.id === editingReportId);
+                    if (existing) {
+                        existing.category = category;
+                        existing.transactions = transactions;
+                        existing.date = date;
+                        existing.grossRevenue = grossRevenue;
+                        existing.netProfit = netProfit;
+                    }
+                    showToast(`Updated ${editingReportId}`, "success");
+                } else {
+                    MockReportsData.unshift({
+                        id: "RPT-" + String(MockReportsData.length + 10).padStart(2, "0"),
+                        category,
+                        transactions,
+                        grossRevenue,
+                        netProfit,
+                        date
+                    });
+                    showToast(`Added report statement for ${category}`, "success");
+                }
+
+                editingReportId = null;
+                refreshReportsTable();
+                closeModal("modal-report");
+                form.reset();
+            });
+
             const exportBtn = document.getElementById("btn-export-real-csv");
             if (exportBtn) {
                 exportBtn.addEventListener("click", () => {

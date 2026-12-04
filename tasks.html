@@ -98,10 +98,28 @@
                         <p class="page-header-subtitle">Interactive Kanban board with real-time status progression</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" data-open-modal="modal-add-task">
+                        <button type="button" class="btn-primary" id="btn-open-add-task">
                             <i data-lucide="plus" style="width: 15px;"></i>
                             <span>Add Task</span>
                         </button>
+                    </div>
+                </section>
+
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Task Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="tasks-search-input" class="table-search-input" placeholder="Search task summary, category..." aria-label="Filter tasks">
+                            </div>
+                            <select id="tasks-priority-filter" class="form-select" aria-label="Filter by priority">
+                                <option value="all">All Priorities</option>
+                                <option value="High">High Priority</option>
+                                <option value="Medium">Medium Priority</option>
+                                <option value="Low">Low Priority</option>
+                            </select>
+                        </div>
                     </div>
                 </section>
 
@@ -149,11 +167,11 @@
         </div>
     </div>
 
-    <!-- ADD TASK MODAL -->
+    <!-- ADD / EDIT TASK MODAL -->
     <div class="modal-overlay" id="modal-add-task" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Create Kanban Task</h3>
+                <h3 class="modal-title" id="task-modal-title">Create Kanban Task</h3>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
             </div>
             <form id="add-task-form" novalidate>
@@ -176,10 +194,14 @@
                             </select>
                         </div>
                     </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="task-due" class="form-label">Due Date Label</label>
+                        <input type="text" id="task-due" class="form-input" value="18 Nov 2026" required>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-                    <button type="submit" class="btn-primary">Add Task</button>
+                    <button type="submit" class="btn-primary" id="task-submit-btn">Add Task</button>
                 </div>
             </form>
         </div>
@@ -194,44 +216,113 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            const searchInput = document.getElementById("tasks-search-input");
+            const prioFilter = document.getElementById("tasks-priority-filter");
             let draggedCardId = null;
+            let editingTaskId = null;
+
+            function findTaskById(id) {
+                for (const colKey of ["todo", "in_progress", "done"]) {
+                    const idx = (MockTasksData[colKey] || []).findIndex(t => t.id === id);
+                    if (idx !== -1) return { colKey, idx, task: MockTasksData[colKey][idx] };
+                }
+                return null;
+            }
 
             function renderBoard() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const prioVal = prioFilter?.value || "all";
                 const cols = ["todo", "in_progress", "done"];
+
                 cols.forEach(colKey => {
                     const container = document.getElementById(`${colKey}-cards`);
                     const countEl = document.getElementById(`${colKey}-count`);
-                    const items = MockTasksData[colKey] || [];
-                    if (countEl) countEl.textContent = items.length;
+                    const allItems = MockTasksData[colKey] || [];
+                    const filtered = allItems.filter(t => {
+                        if (prioVal !== "all" && t.priority !== prioVal) return false;
+                        if (q && !(`${t.title} ${t.category} ${t.dueDate}`.toLowerCase().includes(q))) return false;
+                        return true;
+                    });
+                    if (countEl) countEl.textContent = filtered.length;
 
                     let html = "";
-                    items.forEach(t => {
+                    filtered.forEach(t => {
                         let badgeClass = "badge-info";
-                        if (t.priority === "High") badgeClass = "badge-danger";
-                        if (t.priority === "Medium") badgeClass = "badge-warning";
+                        let prioClass = "priority-low";
+                        if (t.priority === "High") { badgeClass = "badge-danger"; prioClass = "priority-high"; }
+                        if (t.priority === "Medium") { badgeClass = "badge-warning"; prioClass = "priority-medium"; }
 
                         html += `
-                            <div class="kanban-card" draggable="true" id="${t.id}" data-col="${colKey}">
+                            <div class="kanban-card ${prioClass}" draggable="true" id="${t.id}" data-col="${colKey}">
+                                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                                    <span class="badge badge-neutral">${t.category}</span>
+                                    <div class="action-btn-group">
+                                        <button type="button" class="action-btn action-view" style="width:26px;height:26px;" title="View task" onclick="viewTask('${t.id}')"><i data-lucide="eye" style="width: 12px; height: 12px;"></i></button>
+                                        <button type="button" class="action-btn action-edit" style="width:26px;height:26px;" title="Edit task" onclick="editTask('${t.id}')"><i data-lucide="edit-2" style="width: 12px; height: 12px;"></i></button>
+                                        <button type="button" class="action-btn action-delete" style="width:26px;height:26px;" title="Delete task" onclick="deleteTask('${t.id}')"><i data-lucide="trash-2" style="width: 12px; height: 12px;"></i></button>
+                                    </div>
+                                </div>
                                 <div class="kanban-card-title">${t.title}</div>
                                 <div class="kanban-card-footer">
                                     <span class="badge ${badgeClass}">${t.priority}</span>
-                                    <span>Due ${t.dueDate}</span>
+                                    <span style="font-size: 0.74rem; color: var(--color-text-subtle);">Due ${t.dueDate}</span>
                                 </div>
                                 <select class="kanban-status-select" aria-label="Move task status" onchange="moveTaskToColumn('${t.id}', '${colKey}', this.value)">
-                                    <option value="todo" ${colKey === 'todo' ? 'selected' : ''}>Status: To do</option>
-                                    <option value="in_progress" ${colKey === 'in_progress' ? 'selected' : ''}>Status: In progress</option>
-                                    <option value="done" ${colKey === 'done' ? 'selected' : ''}>Status: Done</option>
+                                    <option value="todo" ${colKey === 'todo' ? 'selected' : ''}>Move: To do</option>
+                                    <option value="in_progress" ${colKey === 'in_progress' ? 'selected' : ''}>Move: In progress</option>
+                                    <option value="done" ${colKey === 'done' ? 'selected' : ''}>Move: Done</option>
                                 </select>
                             </div>
                         `;
                     });
 
-                    if (container) container.innerHTML = html;
+                    if (container) container.innerHTML = html || `<div style="padding: 18px; text-align: center; font-size: 0.8rem; color: var(--color-text-subtle);">No matching tasks</div>`;
                 });
 
                 attachDragEvents();
                 if (window.lucide) window.lucide.createIcons();
             }
+
+            window.viewTask = function(id) {
+                const found = findTaskById(id);
+                if (!found) return;
+                const t = found.task;
+                openDetailModal({
+                    title: t.title,
+                    subtitle: `${t.category} • ${t.id}`,
+                    badge: t.priority,
+                    badgeClass: t.priority === "High" ? "badge-danger" : t.priority === "Medium" ? "badge-warning" : "badge-info",
+                    fields: [
+                        { label: "Pipeline Stage", value: found.colKey.replace("_", " ").toUpperCase() },
+                        { label: "Category", value: t.category },
+                        { label: "Priority Level", value: t.priority },
+                        { label: "Target Due Date", value: t.dueDate }
+                    ]
+                });
+            };
+
+            window.editTask = function(id) {
+                const found = findTaskById(id);
+                if (!found) return;
+                editingTaskId = id;
+                document.getElementById("task-modal-title").textContent = "Edit Kanban Task";
+                document.getElementById("task-submit-btn").textContent = "Save Changes";
+                document.getElementById("task-title").value = found.task.title;
+                document.getElementById("task-category").value = found.task.category;
+                document.getElementById("task-priority").value = found.task.priority;
+                document.getElementById("task-due").value = found.task.dueDate;
+                openModal("modal-add-task");
+            };
+
+            window.deleteTask = function(id) {
+                const found = findTaskById(id);
+                if (!found) return;
+                confirmAction("Delete Task", `Remove task "${found.task.title}" (${id})?`, () => {
+                    MockTasksData[found.colKey].splice(found.idx, 1);
+                    renderBoard();
+                    showToast(`Task ${id} deleted`, "success");
+                });
+            };
 
             window.moveTaskToColumn = function(taskId, fromCol, targetCol) {
                 if (fromCol === targetCol) return;
@@ -253,7 +344,6 @@
                         card.style.opacity = "0.5";
                         e.dataTransfer.setData("text/plain", card.id);
                     });
-
                     card.addEventListener("dragend", () => {
                         card.style.opacity = "1";
                     });
@@ -265,17 +355,14 @@
                         e.preventDefault();
                         col.classList.add("drag-over");
                     });
-
                     col.addEventListener("dragleave", () => {
                         col.classList.remove("drag-over");
                     });
-
                     col.addEventListener("drop", (e) => {
                         e.preventDefault();
                         col.classList.remove("drag-over");
                         const targetStatus = col.getAttribute("data-status");
 
-                        // Find the dragged card across all columns
                         let foundItem = null;
                         for (const key of ["todo", "in_progress", "done"]) {
                             const idx = MockTasksData[key].findIndex(t => t.id === draggedCardId);
@@ -284,7 +371,6 @@
                                 break;
                             }
                         }
-
                         if (foundItem) {
                             MockTasksData[targetStatus].push(foundItem);
                             renderBoard();
@@ -294,26 +380,50 @@
                 });
             }
 
+            document.getElementById("btn-open-add-task").addEventListener("click", () => {
+                editingTaskId = null;
+                document.getElementById("task-modal-title").textContent = "Create Kanban Task";
+                document.getElementById("task-submit-btn").textContent = "Add Task";
+                document.getElementById("add-task-form").reset();
+                document.getElementById("task-due").value = "18 Nov 2026";
+                openModal("modal-add-task");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderBoard);
+            if (prioFilter) prioFilter.addEventListener("change", renderBoard);
+
             renderBoard();
 
-            // Form validation & submission
             setupFormValidation("#add-task-form", (form) => {
-                const title = document.getElementById("task-title").value;
-                const category = document.getElementById("task-category").value;
+                const title = document.getElementById("task-title").value.trim();
+                const category = document.getElementById("task-category").value.trim();
                 const priority = document.getElementById("task-priority").value;
+                const dueDate = document.getElementById("task-due").value.trim() || "Next week";
 
-                MockTasksData.todo.unshift({
-                    id: "TSK-" + Math.floor(100 + Math.random() * 900),
-                    title: title,
-                    category: category,
-                    priority: priority,
-                    dueDate: "Next week"
-                });
+                if (editingTaskId) {
+                    const found = findTaskById(editingTaskId);
+                    if (found) {
+                        found.task.title = title;
+                        found.task.category = category;
+                        found.task.priority = priority;
+                        found.task.dueDate = dueDate;
+                    }
+                    showToast("Task updated", "success");
+                } else {
+                    MockTasksData.todo.unshift({
+                        id: "TSK-" + Math.floor(100 + Math.random() * 900),
+                        title,
+                        category,
+                        priority,
+                        dueDate
+                    });
+                    showToast("Task added to pipeline", "success");
+                }
 
+                editingTaskId = null;
                 renderBoard();
                 closeModal("modal-add-task");
                 form.reset();
-                showToast("Task added to pipeline", "success");
             });
         });
     </script>

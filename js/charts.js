@@ -235,10 +235,20 @@ function initStatusDonutChart() {
  * 3. Pie: Device session breakdown
  * 4. Horizontal Bar: Regional distribution
  */
-function initAnalyticsCharts() {
+function initAnalyticsCharts(periodKey = "this-year") {
     if (!window.Chart) return;
     const colors = getChartThemeColors();
-    const aData = ChartDataSets.analytics;
+    const aData = (ChartDataSets.analyticsPeriods && ChartDataSets.analyticsPeriods[periodKey])
+        ? ChartDataSets.analyticsPeriods[periodKey]
+        : ChartDataSets.analytics;
+
+    // Destroy prior chart instances cleanly before re-rendering
+    Object.keys(analyticsInstances).forEach(key => {
+        if (analyticsInstances[key] && typeof analyticsInstances[key].destroy === "function") {
+            analyticsInstances[key].destroy();
+        }
+    });
+    analyticsInstances = {};
 
     const sharedScales = {
         x: {
@@ -384,4 +394,8 @@ function initAnalyticsCharts() {
             }
         });
     }
+}
+
+function updateAnalyticsPeriod(periodKey) {
+    initAnalyticsCharts(periodKey);
 }

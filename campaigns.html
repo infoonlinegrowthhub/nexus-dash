@@ -102,14 +102,31 @@
                         <p class="page-header-subtitle">Active distribution schedules, delivery channels, and conversion metrics</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" data-open-modal="modal-create-campaign">
+                        <button type="button" class="btn-primary" id="btn-open-create-campaign">
                             <i data-lucide="plus" style="width: 15px;"></i>
                             <span>Create Campaign</span>
                         </button>
                     </div>
                 </section>
 
-                <section class="toggle-cards-grid" id="campaigns-grid-container" aria-label="Campaign Cards">
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Campaign Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="cmp-search-input" class="table-search-input" placeholder="Search campaigns, channel..." aria-label="Filter campaigns">
+                            </div>
+                            <select id="cmp-status-filter" class="form-select" aria-label="Filter campaigns by status">
+                                <option value="all">All Statuses</option>
+                                <option value="active">Active Only</option>
+                                <option value="paused">Paused Only</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="entity-grid" id="campaigns-grid-container" aria-label="Campaign Cards">
                     <!-- Populated dynamically -->
                 </section>
             </main>
@@ -125,11 +142,11 @@
         </div>
     </div>
 
-    <!-- CREATE CAMPAIGN MODAL (WITH QUILL.JS) -->
+    <!-- CREATE / EDIT CAMPAIGN MODAL (WITH QUILL.JS) -->
     <div class="modal-overlay" id="modal-create-campaign" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="modal-dialog" style="max-width: 680px;">
             <div class="modal-header">
-                <h3 class="modal-title">New Campaign</h3>
+                <h3 class="modal-title" id="campaign-modal-title">New Campaign</h3>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
             </div>
             <form id="create-campaign-form" novalidate>
@@ -144,8 +161,11 @@
                             <label for="cmp-channel" class="form-label">Channel</label>
                             <select id="cmp-channel" class="form-select-ctrl">
                                 <option value="Email Newsletter">Email Newsletter</option>
+                                <option value="Email Broadcast">Email Broadcast</option>
                                 <option value="In-App Prompt">In-App Prompt</option>
                                 <option value="Paid Search">Paid Search</option>
+                                <option value="Lifecycle Drip">Lifecycle Drip</option>
+                                <option value="Event Outreach">Event Outreach</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -154,7 +174,12 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="cmp-audience" class="form-label">Target Audience</label>
+                        <input type="text" id="cmp-audience" class="form-input" placeholder="e.g. 15,000 recipients" value="10,000 recipients" required>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 12px;">
                         <label class="form-label">Message Body (Rich Text)</label>
                         <input type="hidden" id="cmp-body-hidden" name="cmp_body">
                         <div id="campaign-quill-editor"></div>
@@ -162,7 +187,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-                    <button type="submit" class="btn-primary">Launch Campaign</button>
+                    <button type="submit" class="btn-primary" id="campaign-submit-btn">Launch Campaign</button>
                 </div>
             </form>
         </div>
@@ -179,45 +204,9 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const container = document.getElementById("campaigns-grid-container");
-
-            function renderCampaigns() {
-                let html = "";
-                MockCampaignsData.forEach((c, idx) => {
-                    const statusClass = c.active ? "badge-success" : "badge-warning";
-                    const statusText = c.active ? "Active" : "Paused";
-
-                    html += `
-                        <div class="toggle-card">
-                            <div class="toggle-card-header">
-                                <div>
-                                    <h3 class="toggle-card-title">${c.name}</h3>
-                                    <p class="toggle-card-desc">${c.channel} &bull; ${c.audience}</p>
-                                </div>
-                                <label class="switch-toggle" aria-label="Toggle campaign active state">
-                                    <input type="checkbox" class="switch-input" ${c.active ? 'checked' : ''} onchange="toggleCampaign(${idx}, this.checked)">
-                                    <span class="switch-slider"></span>
-                                </label>
-                            </div>
-                            <div class="card-divider-row">
-                                <div>
-                                    <span>Budget: <strong style="color: var(--color-text-main);">${c.budget}</strong></span>
-                                    <span style="margin-left: 10px;">Conv: <strong style="color: var(--color-text-main);">${c.conversion}</strong></span>
-                                </div>
-                                <span class="badge ${statusClass}">${statusText}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-                if (container) container.innerHTML = html;
-            }
-
-            renderCampaigns();
-
-            window.toggleCampaign = function(idx, isChecked) {
-                MockCampaignsData[idx].active = isChecked;
-                renderCampaigns();
-                showToast(`Campaign ${isChecked ? 'activated' : 'paused'}`, "info");
-            };
+            const searchInput = document.getElementById("cmp-search-input");
+            const statusFilter = document.getElementById("cmp-status-filter");
+            let editingCampaignId = null;
 
             const campaignEditor = initEditor("#campaign-quill-editor", {
                 placeholder: "Compose broadcast email or in-app message...",
@@ -225,27 +214,165 @@
                 ariaLabel: "Campaign Message Body Editor"
             });
 
-            setupFormValidation("#create-campaign-form", (form) => {
-                const name = document.getElementById("cmp-name").value;
-                const channel = document.getElementById("cmp-channel").value;
-                const budget = document.getElementById("cmp-budget").value;
+            function renderCampaigns() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const st = statusFilter?.value || "all";
+                let html = "";
 
-                MockCampaignsData.unshift({
-                    id: "CMP-" + Math.floor(10 + Math.random() * 90),
-                    name: name,
-                    channel: channel,
-                    audience: "0 recipients",
-                    conversion: "0.0%",
-                    budget: budget,
-                    active: true,
-                    body: campaignEditor ? campaignEditor.root.innerHTML : ""
+                MockCampaignsData.forEach((c) => {
+                    if (st === "active" && !c.active) return;
+                    if (st === "paused" && c.active) return;
+                    if (q && !(`${c.name} ${c.channel} ${c.audience}`.toLowerCase().includes(q))) return;
+
+                    const statusClass = c.active ? "badge-success" : "badge-warning";
+                    const statusText = c.active ? "Active" : "Paused";
+
+                    html += `
+                        <div class="entity-card">
+                            <div class="entity-card-header">
+                                <div class="entity-card-head-left">
+                                    <div class="entity-card-icon tone-purple"><i data-lucide="megaphone" style="width: 17px; height: 17px;"></i></div>
+                                    <div class="entity-card-title-group">
+                                        <h3 class="entity-card-title">${c.name}</h3>
+                                        <p class="entity-card-subtitle">${c.channel} &bull; ${c.audience}</p>
+                                    </div>
+                                </div>
+                                <label class="switch-toggle" aria-label="Toggle campaign active state">
+                                    <input type="checkbox" class="switch-input" ${c.active ? 'checked' : ''} onchange="toggleCampaign('${c.id}', this.checked)">
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="entity-meta-grid">
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Budget</span>
+                                    <span class="entity-meta-value">${c.budget}</span>
+                                </div>
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Conversion Rate</span>
+                                    <span class="entity-meta-value" style="color: var(--color-primary-text);">${c.conversion}</span>
+                                </div>
+                            </div>
+                            <div class="entity-card-footer">
+                                <span class="badge ${statusClass}">${statusText}</span>
+                                <div class="action-btn-group">
+                                    <button type="button" class="action-btn action-view" title="View campaign" onclick="viewCampaign('${c.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit campaign" onclick="editCampaign('${c.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete campaign" onclick="deleteCampaign('${c.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
                 });
 
+                if (container) {
+                    container.innerHTML = html || `<div class="card-panel" style="grid-column: 1 / -1; text-align: center; color: var(--color-text-subtle);">No matching campaigns found.</div>`;
+                }
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            window.toggleCampaign = function(id, isChecked) {
+                const c = MockCampaignsData.find(x => x.id === id);
+                if (!c) return;
+                c.active = isChecked;
+                renderCampaigns();
+                showToast(`Campaign "${c.name}" ${isChecked ? 'activated' : 'paused'}`, "info");
+            };
+
+            window.viewCampaign = function(id) {
+                const c = MockCampaignsData.find(x => x.id === id);
+                if (!c) return;
+                openDetailModal({
+                    title: c.name,
+                    subtitle: `${c.channel} • ${c.id}`,
+                    badge: c.active ? "Active" : "Paused",
+                    badgeClass: c.active ? "badge-success" : "badge-warning",
+                    fields: [
+                        { label: "Audience", value: c.audience },
+                        { label: "Budget", value: c.budget },
+                        { label: "Conversion Rate", value: c.conversion },
+                        { label: "Delivery Channel", value: c.channel }
+                    ],
+                    htmlContent: c.body || ""
+                });
+            };
+
+            window.editCampaign = function(id) {
+                const c = MockCampaignsData.find(x => x.id === id);
+                if (!c) return;
+                editingCampaignId = id;
+                document.getElementById("campaign-modal-title").textContent = "Edit Campaign";
+                document.getElementById("campaign-submit-btn").textContent = "Save Changes";
+                document.getElementById("cmp-name").value = c.name;
+                document.getElementById("cmp-channel").value = c.channel;
+                document.getElementById("cmp-budget").value = c.budget;
+                document.getElementById("cmp-audience").value = c.audience;
+                if (campaignEditor) campaignEditor.clipboard.dangerouslyPasteHTML(c.body || "");
+                openModal("modal-create-campaign");
+            };
+
+            window.deleteCampaign = function(id) {
+                const idx = MockCampaignsData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const c = MockCampaignsData[idx];
+                confirmAction("Delete Campaign", `Delete campaign "${c.name}" (${c.id})?`, () => {
+                    MockCampaignsData.splice(idx, 1);
+                    renderCampaigns();
+                    showToast(`Removed campaign "${c.name}"`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-create-campaign").addEventListener("click", () => {
+                editingCampaignId = null;
+                document.getElementById("campaign-modal-title").textContent = "New Campaign";
+                document.getElementById("campaign-submit-btn").textContent = "Launch Campaign";
+                document.getElementById("create-campaign-form").reset();
+                document.getElementById("cmp-audience").value = "10,000 recipients";
+                if (campaignEditor) campaignEditor.setText("");
+                openModal("modal-create-campaign");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderCampaigns);
+            if (statusFilter) statusFilter.addEventListener("change", renderCampaigns);
+
+            renderCampaigns();
+
+            setupFormValidation("#create-campaign-form", (form) => {
+                const name = document.getElementById("cmp-name").value.trim();
+                const channel = document.getElementById("cmp-channel").value;
+                const budgetRaw = document.getElementById("cmp-budget").value.trim();
+                const budget = budgetRaw.startsWith("$") ? budgetRaw : `$${budgetRaw}`;
+                const audience = document.getElementById("cmp-audience").value.trim();
+                const body = campaignEditor ? campaignEditor.root.innerHTML : "";
+
+                if (editingCampaignId) {
+                    const existing = MockCampaignsData.find(x => x.id === editingCampaignId);
+                    if (existing) {
+                        existing.name = name;
+                        existing.channel = channel;
+                        existing.budget = budget;
+                        existing.audience = audience;
+                        existing.body = body;
+                    }
+                    showToast(`Campaign "${name}" updated`, "success");
+                } else {
+                    MockCampaignsData.unshift({
+                        id: "CMP-" + Math.floor(10 + Math.random() * 90),
+                        name,
+                        channel,
+                        audience,
+                        conversion: "0.0%",
+                        budget,
+                        active: true,
+                        body
+                    });
+                    showToast(`Campaign "${name}" scheduled`, "success");
+                }
+
+                editingCampaignId = null;
                 renderCampaigns();
                 closeModal("modal-create-campaign");
                 form.reset();
                 if (campaignEditor) campaignEditor.setText("");
-                showToast(`Campaign "${name}" scheduled`, "success");
             });
         });
     </script>

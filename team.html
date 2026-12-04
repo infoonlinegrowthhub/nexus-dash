@@ -98,7 +98,7 @@
                         <p class="page-header-subtitle">Manage administrative privileges, member roles, and invitations</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" data-open-modal="modal-invite-team">
+                        <button type="button" class="btn-primary" id="btn-open-invite-team">
                             <i data-lucide="user-plus" style="width: 15px;"></i>
                             <span>Invite Member</span>
                         </button>
@@ -106,6 +106,23 @@
                 </section>
 
                 <section class="card-panel" aria-label="Team Table">
+                    <div class="table-toolbar">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="team-search-input" class="table-search-input" placeholder="Search member name, email..." aria-label="Filter team members">
+                            </div>
+                            <select id="team-role-filter" class="form-select" aria-label="Filter by role">
+                                <option value="all">All Roles</option>
+                                <option value="Super Admin">Super Admin</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Editor">Editor</option>
+                                <option value="Developer">Developer</option>
+                                <option value="Analyst">Analyst</option>
+                                <option value="Viewer">Viewer</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="table-responsive-wrapper">
                         <table class="data-table" id="team-table">
                             <thead>
@@ -134,11 +151,11 @@
         </div>
     </div>
 
-    <!-- INVITE MEMBER MODAL -->
+    <!-- INVITE / EDIT MEMBER MODAL -->
     <div class="modal-overlay" id="modal-invite-team" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Invite Team Member</h3>
+                <h3 class="modal-title" id="team-modal-title">Invite Team Member</h3>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
             </div>
             <form id="invite-team-form" novalidate>
@@ -158,12 +175,14 @@
                             <option value="Developer">Developer</option>
                             <option value="Editor">Editor</option>
                             <option value="Manager">Manager</option>
+                            <option value="Analyst">Analyst</option>
+                            <option value="Super Admin">Super Admin</option>
                         </select>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-                    <button type="submit" class="btn-primary">Send Invite</button>
+                    <button type="submit" class="btn-primary" id="team-submit-btn">Send Invite</button>
                 </div>
             </form>
         </div>
@@ -179,17 +198,24 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const tbody = document.getElementById("team-tbody");
+            const searchInput = document.getElementById("team-search-input");
+            const roleFilter = document.getElementById("team-role-filter");
+            let editingMemberId = null;
 
             function renderTeam() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const rVal = roleFilter?.value || "all";
                 let html = "";
-                MockTeamData.forEach((m, idx) => {
+
+                MockTeamData.forEach((m) => {
+                    if (rVal !== "all" && m.role !== rVal) return;
+                    if (q && !(`${m.name} ${m.email} ${m.role}`.toLowerCase().includes(q))) return;
+
                     html += `
                         <tr>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <div class="avatar-badge-sm">
-                                        ${m.avatar}
-                                    </div>
+                                    <div class="avatar-badge-sm">${m.avatar}</div>
                                     <div>
                                         <div class="table-cell-primary">${m.name}</div>
                                         <div class="table-cell-secondary">${m.email}</div>
@@ -197,49 +223,123 @@
                                 </div>
                             </td>
                             <td>
-                                <select class="form-select" onchange="showToast('Role updated for ${m.name}', 'success')">
+                                <select class="form-select" aria-label="Change role for ${m.name}" onchange="changeMemberRole('${m.id}', this.value)">
                                     <option value="Super Admin" ${m.role === 'Super Admin' ? 'selected' : ''}>Super Admin</option>
                                     <option value="Manager" ${m.role === 'Manager' ? 'selected' : ''}>Manager</option>
                                     <option value="Editor" ${m.role === 'Editor' ? 'selected' : ''}>Editor</option>
                                     <option value="Developer" ${m.role === 'Developer' ? 'selected' : ''}>Developer</option>
+                                    <option value="Analyst" ${m.role === 'Analyst' ? 'selected' : ''}>Analyst</option>
                                     <option value="Viewer" ${m.role === 'Viewer' ? 'selected' : ''}>Viewer</option>
                                 </select>
                             </td>
                             <td><span class="badge badge-success">${m.status}</span></td>
                             <td style="color: var(--color-text-muted);">${m.lastActive}</td>
                             <td style="text-align: right;">
-                                <button type="button" class="table-action-icon-btn" onclick="confirmAction('Revoke Member', 'Revoke permissions for ${m.name}?', () => showToast('Access revoked', 'danger'))">
-                                    <i data-lucide="user-x" style="width: 14px; height: 14px; color: var(--color-danger);"></i>
-                                </button>
+                                <div class="action-btn-group" style="justify-content: flex-end;">
+                                    <button type="button" class="action-btn action-view" title="View member" onclick="viewTeamMember('${m.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit member" onclick="editTeamMember('${m.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Revoke access" onclick="revokeTeamMember('${m.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
                             </td>
                         </tr>
                     `;
                 });
-                if (tbody) tbody.innerHTML = html;
+                if (tbody) tbody.innerHTML = html || `<tr><td colspan="5" style="text-align: center; padding: 28px; color: var(--color-text-subtle);">No matching team members found.</td></tr>`;
                 if (window.lucide) window.lucide.createIcons();
             }
+
+            window.changeMemberRole = (id, role) => {
+                const m = MockTeamData.find(x => x.id === id);
+                if (!m) return;
+                m.role = role;
+                showToast(`Role updated to ${role} for ${m.name}`, "success");
+            };
+
+            window.viewTeamMember = (id) => {
+                const m = MockTeamData.find(x => x.id === id);
+                if (!m) return;
+                openDetailModal({
+                    title: m.name,
+                    subtitle: `${m.role} • ${m.id}`,
+                    badge: m.status,
+                    badgeClass: "badge-success",
+                    fields: [
+                        { label: "Email Address", value: m.email },
+                        { label: "Assigned Role", value: m.role },
+                        { label: "Last Activity", value: m.lastActive },
+                        { label: "Member ID", value: m.id }
+                    ]
+                });
+            };
+
+            window.editTeamMember = (id) => {
+                const m = MockTeamData.find(x => x.id === id);
+                if (!m) return;
+                editingMemberId = id;
+                document.getElementById("team-modal-title").textContent = "Edit Team Member";
+                document.getElementById("team-submit-btn").textContent = "Save Changes";
+                document.getElementById("inv-name").value = m.name;
+                document.getElementById("inv-email").value = m.email;
+                document.getElementById("inv-role").value = m.role;
+                openModal("modal-invite-team");
+            };
+
+            window.revokeTeamMember = (id) => {
+                const idx = MockTeamData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const m = MockTeamData[idx];
+                confirmAction("Revoke Member Access", `Remove workspace access for ${m.name} (${m.email})?`, () => {
+                    MockTeamData.splice(idx, 1);
+                    renderTeam();
+                    showToast(`Revoked access for ${m.name}`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-invite-team").addEventListener("click", () => {
+                editingMemberId = null;
+                document.getElementById("team-modal-title").textContent = "Invite Team Member";
+                document.getElementById("team-submit-btn").textContent = "Send Invite";
+                document.getElementById("invite-team-form").reset();
+                openModal("modal-invite-team");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderTeam);
+            if (roleFilter) roleFilter.addEventListener("change", renderTeam);
 
             renderTeam();
 
             setupFormValidation("#invite-team-form", (form) => {
-                const name = document.getElementById("inv-name").value;
-                const email = document.getElementById("inv-email").value;
+                const name = document.getElementById("inv-name").value.trim();
+                const email = document.getElementById("inv-email").value.trim();
                 const role = document.getElementById("inv-role").value;
+                const initials = name.split(" ").filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(0, 2) || "TM";
 
-                MockTeamData.push({
-                    id: "TM-" + Math.floor(10 + Math.random() * 90),
-                    name: name,
-                    email: email,
-                    role: role,
-                    avatar: name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2),
-                    lastActive: "Invited",
-                    status: "Active"
-                });
+                if (editingMemberId) {
+                    const existing = MockTeamData.find(x => x.id === editingMemberId);
+                    if (existing) {
+                        existing.name = name;
+                        existing.email = email;
+                        existing.role = role;
+                        existing.avatar = initials;
+                    }
+                    showToast(`Updated ${name}`, "success");
+                } else {
+                    MockTeamData.push({
+                        id: "TM-" + Math.floor(10 + Math.random() * 90),
+                        name,
+                        email,
+                        role,
+                        avatar: initials,
+                        lastActive: "Invited",
+                        status: "Active"
+                    });
+                    showToast(`Invitation sent to ${email}`, "success");
+                }
 
+                editingMemberId = null;
                 renderTeam();
                 closeModal("modal-invite-team");
                 form.reset();
-                showToast(`Invitation sent to ${email}`, "success");
             });
         });
     </script>

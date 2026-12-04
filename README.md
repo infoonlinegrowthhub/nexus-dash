@@ -33,7 +33,8 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 - **Clean Vector Icons:** Scalable vector icons via **Lucide Icons** CDN.
 - **Interactive Components:** Accessible modals, confirm dialogs, toast notifications, drag-and-drop Kanban pipeline, searchable/sortable/paginated data tables with multi-select checkboxes, and real CSV downloads.
 - **Crisp Modern Typography:** Loaded with **Plus Jakarta Sans** (headings & KPI numerals with `tabular-nums`) and **Inter** (UI & tables) plus clean system-UI fallbacks—eliminating thin Windows font rendering.
-- **100% Responsive & Zero Overflow:** Verified across compact phones (`360×800`, `390×844`), tablets (`768×1024`), laptops (`1280×720`, `1366×768`), and desktops (`1440×900+`) with zero horizontal clipping and accessible mobile touch targets.
+- **Mobile-First 100% Responsive & Zero Overflow:** Rebuilt with progressive `min-width` breakpoints (`320px+` -> `341px` -> `480px` -> `640px` -> `768px` -> `1024px` -> `1200px` -> `1440px+`): all **6 KPI cards fit cleanly on a single row at `>= 1200px`** (`1366×768` laptops and desktops), with zero horizontal clipping and accessible touch controls.
+- **Consistent Rich Cards & Full CRUD Everywhere:** Unified `.entity-card` design with semantic `.tone-*` icon badges, `.entity-meta-grid` tiles, standardized `.action-btn-group` (`View`, `Edit`, `Delete`), `openDetailModal()` inspection dialogs, balanced `.profile-grid`/`.settings-grid-2` 2-column layouts, mobile list/thread messaging toggle, and password visibility toggles on Auth/Settings.
 - **AI Agent & Multi-Framework Ready:** Ships with a universal Agent Skill ([`.agents/skills/nexus-dash-ui/SKILL.md`](.agents/skills/nexus-dash-ui/SKILL.md)), [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md), Cursor rules, and Copilot instructions—plus complete integration blueprints for **Laravel (Blade)**, **CodeIgniter 3/4**, **Core PHP**, **Django/Flask**, and **Express/React**.
 
 ---
@@ -42,28 +43,28 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 
 | Category | Page | File | Key Capabilities |
 | :--- | :--- | :--- | :--- |
-| **Overview** | **Dashboard** | [`index.html`](index.html) | 6 KPI metric tiles, activity line chart, status donut chart, quick actions, showcase grid |
-| | **Analytics** | [`analytics.html`](analytics.html) | 4 Chart.js charts (traffic trend, sales bar, device pie, regional bar) and summary ledger |
-| | **Reports** | [`reports.html`](reports.html) | Financial accounting ledger table with period filter and real CSV export download |
-| **Management** | **Users** | [`users.html`](users.html) | Paginated data table with multi-select checkboxes, sorting, and Add User modal |
-| | **Customers** | [`customers.html`](customers.html) | Client directory with lifetime spend, orders, status filters, and CSV export |
-| | **Orders** | [`orders.html`](orders.html) | Order fulfillment table with payment methods, status badges, and CSV export |
-| | **Products** | [`products.html`](products.html) | Grid view and Table view toggle, stock badges, and Add Product modal with Quill editor |
-| | **Content** | [`content.html`](content.html) | Article list with draft/published filter, and Quill post editor with word/char counters |
-| | **Messages** | [`messages.html`](messages.html) | Two-pane inbox with active contact thread list and compact Quill reply composer |
-| **Operations** | **Campaigns** | [`campaigns.html`](campaigns.html) | Campaign cards with on/off switch toggles, status pills, and Quill composer modal |
-| | **Tasks** | [`tasks.html`](tasks.html) | Three-column Kanban board (To do, In progress, Done) with HTML5 drag-and-drop |
-| | **Automations** | [`automations.html`](automations.html) | Workflow trigger/action automation cards with toggle switches |
-| | **Integrations** | [`integrations.html`](integrations.html) | Connected cloud services and payment gateways with connect/disconnect toggles |
-| **Settings** | **Templates** | [`templates.html`](templates.html) | Reusable message templates with preview, duplicate action, and Quill template editor |
-| | **Notifications** | [`notifications.html`](notifications.html) | Notification broadcast center with unread highlights and "Mark all as read" |
-| | **Team** | [`team.html`](team.html) | Team directory with inline role selection and Invite Member modal |
-| | **Settings** | [`settings.html`](settings.html) | Tabbed preferences (Profile, Security, Appearance, Billing) with form validation |
-| **Account** | **Profile** | [`profile.html`](profile.html) | Administrator profile, avatar initials, and editable credentials form |
-| **Auth** | **Sign In** | [`login.html`](login.html) | Authentication form with email/password validation, remember-me, and recovery link |
-| | **Register** | [`register.html`](register.html) | Workspace onboarding form with terms acceptance and field validation |
-| | **Forgot Password** | [`forgot-password.html`](forgot-password.html) | Password recovery request form with instant validation feedback |
-| **Error** | **Not Found (404)** | [`404.html`](404.html) | Standalone error screen with return navigation link |
+| **Overview** | **Dashboard** | [`index.html`](index.html) | 6 KPI tiles on 1 row (`>=1200px`), interactive charts, showcase category filters, CSV export & detail view |
+| | **Analytics** | [`analytics.html`](analytics.html) | 4 KPI summary cards, period filter (`Current/Previous Year`, `Quarter`), 4 Chart.js charts & CSV export |
+| | **Reports** | [`reports.html`](reports.html) | Financial summary strip, working month filter, Create/Edit/View/Delete modal & CSV export |
+| **Management** | **Users** | [`users.html`](users.html) | Paginated table, multi-select checkboxes + Bulk Delete, View/Edit/Delete actions & Add/Edit modal |
+| | **Customers** | [`customers.html`](customers.html) | CRM directory with Create/Edit/View/Delete customer modals, lifetime spend & CSV export |
+| | **Orders** | [`orders.html`](orders.html) | Order ledger with Create/Edit/View/Delete order modals, status filters & CSV export |
+| | **Products** | [`products.html`](products.html) | Search & Category/Stock filters, rich `.product-card` Grid/Table toggle, CRUD + Quill editor |
+| | **Content** | [`content.html`](content.html) | Article table with draft/published filter, View/Edit-in-place/Delete CRUD & Quill editor |
+| | **Messages** | [`messages.html`](messages.html) | Mobile-first list/thread switcher (`< 1024px` back button), New Message modal & Delete Thread |
+| **Operations** | **Campaigns** | [`campaigns.html`](campaigns.html) | Search/filter bar, 6 rich `.entity-card` outreach items, toggles, View/Edit/Delete & Quill modal |
+| | **Tasks** | [`tasks.html`](tasks.html) | Filter bar, 3-column priority-accented Kanban board, drag-and-drop & Create/View/Edit/Delete tasks |
+| | **Automations** | [`automations.html`](automations.html) | Filter bar, 6 `.entity-card` workflow rules with trigger/action boxes, toggles & full CRUD modal |
+| | **Integrations** | [`integrations.html`](integrations.html) | Filter bar, 6 connectors with Configure credentials modal, toggles, View inspect & Remove |
+| **Settings** | **Templates** | [`templates.html`](templates.html) | Search & category filters, 6 `.entity-card` schemas, View/Duplicate/Edit-in-place/Delete + Quill |
+| | **Notifications** | [`notifications.html`](notifications.html) | 4 summary KPIs, 2-col `.notification-grid`, Broadcast Alert modal, filter pills & dismiss/toggle |
+| | **Team** | [`team.html`](team.html) | Search/Role filters, inline role selector, Invite/Edit member modal, View & real Revoke |
+| | **Settings** | [`settings.html`](settings.html) | Balanced 2-col `.settings-grid-2` tabs, persistent workspace branding & password visibility toggles |
+| **Account** | **Profile** | [`profile.html`](profile.html) | Balanced 2-col `.profile-grid` identity telemetry & persistent profile editor |
+| **Auth** | **Sign In** | [`login.html`](login.html) | Responsive auth card with Dark Mode toggle, password show/hide toggle & field validation |
+| | **Register** | [`register.html`](register.html) | Onboarding card with Dark Mode toggle, password show/hide toggle & terms check |
+| | **Forgot Password** | [`forgot-password.html`](forgot-password.html) | Password recovery request form with Dark Mode toggle & validation |
+| **Error** | **Not Found (404)** | [`404.html`](404.html) | Standalone error screen with Dark Mode toggle and dashboard link |
 
 ---
 

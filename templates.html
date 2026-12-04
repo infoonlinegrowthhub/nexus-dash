@@ -102,14 +102,35 @@
                         <p class="page-header-subtitle">Pre-formatted responses, notification schemas, and email templates</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" data-open-modal="modal-edit-template">
+                        <button type="button" class="btn-primary" id="btn-open-new-template">
                             <i data-lucide="plus" style="width: 15px;"></i>
                             <span>New Template</span>
                         </button>
                     </div>
                 </section>
 
-                <section class="toggle-cards-grid" id="templates-grid-container" aria-label="Template Cards">
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Template Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="tpl-search-input" class="table-search-input" placeholder="Search template title, category, preview..." aria-label="Filter templates">
+                            </div>
+                            <select id="tpl-cat-filter" class="form-select" aria-label="Filter by template category">
+                                <option value="all">All Categories</option>
+                                <option value="Email">Email</option>
+                                <option value="Orders">Orders</option>
+                                <option value="Security">Security</option>
+                                <option value="Reports">Reports</option>
+                                <option value="Billing">Billing</option>
+                                <option value="Operations">Operations</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="entity-grid" id="templates-grid-container" aria-label="Template Cards">
                     <!-- Populated dynamically -->
                 </section>
             </main>
@@ -145,6 +166,8 @@
                             <option value="Orders">Orders</option>
                             <option value="Security">Security</option>
                             <option value="Reports">Reports</option>
+                            <option value="Billing">Billing</option>
+                            <option value="Operations">Operations</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -155,7 +178,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-                    <button type="submit" class="btn-primary">Save Template</button>
+                    <button type="submit" class="btn-primary" id="template-submit-btn">Save Template</button>
                 </div>
             </form>
         </div>
@@ -172,6 +195,9 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const container = document.getElementById("templates-grid-container");
+            const searchInput = document.getElementById("tpl-search-input");
+            const catFilter = document.getElementById("tpl-cat-filter");
+            let editingTemplateId = null;
 
             const tplEditor = initEditor("#template-quill-editor", {
                 placeholder: "Compose reusable template layout...",
@@ -180,49 +206,75 @@
             });
 
             function renderTemplates() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const catVal = catFilter?.value || "all";
                 let html = "";
-                MockTemplatesData.forEach((t, idx) => {
+
+                MockTemplatesData.forEach((t) => {
+                    if (catVal !== "all" && t.category !== catVal) return;
+                    if (q && !(`${t.title} ${t.category} ${t.preview}`.toLowerCase().includes(q))) return;
+
                     html += `
-                        <div class="toggle-card">
-                            <div class="toggle-card-header">
-                                <div>
-                                    <h3 class="toggle-card-title">${t.title}</h3>
-                                    <span class="badge badge-info" style="margin-top: 4px;">${t.category}</span>
+                        <div class="entity-card">
+                            <div class="entity-card-header">
+                                <div class="entity-card-head-left">
+                                    <div class="entity-card-icon tone-teal"><i data-lucide="file-text" style="width: 17px; height: 17px;"></i></div>
+                                    <div class="entity-card-title-group">
+                                        <h3 class="entity-card-title">${t.title}</h3>
+                                        <p class="entity-card-subtitle">${t.id}</p>
+                                    </div>
                                 </div>
+                                <span class="badge badge-info">${t.category}</span>
                             </div>
-                            <p class="toggle-card-desc">${t.preview}</p>
-                            <div class="card-divider-row" style="justify-content: flex-end;">
-                                <button type="button" class="btn-secondary" style="padding: 5px 12px; font-size: 12px;" onclick="duplicateTemplate(${idx})">
+                            <p class="entity-card-desc">${t.preview}</p>
+                            <div class="entity-card-footer">
+                                <button type="button" class="btn-secondary btn-sm" onclick="duplicateTemplate('${t.id}')">
                                     <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
                                     <span>Duplicate</span>
                                 </button>
-                                <button type="button" class="btn-secondary" style="padding: 5px 12px; font-size: 12px;" onclick="previewTemplate(${idx})">
-                                    <i data-lucide="edit-3" style="width: 13px; height: 13px;"></i>
-                                    <span>Edit</span>
-                                </button>
+                                <div class="action-btn-group">
+                                    <button type="button" class="action-btn action-view" title="Preview template" onclick="viewTemplate('${t.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit template" onclick="editTemplate('${t.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete template" onclick="deleteTemplate('${t.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
                             </div>
                         </div>
                     `;
                 });
-                if (container) container.innerHTML = html;
+
+                if (container) {
+                    container.innerHTML = html || `<div class="card-panel" style="grid-column: 1 / -1; text-align: center; color: var(--color-text-subtle);">No matching templates found.</div>`;
+                }
                 if (window.lucide) window.lucide.createIcons();
             }
 
-            renderTemplates();
+            window.viewTemplate = function(id) {
+                const tpl = MockTemplatesData.find(x => x.id === id);
+                if (!tpl) return;
+                openDetailModal({
+                    title: tpl.title,
+                    subtitle: `${tpl.category} Template • ${tpl.id}`,
+                    badge: tpl.category,
+                    badgeClass: "badge-info",
+                    htmlContent: tpl.content
+                });
+            };
 
-            window.previewTemplate = function(idx) {
-                const tpl = MockTemplatesData[idx];
+            window.editTemplate = function(id) {
+                const tpl = MockTemplatesData.find(x => x.id === id);
+                if (!tpl) return;
+                editingTemplateId = id;
                 document.getElementById("template-modal-title").textContent = `Edit "${tpl.title}"`;
+                document.getElementById("template-submit-btn").textContent = "Save Changes";
                 document.getElementById("tpl-title").value = tpl.title;
                 document.getElementById("tpl-category").value = tpl.category;
-                if (tplEditor) {
-                    tplEditor.clipboard.dangerouslyPasteHTML(tpl.content);
-                }
+                if (tplEditor) tplEditor.clipboard.dangerouslyPasteHTML(tpl.content || "");
                 openModal("modal-edit-template");
             };
 
-            window.duplicateTemplate = function(idx) {
-                const orig = MockTemplatesData[idx];
+            window.duplicateTemplate = function(id) {
+                const orig = MockTemplatesData.find(x => x.id === id);
+                if (!orig) return;
                 MockTemplatesData.push({
                     id: "TPL-" + Math.floor(10 + Math.random() * 90),
                     title: `${orig.title} (Copy)`,
@@ -234,23 +286,63 @@
                 showToast(`Duplicated "${orig.title}"`, "success");
             };
 
-            setupFormValidation("#template-form", (form) => {
-                const title = document.getElementById("tpl-title").value;
-                const cat = document.getElementById("tpl-category").value;
-
-                MockTemplatesData.unshift({
-                    id: "TPL-" + Math.floor(10 + Math.random() * 90),
-                    title: title,
-                    category: cat,
-                    preview: tplEditor ? tplEditor.getText().slice(0, 80) + "..." : "",
-                    content: tplEditor ? tplEditor.root.innerHTML : ""
+            window.deleteTemplate = function(id) {
+                const idx = MockTemplatesData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const tpl = MockTemplatesData[idx];
+                confirmAction("Delete Template", `Remove template "${tpl.title}" (${tpl.id})?`, () => {
+                    MockTemplatesData.splice(idx, 1);
+                    renderTemplates();
+                    showToast(`Removed template "${tpl.title}"`, "success");
                 });
+            };
 
+            document.getElementById("btn-open-new-template").addEventListener("click", () => {
+                editingTemplateId = null;
+                document.getElementById("template-modal-title").textContent = "New Template";
+                document.getElementById("template-submit-btn").textContent = "Create Template";
+                document.getElementById("template-form").reset();
+                if (tplEditor) tplEditor.setText("");
+                openModal("modal-edit-template");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderTemplates);
+            if (catFilter) catFilter.addEventListener("change", renderTemplates);
+
+            renderTemplates();
+
+            setupFormValidation("#template-form", (form) => {
+                const title = document.getElementById("tpl-title").value.trim();
+                const cat = document.getElementById("tpl-category").value;
+                const plainText = tplEditor ? tplEditor.getText().trim() : "";
+                const preview = plainText.length > 90 ? plainText.slice(0, 90) + "..." : (plainText || "Custom rich text notification template.");
+                const content = tplEditor ? tplEditor.root.innerHTML : "";
+
+                if (editingTemplateId) {
+                    const existing = MockTemplatesData.find(x => x.id === editingTemplateId);
+                    if (existing) {
+                        existing.title = title;
+                        existing.category = cat;
+                        existing.preview = preview;
+                        existing.content = content;
+                    }
+                    showToast(`Updated template "${title}"`, "success");
+                } else {
+                    MockTemplatesData.unshift({
+                        id: "TPL-" + Math.floor(10 + Math.random() * 90),
+                        title,
+                        category: cat,
+                        preview,
+                        content
+                    });
+                    showToast("Template created", "success");
+                }
+
+                editingTemplateId = null;
                 renderTemplates();
                 closeModal("modal-edit-template");
                 form.reset();
                 if (tplEditor) tplEditor.setText("");
-                showToast("Template saved", "success");
             });
         });
     </script>

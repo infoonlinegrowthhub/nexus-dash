@@ -102,6 +102,10 @@
                             <i data-lucide="download" style="width: 15px;"></i>
                             <span>Export CSV</span>
                         </button>
+                        <button type="button" class="btn-primary" id="btn-open-new-order">
+                            <i data-lucide="plus" style="width: 15px;"></i>
+                            <span>New Order</span>
+                        </button>
                     </div>
                 </section>
 
@@ -133,6 +137,7 @@
                                     <th data-sort="total">Total</th>
                                     <th data-sort="paymentMethod">Payment</th>
                                     <th data-sort="status">Status</th>
+                                    <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="orders-tbody"></tbody>
@@ -154,21 +159,76 @@
         </div>
     </div>
 
+    <!-- CREATE / EDIT ORDER MODAL -->
+    <div class="modal-overlay" id="modal-order" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="order-modal-title">Create Purchase Order</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="order-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="ord-customer" class="form-label">Customer Entity</label>
+                        <input type="text" id="ord-customer" class="form-input" placeholder="e.g. Apex Global Dynamics" required minlength="2">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="ord-items" class="form-label">Line Items</label>
+                            <input type="number" id="ord-items" class="form-input" value="1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ord-total" class="form-label">Order Total ($)</label>
+                            <input type="text" id="ord-total" class="form-input" placeholder="$1,250.00" required>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="ord-payment" class="form-label">Payment Method</label>
+                            <select id="ord-payment" class="form-select-ctrl">
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Bank Wire">Bank Wire</option>
+                                <option value="Corporate Net-30">Corporate Net-30</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ord-status" class="form-label">Fulfillment Status</label>
+                            <select id="ord-status" class="form-select-ctrl">
+                                <option value="Processing">Processing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary" id="order-submit-btn">Create Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/tables.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            let editingOrderId = null;
+
             const tableController = new DataTableController({
                 tableId: "orders-table",
                 tbodyId: "orders-tbody",
                 paginationId: "orders-pagination",
                 searchInputId: "orders-search-input",
                 statusFilterId: "orders-status-filter",
-                pageSize: 5,
+                pageSize: 6,
                 defaultSortColumn: "id",
                 data: MockOrdersData,
                 rowRenderer: (ord) => {
@@ -179,16 +239,120 @@
 
                     return `
                         <tr>
-                            <td style="font-weight: 600; color: var(--color-primary);">${ord.id}</td>
+                            <td style="font-weight: 700; color: var(--color-primary-text);">${ord.id}</td>
                             <td style="font-weight: 600;">${ord.customer}</td>
                             <td>${ord.date}</td>
                             <td>${ord.items} items</td>
-                            <td style="font-weight: 600;">${ord.total}</td>
+                            <td style="font-weight: 700;">${ord.total}</td>
                             <td>${ord.paymentMethod}</td>
                             <td><span class="badge ${badgeClass}">${ord.status}</span></td>
+                            <td style="text-align: right;">
+                                <div class="action-btn-group" style="justify-content: flex-end;">
+                                    <button type="button" class="action-btn action-view" title="Inspect order" onclick="viewOrder('${ord.id}')">
+                                        <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
+                                    </button>
+                                    <button type="button" class="action-btn action-edit" title="Edit order" onclick="editOrder('${ord.id}')">
+                                        <i data-lucide="edit-2" style="width: 14px; height: 14px;"></i>
+                                    </button>
+                                    <button type="button" class="action-btn action-delete" title="Delete order" onclick="deleteOrder('${ord.id}')">
+                                        <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     `;
                 }
+            });
+
+            window.viewOrder = (id) => {
+                const o = MockOrdersData.find(x => x.id === id);
+                if (!o) return;
+                const badgeClass = o.status === "Completed" ? "badge-success" : o.status === "Pending" ? "badge-warning" : o.status === "Cancelled" ? "badge-danger" : "badge-info";
+                openDetailModal({
+                    title: `Order ${o.id}`,
+                    subtitle: o.customer,
+                    badge: o.status,
+                    badgeClass,
+                    fields: [
+                        { label: "Customer", value: o.customer },
+                        { label: "Order Date", value: o.date },
+                        { label: "Line Items", value: `${o.items} items` },
+                        { label: "Payment Method", value: o.paymentMethod },
+                        { label: "Grand Total", value: o.total },
+                        { label: "Status", value: o.status }
+                    ]
+                });
+            };
+
+            window.editOrder = (id) => {
+                const o = MockOrdersData.find(x => x.id === id);
+                if (!o) return;
+                editingOrderId = id;
+                document.getElementById("order-modal-title").textContent = `Edit ${o.id}`;
+                document.getElementById("order-submit-btn").textContent = "Save Changes";
+                document.getElementById("ord-customer").value = o.customer;
+                document.getElementById("ord-items").value = o.items;
+                document.getElementById("ord-total").value = o.total;
+                document.getElementById("ord-payment").value = o.paymentMethod;
+                document.getElementById("ord-status").value = o.status;
+                openModal("modal-order");
+            };
+
+            window.deleteOrder = (id) => {
+                const idx = MockOrdersData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const o = MockOrdersData[idx];
+                confirmAction("Delete Order", `Permanently delete order ${o.id} for ${o.customer}?`, () => {
+                    MockOrdersData.splice(idx, 1);
+                    tableController.setData(MockOrdersData);
+                    showToast(`Order ${o.id} deleted`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-new-order").addEventListener("click", () => {
+                editingOrderId = null;
+                document.getElementById("order-modal-title").textContent = "Create Purchase Order";
+                document.getElementById("order-submit-btn").textContent = "Create Order";
+                document.getElementById("order-form").reset();
+                document.getElementById("ord-items").value = 1;
+                openModal("modal-order");
+            });
+
+            setupFormValidation("#order-form", (form) => {
+                const customer = document.getElementById("ord-customer").value.trim();
+                const items = parseInt(document.getElementById("ord-items").value, 10) || 1;
+                const totalRaw = document.getElementById("ord-total").value.trim();
+                const total = totalRaw.startsWith("$") ? totalRaw : `$${totalRaw}`;
+                const paymentMethod = document.getElementById("ord-payment").value;
+                const status = document.getElementById("ord-status").value;
+
+                if (editingOrderId) {
+                    const existing = MockOrdersData.find(x => x.id === editingOrderId);
+                    if (existing) {
+                        existing.customer = customer;
+                        existing.items = items;
+                        existing.total = total;
+                        existing.paymentMethod = paymentMethod;
+                        existing.status = status;
+                    }
+                    showToast(`Order ${editingOrderId} updated`, "success");
+                } else {
+                    MockOrdersData.unshift({
+                        id: "ORD-" + Math.floor(9409 + Math.random() * 500),
+                        customer,
+                        date: "Today",
+                        items,
+                        total,
+                        paymentMethod,
+                        status
+                    });
+                    showToast(`Created order for ${customer}`, "success");
+                }
+
+                editingOrderId = null;
+                tableController.setData(MockOrdersData);
+                closeModal("modal-order");
+                form.reset();
             });
 
             const exportBtn = document.getElementById("export-orders-btn");

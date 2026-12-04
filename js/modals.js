@@ -83,6 +83,66 @@ function confirmAction(title, message, onConfirmCallback) {
     openModal("confirm-action-modal");
 }
 
+function openDetailModal(options = {}) {
+    let detailModal = document.getElementById("universal-detail-modal");
+    if (!detailModal) {
+        detailModal = document.createElement("div");
+        detailModal.id = "universal-detail-modal";
+        detailModal.className = "modal-overlay";
+        detailModal.setAttribute("role", "dialog");
+        detailModal.setAttribute("aria-modal", "true");
+        detailModal.setAttribute("aria-hidden", "true");
+
+        detailModal.innerHTML = `
+            <div class="modal-dialog" style="max-width: 560px;">
+                <div class="modal-header">
+                    <div>
+                        <h3 class="modal-title" id="detail-modal-title">Record Details</h3>
+                        <p class="panel-subtitle" id="detail-modal-subtitle" style="margin-top: 2px;"></p>
+                    </div>
+                    <button type="button" class="modal-close-btn" data-close-modal aria-label="Close dialog">&times;</button>
+                </div>
+                <div class="modal-body" id="detail-modal-body"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Close</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(detailModal);
+    }
+
+    const titleEl = document.getElementById("detail-modal-title");
+    const subtitleEl = document.getElementById("detail-modal-subtitle");
+    const bodyEl = document.getElementById("detail-modal-body");
+
+    titleEl.textContent = options.title || "Record Details";
+    subtitleEl.textContent = options.subtitle || "";
+    subtitleEl.style.display = options.subtitle ? "block" : "none";
+
+    let bodyHtml = "";
+    if (options.badge) {
+        bodyHtml += `<div style="margin-bottom: 12px;"><span class="badge ${options.badgeClass || "badge-info"}">${options.badge}</span></div>`;
+    }
+    if (Array.isArray(options.fields) && options.fields.length > 0) {
+        bodyHtml += `<div class="detail-list">`;
+        options.fields.forEach(f => {
+            bodyHtml += `
+                <div class="detail-row">
+                    <span class="detail-label">${f.label || ""}</span>
+                    <div class="detail-value">${f.value ?? "-"}</div>
+                </div>
+            `;
+        });
+        bodyHtml += `</div>`;
+    }
+    if (options.htmlContent) {
+        bodyHtml += `<div style="margin-top: 14px; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); font-size: 0.875rem; line-height: 1.55;">${options.htmlContent}</div>`;
+    }
+
+    bodyEl.innerHTML = bodyHtml;
+    openModal("universal-detail-modal");
+}
+
 // Global modal event listeners
 document.addEventListener("DOMContentLoaded", () => {
     // Buttons with data-open-modal="id"

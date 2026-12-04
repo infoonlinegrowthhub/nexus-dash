@@ -14,6 +14,10 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="auth-layout">
+    <button type="button" class="icon-btn theme-toggle-btn auth-theme-toggle" aria-label="Toggle Light/Dark theme">
+        <i data-lucide="moon" class="theme-icon moon-icon" style="width: 18px; height: 18px;"></i>
+        <i data-lucide="sun" class="theme-icon sun-icon" style="width: 18px; height: 18px;"></i>
+    </button>
     <div class="auth-card">
         <div class="auth-header">
             <div class="brand-badge" style="margin: 0 auto 12px auto;">N</div>
@@ -34,7 +38,12 @@
 
             <div class="form-group" style="margin-bottom: 14px;">
                 <label for="reg-password" class="form-label">Password</label>
-                <input type="password" id="reg-password" name="password" class="form-input" placeholder="••••••••" required minlength="8">
+                <div class="password-wrapper">
+                    <input type="password" id="reg-password" name="password" class="form-input" placeholder="••••••••" required minlength="8">
+                    <button type="button" class="password-toggle-btn" aria-label="Show password">
+                        <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                    </button>
+                </div>
             </div>
 
             <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 20px;">
@@ -61,6 +70,25 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             if (window.lucide) window.lucide.createIcons();
+
+            document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    document.documentElement.setAttribute("data-theme", next);
+                    localStorage.setItem("nexus_theme", next);
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                const toggleBtn = e.target.closest(".password-toggle-btn");
+                if (!toggleBtn) return;
+                const input = toggleBtn.closest(".password-wrapper")?.querySelector("input");
+                if (!input) return;
+                const isHidden = input.type === "password";
+                input.type = isHidden ? "text" : "password";
+                toggleBtn.innerHTML = `<i data-lucide="${isHidden ? "eye-off" : "eye"}" style="width: 16px; height: 16px;"></i>`;
+                if (window.lucide) window.lucide.createIcons();
+            });
 
             setupFormValidation("#register-form", (form) => {
                 showToast("Account created successfully! Redirecting to login...", "success");

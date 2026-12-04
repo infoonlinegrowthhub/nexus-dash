@@ -98,14 +98,31 @@
                         <p class="page-header-subtitle">Payment gateways, cloud infrastructure providers, and external webhooks</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" onclick="showToast('Integration marketplace opened', 'info')">
+                        <button type="button" class="btn-primary" id="btn-open-new-integration">
                             <i data-lucide="plus" style="width: 15px;"></i>
                             <span>Add Integration</span>
                         </button>
                     </div>
                 </section>
 
-                <section class="toggle-cards-grid" id="integrations-grid-container" aria-label="Integration Service Cards">
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Integration Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="int-search-input" class="table-search-input" placeholder="Search integration name, category..." aria-label="Filter integrations">
+                            </div>
+                            <select id="int-status-filter" class="form-select" aria-label="Filter integrations by status">
+                                <option value="all">All Connectors</option>
+                                <option value="connected">Connected</option>
+                                <option value="disconnected">Not Configured</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="entity-grid" id="integrations-grid-container" aria-label="Integration Service Cards">
                     <!-- Populated dynamically -->
                 </section>
             </main>
@@ -121,59 +138,208 @@
         </div>
     </div>
 
+    <!-- ADD / CONFIGURE INTEGRATION MODAL -->
+    <div class="modal-overlay" id="modal-integration" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="integration-modal-title">Add Integration</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="integration-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="int-name" class="form-label">Service Name</label>
+                            <input type="text" id="int-name" class="form-input" placeholder="e.g. Stripe Billing Webhook" required minlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="int-category" class="form-label">Category</label>
+                            <select id="int-category" class="form-select-ctrl">
+                                <option value="Billing">Billing</option>
+                                <option value="Storage">Storage</option>
+                                <option value="Communications">Communications</option>
+                                <option value="Productivity">Productivity</option>
+                                <option value="CRM">CRM</option>
+                                <option value="Monitoring">Monitoring</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="int-endpoint" class="form-label">API / Webhook Endpoint</label>
+                        <input type="url" id="int-endpoint" class="form-input" value="https://api.example.com/v2/webhook" required>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="int-description" class="form-label">Connector Description</label>
+                        <textarea id="int-description" class="form-input" rows="3" placeholder="Brief summary of synced events and scopes..." required minlength="5"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary" id="integration-submit-btn">Save Integration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const container = document.getElementById("integrations-grid-container");
+            const searchInput = document.getElementById("int-search-input");
+            const statusFilter = document.getElementById("int-status-filter");
+            let editingIntId = null;
 
             function renderIntegrations() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const st = statusFilter?.value || "all";
                 let html = "";
-                MockIntegrationsData.forEach((item, idx) => {
-                    const statusClass = item.connected ? "badge-success" : "badge-info";
+
+                MockIntegrationsData.forEach((item) => {
+                    if (st === "connected" && !item.connected) return;
+                    if (st === "disconnected" && item.connected) return;
+                    if (q && !(`${item.name} ${item.category} ${item.description}`.toLowerCase().includes(q))) return;
+
+                    const statusClass = item.connected ? "badge-success" : "badge-warning";
                     const statusText = item.connected ? "Connected" : "Not Configured";
 
                     html += `
-                        <div class="toggle-card">
-                            <div class="toggle-card-header">
-                                <div style="display: flex; gap: 12px; align-items: center;">
-                                    <div class="action-tile-icon" style="margin-bottom: 0;">
-                                        <i data-lucide="${item.icon}" style="width: 18px; height: 18px;"></i>
+                        <div class="entity-card">
+                            <div class="entity-card-header">
+                                <div class="entity-card-head-left">
+                                    <div class="entity-card-icon tone-info">
+                                        <i data-lucide="${item.icon || 'plug'}" style="width: 17px; height: 17px;"></i>
                                     </div>
-                                    <div>
-                                        <h3 class="toggle-card-title">${item.name}</h3>
-                                        <span class="badge badge-info" style="margin-top: 4px;">${item.category}</span>
+                                    <div class="entity-card-title-group">
+                                        <h3 class="entity-card-title">${item.name}</h3>
+                                        <p class="entity-card-subtitle">${item.category} &bull; ${item.id}</p>
                                     </div>
                                 </div>
                                 <label class="switch-toggle" aria-label="Toggle integration connection">
-                                    <input type="checkbox" class="switch-input" ${item.connected ? 'checked' : ''} onchange="toggleIntegration(${idx}, this.checked)">
+                                    <input type="checkbox" class="switch-input" ${item.connected ? 'checked' : ''} onchange="toggleIntegration('${item.id}', this.checked)">
                                     <span class="switch-slider"></span>
                                 </label>
                             </div>
-                            <p class="toggle-card-desc">${item.description}</p>
-                            <div class="card-divider-row">
+                            <p class="entity-card-desc">${item.description}</p>
+                            <div class="entity-card-footer">
                                 <span class="badge ${statusClass}">${statusText}</span>
-                                <button type="button" class="btn-secondary" style="padding: 5px 12px; font-size: 12px;" onclick="showToast('Configure credentials for ${item.name}', 'info')">
-                                    Configure
-                                </button>
+                                <div class="action-btn-group">
+                                    <button type="button" class="action-btn action-view" title="Inspect connector" onclick="viewIntegration('${item.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Configure connector" onclick="editIntegration('${item.id}')"><i data-lucide="settings" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Remove integration" onclick="deleteIntegration('${item.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
                             </div>
                         </div>
                     `;
                 });
-                if (container) container.innerHTML = html;
+
+                if (container) {
+                    container.innerHTML = html || `<div class="card-panel" style="grid-column: 1 / -1; text-align: center; color: var(--color-text-subtle);">No matching integrations found.</div>`;
+                }
                 if (window.lucide) window.lucide.createIcons();
             }
 
+            window.toggleIntegration = function(id, isChecked) {
+                const item = MockIntegrationsData.find(x => x.id === id);
+                if (!item) return;
+                item.connected = isChecked;
+                renderIntegrations();
+                showToast(`${item.name} ${isChecked ? 'connected' : 'disconnected'}`, "info");
+            };
+
+            window.viewIntegration = function(id) {
+                const item = MockIntegrationsData.find(x => x.id === id);
+                if (!item) return;
+                openDetailModal({
+                    title: item.name,
+                    subtitle: `${item.category} Connector • ${item.id}`,
+                    badge: item.connected ? "Connected" : "Not Configured",
+                    badgeClass: item.connected ? "badge-success" : "badge-warning",
+                    fields: [
+                        { label: "Service Category", value: item.category },
+                        { label: "Endpoint URL", value: item.endpoint || "https://api.example.com/v2/webhook" }
+                    ],
+                    htmlContent: `<p>${item.description}</p>`
+                });
+            };
+
+            window.editIntegration = function(id) {
+                const item = MockIntegrationsData.find(x => x.id === id);
+                if (!item) return;
+                editingIntId = id;
+                document.getElementById("integration-modal-title").textContent = `Configure ${item.name}`;
+                document.getElementById("integration-submit-btn").textContent = "Save Credentials";
+                document.getElementById("int-name").value = item.name;
+                document.getElementById("int-category").value = item.category;
+                document.getElementById("int-endpoint").value = item.endpoint || "https://api.example.com/v2/webhook";
+                document.getElementById("int-description").value = item.description;
+                openModal("modal-integration");
+            };
+
+            window.deleteIntegration = function(id) {
+                const idx = MockIntegrationsData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const item = MockIntegrationsData[idx];
+                confirmAction("Remove Integration", `Disconnect and remove ${item.name} (${item.id})?`, () => {
+                    MockIntegrationsData.splice(idx, 1);
+                    renderIntegrations();
+                    showToast(`Removed ${item.name}`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-new-integration").addEventListener("click", () => {
+                editingIntId = null;
+                document.getElementById("integration-modal-title").textContent = "Add Integration";
+                document.getElementById("integration-submit-btn").textContent = "Connect Service";
+                document.getElementById("integration-form").reset();
+                document.getElementById("int-endpoint").value = "https://api.example.com/v2/webhook";
+                openModal("modal-integration");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderIntegrations);
+            if (statusFilter) statusFilter.addEventListener("change", renderIntegrations);
+
             renderIntegrations();
 
-            window.toggleIntegration = function(idx, isChecked) {
-                MockIntegrationsData[idx].connected = isChecked;
+            setupFormValidation("#integration-form", (form) => {
+                const name = document.getElementById("int-name").value.trim();
+                const category = document.getElementById("int-category").value;
+                const endpoint = document.getElementById("int-endpoint").value.trim();
+                const description = document.getElementById("int-description").value.trim();
+
+                if (editingIntId) {
+                    const existing = MockIntegrationsData.find(x => x.id === editingIntId);
+                    if (existing) {
+                        existing.name = name;
+                        existing.category = category;
+                        existing.endpoint = endpoint;
+                        existing.description = description;
+                        existing.connected = true;
+                    }
+                    showToast(`Saved configuration for ${name}`, "success");
+                } else {
+                    MockIntegrationsData.unshift({
+                        id: "INT-" + Math.floor(10 + Math.random() * 90),
+                        name,
+                        category,
+                        icon: "plug",
+                        endpoint,
+                        connected: true,
+                        description
+                    });
+                    showToast(`Connected new integration: ${name}`, "success");
+                }
+
+                editingIntId = null;
                 renderIntegrations();
-                showToast(`${MockIntegrationsData[idx].name} ${isChecked ? 'connected' : 'disconnected'}`, "info");
-            };
+                closeModal("modal-integration");
+                form.reset();
+            });
         });
     </script>
 </body>

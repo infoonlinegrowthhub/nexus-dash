@@ -5,12 +5,12 @@
  */
 
 const KpiMetricsData = [
-    { id: "kpi-total-users", label: "Total Users", value: "24,582", trend: "+12.4%", trendUp: true, icon: "users", caption: "vs previous 30 days" },
-    { id: "kpi-active-sessions", label: "Active Sessions", value: "1,842", trend: "+5.8%", trendUp: true, icon: "activity", caption: "Current live users" },
-    { id: "kpi-revenue", label: "Revenue", value: "$48,250", trend: "+18.2%", trendUp: true, icon: "credit-card", caption: "Monthly recurring" },
-    { id: "kpi-new-orders", label: "New Orders", value: "624", trend: "-2.1%", trendUp: false, icon: "shopping-bag", caption: "Processed this week" },
-    { id: "kpi-open-tasks", label: "Open Tasks", value: "38", trend: "+4", trendUp: true, icon: "check-square", caption: "12 high priority" },
-    { id: "kpi-pending-items", label: "Pending Items", value: "17", trend: "-8%", trendUp: false, icon: "clock", caption: "Requires manual review" }
+    { id: "kpi-total-users", label: "Total Users", value: "24,582", trend: "+12.4%", trendUp: true, icon: "users", tone: "primary", caption: "vs previous 30 days" },
+    { id: "kpi-active-sessions", label: "Active Sessions", value: "1,842", trend: "+5.8%", trendUp: true, icon: "activity", tone: "info", caption: "Current live users" },
+    { id: "kpi-revenue", label: "Revenue", value: "$48,250", trend: "+18.2%", trendUp: true, icon: "credit-card", tone: "teal", caption: "Monthly recurring" },
+    { id: "kpi-new-orders", label: "New Orders", value: "624", trend: "-2.1%", trendUp: false, icon: "shopping-bag", tone: "warning", caption: "Processed this week" },
+    { id: "kpi-open-tasks", label: "Open Tasks", value: "38", trend: "+4", trendUp: true, icon: "check-square", tone: "purple", caption: "12 high priority" },
+    { id: "kpi-pending-items", label: "Pending Items", value: "17", trend: "-8%", trendUp: false, icon: "clock", tone: "danger", caption: "Requires manual review" }
 ];
 
 const ChartDataSets = {
@@ -54,6 +54,71 @@ const ChartDataSets = {
         regionalDistribution: {
             labels: ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East"],
             values: [42, 28, 18, 8, 4]
+        }
+    },
+    analyticsPeriods: {
+        "this-year": {
+            summary: { visitors: "395,200", revenue: "$80,600", bounceRate: "31.4%", conversionRate: "4.6%" },
+            trafficTrend: {
+                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                organic: [12000, 15000, 18000, 22000, 26000, 31000, 35000, 39000, 42000, 47000, 52000, 58000],
+                referral: [5000, 6200, 7800, 9100, 10400, 12200, 13500, 14800, 16200, 17500, 19000, 21500]
+            },
+            revenueByChannel: {
+                labels: ["Direct Search", "Email Outreach", "Affiliate Referrals", "Social Channels", "Paid Search"],
+                values: [24500, 18200, 12900, 9400, 15600]
+            },
+            deviceBreakdown: {
+                labels: ["Desktop", "Mobile Browser", "Tablet Device"],
+                values: [58, 36, 6],
+                colors: ["#10b981", "#3b82f6", "#f59e0b"]
+            },
+            regionalDistribution: {
+                labels: ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East"],
+                values: [42, 28, 18, 8, 4]
+            }
+        },
+        "last-year": {
+            summary: { visitors: "284,900", revenue: "$61,400", bounceRate: "35.8%", conversionRate: "3.9%" },
+            trafficTrend: {
+                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                organic: [9000, 10500, 12200, 14800, 17400, 20100, 22500, 25000, 28400, 31200, 34900, 38500],
+                referral: [3800, 4200, 4900, 5800, 6600, 7900, 8800, 9600, 10800, 11400, 12500, 14100]
+            },
+            revenueByChannel: {
+                labels: ["Direct Search", "Email Outreach", "Affiliate Referrals", "Social Channels", "Paid Search"],
+                values: [19200, 14100, 9800, 6900, 11400]
+            },
+            deviceBreakdown: {
+                labels: ["Desktop", "Mobile Browser", "Tablet Device"],
+                values: [64, 29, 7],
+                colors: ["#10b981", "#3b82f6", "#f59e0b"]
+            },
+            regionalDistribution: {
+                labels: ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East"],
+                values: [48, 26, 15, 7, 4]
+            }
+        },
+        "last-quarter": {
+            summary: { visitors: "157,000", revenue: "$34,250", bounceRate: "28.9%", conversionRate: "5.2%" },
+            trafficTrend: {
+                labels: ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7", "Week 8", "Week 9", "Week 10", "Week 11", "Week 12"],
+                organic: [39000, 40500, 41800, 43200, 45100, 46900, 48800, 50200, 52100, 54000, 56200, 58000],
+                referral: [15200, 15900, 16400, 16900, 17400, 18100, 18700, 19200, 19800, 20400, 21000, 21500]
+            },
+            revenueByChannel: {
+                labels: ["Direct Search", "Email Outreach", "Affiliate Referrals", "Social Channels", "Paid Search"],
+                values: [10800, 7900, 5400, 4150, 6000]
+            },
+            deviceBreakdown: {
+                labels: ["Desktop", "Mobile Browser", "Tablet Device"],
+                values: [54, 40, 6],
+                colors: ["#10b981", "#3b82f6", "#f59e0b"]
+            },
+            regionalDistribution: {
+                labels: ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East"],
+                values: [39, 29, 20, 8, 4]
+            }
         }
     }
 };
@@ -125,7 +190,9 @@ const MockContentPostsData = [
     { id: "POST-01", title: "Q4 Product Strategy and Feature Roadmap", author: "Sarah Jenkins", category: "Announcements", status: "Published", views: "3,420", date: "02 Nov 2026", body: "<p>We are thrilled to announce our Q4 product releases focusing on performance, modular design, and seamless third-party integrations.</p><p>Key highlights include upgraded query speeds, fine-grained access permissions, and expanded webhooks.</p>" },
     { id: "POST-02", title: "Security Best Practices for Multi-Tenant Deployments", author: "David Kim", category: "Engineering", status: "Published", views: "2,150", date: "28 Oct 2026", body: "<p>Securing multi-tenant architectures requires rigorous isolation, encrypted database schemas, and zero-trust authorization checks on every boundary.</p>" },
     { id: "POST-03", title: "Migrating Legacy Monoliths to Event-Driven Pipelines", author: "Michael Chang", category: "Architecture", status: "Draft", views: "0", date: "25 Oct 2026", body: "<p>A practical guide detailing the decomposition of large monolithic data stores into decoupled pub/sub streaming queues without downtime.</p>" },
-    { id: "POST-04", title: "Automating Continuous Performance Audits", author: "Elena Rostova", category: "DevOps", status: "Published", views: "1,890", date: "15 Oct 2026", body: "<p>Learn how our operations team integrates automated lighthouse and regression audits into pull request reviews.</p>" }
+    { id: "POST-04", title: "Automating Continuous Performance Audits", author: "Elena Rostova", category: "DevOps", status: "Published", views: "1,890", date: "15 Oct 2026", body: "<p>Learn how our operations team integrates automated lighthouse and regression audits into pull request reviews.</p>" },
+    { id: "POST-05", title: "Zero-Downtime Database Sharding Guide", author: "Amara Diallo", category: "Architecture", status: "Published", views: "2,640", date: "08 Oct 2026", body: "<p>Step-by-step blueprint for partitioning transactional workloads cleanly without impacting customer SLAs.</p>" },
+    { id: "POST-06", title: "Designing Accessible Enterprise Tables", author: "Priya Patel", category: "Design", status: "Draft", views: "0", date: "02 Oct 2026", body: "<p>Practical keyboard navigation, responsive containers, and contrast ratios for high-density data grids.</p>" }
 ];
 
 const MockMessagesData = {
@@ -180,14 +247,18 @@ const MockCampaignsData = [
     { id: "CMP-01", name: "Autumn Product Launch Email", channel: "Email Newsletter", audience: "18,400 recipients", conversion: "4.8%", budget: "$1,200", active: true, body: "<p>Check out our autumn product line with exclusive early-bird discounts.</p>" },
     { id: "CMP-02", name: "Enterprise Lead Retargeting", channel: "Paid Search", audience: "5,200 visits", conversion: "2.3%", budget: "$3,400", active: true, body: "<p>Re-engage high-intent visitors with custom enterprise demo scheduling.</p>" },
     { id: "CMP-03", name: "Developer Community Survey", channel: "In-App Prompt", audience: "12,100 users", conversion: "11.2%", budget: "$450", active: false, body: "<p>Help shape our next releases by taking a 3-minute developer survey.</p>" },
-    { id: "CMP-04", name: "Year-End Maintenance Advisory", channel: "Email Broadcast", audience: "24,000 users", conversion: "0.0%", budget: "$200", active: true, body: "<p>Scheduled downtime notice for global infrastructure upgrades.</p>" }
+    { id: "CMP-04", name: "Year-End Maintenance Advisory", channel: "Email Broadcast", audience: "24,000 users", conversion: "0.0%", budget: "$200", active: true, body: "<p>Scheduled downtime notice for global infrastructure upgrades.</p>" },
+    { id: "CMP-05", name: "Annual Plan Upgrade Incentive", channel: "Lifecycle Drip", audience: "6,800 accounts", conversion: "6.4%", budget: "$950", active: true, body: "<p>Offer 20% off annual workspace upgrades for monthly paying teams.</p>" },
+    { id: "CMP-06", name: "APAC Partner Summit Invite", channel: "Event Outreach", audience: "3,150 contacts", conversion: "8.1%", budget: "$2,100", active: false, body: "<p>Exclusive invite to the regional partner keynote and technical workshop series.</p>" }
 ];
 
 const MockAutomationsData = [
     { id: "AUT-01", name: "Welcome Email Sequence", trigger: "User Registration", action: "Send 3-part onboarding email", active: true, lastRun: "12 mins ago" },
     { id: "AUT-02", name: "Invoice Payment Overdue Notice", trigger: "PO Grace Period > 30 Days", action: "Trigger billing notification & email", active: true, lastRun: "2 hours ago" },
     { id: "AUT-03", name: "High Value Lead Notification", trigger: "Deal Size > $10,000", action: "Ping Manager Channel on Slack", active: true, lastRun: "Yesterday" },
-    { id: "AUT-04", name: "Inactive Account Archive", trigger: "No Login for 180 Days", action: "Send reminder & queue soft deactivation", active: false, lastRun: "5 days ago" }
+    { id: "AUT-04", name: "Inactive Account Archive", trigger: "No Login for 180 Days", action: "Send reminder & queue soft deactivation", active: false, lastRun: "5 days ago" },
+    { id: "AUT-05", name: "Low Inventory Reorder Trigger", trigger: "Stock Level < 15 Units", action: "Dispatch supplier replenishment PO", active: true, lastRun: "45 mins ago" },
+    { id: "AUT-06", name: "Failed Webhook Auto-Retry", trigger: "HTTP 5xx Response", action: "Exponential backoff retry up to 5x", active: true, lastRun: "19 mins ago" }
 ];
 
 const MockIntegrationsData = [
@@ -211,10 +282,12 @@ const MockReportsData = [
 ];
 
 const MockNotificationsData = [
-    { id: "NTF-01", title: "Database backup completed successfully", desc: "Automated snapshot taken at 04:00 UTC (1.2 GB stored).", time: "15m ago", unread: true, type: "success" },
-    { id: "NTF-02", title: "New user registered with Administrator privileges", desc: "User 'David Kim' accepted workspace invitation.", time: "1h ago", unread: true, type: "info" },
-    { id: "NTF-03", title: "Storage threshold alert (82% reached)", desc: "Production storage volume is nearing warning watermark.", time: "3h ago", unread: false, type: "warning" },
-    { id: "NTF-04", title: "Monthly recurring revenue milestone passed", desc: "Total recurring revenue crossed $48,000.", time: "Yesterday", unread: false, type: "success" }
+    { id: "NTF-01", title: "Database backup completed successfully", category: "System", desc: "Automated snapshot taken at 04:00 UTC (1.2 GB stored).", time: "15m ago", unread: true, type: "success" },
+    { id: "NTF-02", title: "New user registered with Administrator privileges", category: "Security", desc: "User 'David Kim' accepted workspace invitation.", time: "1h ago", unread: true, type: "info" },
+    { id: "NTF-03", title: "Storage threshold alert (82% reached)", category: "Infrastructure", desc: "Production storage volume is nearing warning watermark.", time: "3h ago", unread: true, type: "warning" },
+    { id: "NTF-04", title: "Monthly recurring revenue milestone passed", category: "Billing", desc: "Total recurring revenue crossed $48,000.", time: "Yesterday", unread: false, type: "success" },
+    { id: "NTF-05", title: "SSL certificate auto-renewal scheduled", category: "Security", desc: "Primary edge certificates will renew automatically in 14 days.", time: "2 days ago", unread: false, type: "info" },
+    { id: "NTF-06", title: "Webhook endpoint latency elevated", category: "API", desc: "Partner endpoint p95 response time exceeded 420ms threshold.", time: "3 days ago", unread: false, type: "warning" }
 ];
 
 const MockTeamData = [
@@ -229,5 +302,7 @@ const MockTemplatesData = [
     { id: "TPL-01", title: "Customer Onboarding Welcome", category: "Email", preview: "Warm welcome message introducing key workspace features and documentation links.", content: "<h2>Welcome to our platform!</h2><p>We are delighted to have you on board. Here are 3 quick steps to get started:</p><ol><li>Verify your business profile.</li><li>Invite your team members.</li><li>Set up your first automated task.</li></ol>" },
     { id: "TPL-02", title: "Order Shipping Confirmation", category: "Orders", preview: "Notification providing package tracking details and estimated delivery time.", content: "<h2>Your order has shipped!</h2><p>Great news! Your package is on its way. Use your tracking number to monitor progress.</p>" },
     { id: "TPL-03", title: "Password Reset Security Code", category: "Security", preview: "Time-limited authentication code and instructions to securely reset login credentials.", content: "<h2>Password Reset Request</h2><p>We received a request to reset your password. If this was you, please follow the link below:</p>" },
-    { id: "TPL-04", title: "Monthly Activity Digest", category: "Reports", preview: "Executive summary highlighting monthly metrics, throughput, and active members.", content: "<h2>Your Monthly Summary</h2><p>Here is an overview of what happened across your workspace over the past 30 days.</p>" }
+    { id: "TPL-04", title: "Monthly Activity Digest", category: "Reports", preview: "Executive summary highlighting monthly metrics, throughput, and active members.", content: "<h2>Your Monthly Summary</h2><p>Here is an overview of what happened across your workspace over the past 30 days.</p>" },
+    { id: "TPL-05", title: "Subscription Renewal Receipt", category: "Billing", preview: "Automated payment receipt with GST/VAT line-item breakdown and invoice PDF link.", content: "<h2>Payment Received</h2><p>Thank you for your continued subscription. Your latest invoice has been marked as paid.</p>" },
+    { id: "TPL-06", title: "Scheduled Maintenance Advisory", category: "Operations", preview: "Customer-facing status notice outlining maintenance window dates and impact.", content: "<h2>Scheduled Upgrade Window</h2><p>We are performing routine infrastructure upgrades to improve query latency and reliability.</p>" }
 ];

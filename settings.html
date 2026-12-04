@@ -108,85 +108,191 @@
                         <button type="button" class="tab-btn" data-tab-target="tab-billing" role="tab" aria-selected="false">Billing</button>
                     </div>
 
-                    <!-- 1. Profile Tab -->
+                    <!-- 1. Profile & Workspace Branding Tab -->
                     <div class="tab-pane active" id="tab-profile" role="tabpanel">
-                        <form id="profile-settings-form" novalidate class="settings-stack">
-                            <div class="form-group">
-                                <label for="set-app-name" class="form-label">Application Name</label>
-                                <input type="text" id="set-app-name" class="form-input" value="Nexus Dash" required minlength="3">
+                        <div class="settings-grid-2">
+                            <form id="profile-settings-form" novalidate class="settings-stack">
+                                <div class="form-group">
+                                    <label for="set-app-name" class="form-label">Application Name</label>
+                                    <input type="text" id="set-app-name" class="form-input" value="Nexus Dash" required minlength="3">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-subtitle" class="form-label">Console Subtitle</label>
+                                    <input type="text" id="set-subtitle" class="form-input" value="Admin Console" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-contact-email" class="form-label">Support Email</label>
+                                    <input type="email" id="set-contact-email" class="form-input" value="support@example.com" required>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                                    <button type="submit" class="btn-primary">Save Changes</button>
+                                    <button type="reset" class="btn-secondary">Cancel</button>
+                                </div>
+                            </form>
+
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Public Workspace Directory</div>
+                                        <div class="settings-row-desc">Allow internal members to discover workspace tools</div>
+                                    </div>
+                                    <label class="switch-toggle" aria-label="Toggle workspace discovery">
+                                        <input type="checkbox" class="switch-input" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Automated Daily Snapshot</div>
+                                        <div class="settings-row-desc">Back up records and metrics every night at 04:00 UTC</div>
+                                    </div>
+                                    <label class="switch-toggle" aria-label="Toggle daily backup">
+                                        <input type="checkbox" class="switch-input" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">REST Webhook Environment</div>
+                                        <div class="settings-row-desc">Production endpoints online &amp; verified</div>
+                                    </div>
+                                    <span class="badge badge-success">Healthy</span>
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="set-subtitle" class="form-label">Console Subtitle</label>
-                                <input type="text" id="set-subtitle" class="form-input" value="Admin Console" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="set-contact-email" class="form-label">Support Email</label>
-                                <input type="email" id="set-contact-email" class="form-input" value="support@example.com" required>
-                            </div>
-                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
-                                <button type="submit" class="btn-primary">Save Changes</button>
-                                <button type="reset" class="btn-secondary">Cancel</button>
-                            </div>
-                        </form>
+                        </div>
                     </div>
 
                     <!-- 2. Security Tab -->
                     <div class="tab-pane" id="tab-security" role="tabpanel">
-                        <form id="security-settings-form" novalidate class="settings-stack">
-                            <div class="form-group">
-                                <label for="cur-pass" class="form-label">Current Password</label>
-                                <input type="password" id="cur-pass" class="form-input" placeholder="••••••••" required minlength="6">
-                            </div>
-                            <div class="form-group">
-                                <label for="new-pass" class="form-label">New Password</label>
-                                <input type="password" id="new-pass" class="form-input" placeholder="••••••••" required minlength="8">
-                            </div>
-                            <div class="settings-row">
-                                <div>
-                                    <div class="settings-row-title">Two-Factor Authentication</div>
-                                    <div class="settings-row-desc">Enforce authenticator app verification upon login</div>
+                        <div class="settings-grid-2">
+                            <form id="security-settings-form" novalidate class="settings-stack">
+                                <div class="form-group">
+                                    <label for="cur-pass" class="form-label">Current Password</label>
+                                    <div class="password-wrapper">
+                                        <input type="password" id="cur-pass" class="form-input" placeholder="••••••••" required minlength="6">
+                                        <button type="button" class="password-toggle-btn" aria-label="Show password"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                                    </div>
                                 </div>
-                                <label class="switch-toggle" aria-label="Toggle Two Factor Authentication">
-                                    <input type="checkbox" class="switch-input" checked>
-                                    <span class="switch-slider"></span>
-                                </label>
+                                <div class="form-group">
+                                    <label for="new-pass" class="form-label">New Password</label>
+                                    <div class="password-wrapper">
+                                        <input type="password" id="new-pass" class="form-input" placeholder="••••••••" required minlength="8">
+                                        <button type="button" class="password-toggle-btn" aria-label="Show password"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                                    <button type="submit" class="btn-primary">Update Password</button>
+                                    <button type="reset" class="btn-secondary">Cancel</button>
+                                </div>
+                            </form>
+
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Two-Factor Authentication</div>
+                                        <div class="settings-row-desc">Enforce authenticator app verification upon login</div>
+                                    </div>
+                                    <label class="switch-toggle" aria-label="Toggle Two Factor Authentication">
+                                        <input type="checkbox" class="switch-input" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Single Sign-On (SAML / OAuth)</div>
+                                        <div class="settings-row-desc">Require corporate identity provider authentication</div>
+                                    </div>
+                                    <label class="switch-toggle" aria-label="Toggle SSO">
+                                        <input type="checkbox" class="switch-input">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Session Idle Lock</div>
+                                        <div class="settings-row-desc">Sign out inactive browser tabs after 30 minutes</div>
+                                    </div>
+                                    <label class="switch-toggle" aria-label="Toggle session lock">
+                                        <input type="checkbox" class="switch-input" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
                             </div>
-                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
-                                <button type="submit" class="btn-primary">Update Security</button>
-                                <button type="reset" class="btn-secondary">Cancel</button>
-                            </div>
-                        </form>
+                        </div>
                     </div>
 
                     <!-- 3. Appearance Tab -->
                     <div class="tab-pane" id="tab-appearance" role="tabpanel">
-                        <div class="settings-stack">
-                            <div class="settings-row">
-                                <div>
-                                    <div class="settings-row-title">Dark Mode Theme</div>
-                                    <div class="settings-row-desc">Toggle between high-contrast dark palette and standard light mode</div>
+                        <div class="settings-grid-2">
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Dark Mode Theme</div>
+                                        <div class="settings-row-desc">Toggle between high-contrast dark palette and crisp light mode</div>
+                                    </div>
+                                    <button type="button" class="btn-secondary theme-toggle-btn">
+                                        <i data-lucide="moon" class="theme-icon" style="width: 15px;"></i>
+                                        <span>Toggle Theme</span>
+                                    </button>
                                 </div>
-                                <button type="button" class="btn-secondary theme-toggle-btn">
-                                    <i data-lucide="moon" class="theme-icon" style="width: 15px;"></i>
-                                    <span>Toggle Theme</span>
-                                </button>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Typography Contrast</div>
+                                        <div class="settings-row-desc">Plus Jakarta Sans display + Inter tabular UI font stack</div>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                            </div>
+
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Responsive Card Density</div>
+                                        <div class="settings-row-desc">Maintain single-row 6-KPI grid on 1200px+ laptop viewports</div>
+                                    </div>
+                                    <label class="switch-toggle" aria-label="Toggle card density">
+                                        <input type="checkbox" class="switch-input" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 4. Billing Tab -->
                     <div class="tab-pane" id="tab-billing" role="tabpanel">
-                        <div class="settings-stack">
-                            <div class="settings-row">
-                                <div>
-                                    <h3 class="settings-row-title">Open-Source Community Edition</h3>
-                                    <p class="settings-row-desc">MIT Licensed &bull; All 22 responsive views included</p>
+                        <div class="settings-grid-2">
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <h3 class="settings-row-title">Open-Source Community Edition</h3>
+                                        <p class="settings-row-desc">MIT Licensed &bull; All 22 responsive views included</p>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
                                 </div>
-                                <span class="badge badge-success">Active</span>
+                                <button type="button" class="btn-primary" style="align-self: flex-start;" onclick="showToast('Upgrade portal triggered', 'info')">
+                                    Upgrade to Enterprise
+                                </button>
                             </div>
-                            <button type="button" class="btn-primary" style="align-self: flex-start;" onclick="showToast('Upgrade portal triggered', 'info')">
-                                Upgrade to Enterprise
-                            </button>
+
+                            <div class="entity-meta-grid">
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Current Billing Cycle</span>
+                                    <span class="entity-meta-value">Free Forever (MIT)</span>
+                                </div>
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Team Seats</span>
+                                    <span class="entity-meta-value">Unlimited</span>
+                                </div>
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Next Invoice</span>
+                                    <span class="entity-meta-value">$0.00</span>
+                                </div>
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Support Channel</span>
+                                    <span class="entity-meta-value">Online Growth Hub</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -211,12 +317,28 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            setupFormValidation("#profile-settings-form", (form) => {
-                showToast("Profile configuration saved successfully", "success");
+            document.getElementById("set-app-name").value = SiteConfig.appName;
+            document.getElementById("set-subtitle").value = SiteConfig.appSubtitle;
+
+            setupFormValidation("#profile-settings-form", () => {
+                const appName = document.getElementById("set-app-name").value.trim();
+                const appSubtitle = document.getElementById("set-subtitle").value.trim();
+
+                SiteConfig.appName = appName;
+                SiteConfig.appSubtitle = appSubtitle;
+
+                const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                saved.appName = appName;
+                saved.appSubtitle = appSubtitle;
+                localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+
+                populateSiteConfig();
+                showToast("Workspace settings saved & persisted", "success");
             });
 
             setupFormValidation("#security-settings-form", (form) => {
-                showToast("Security settings updated", "success");
+                form.reset();
+                showToast("Security password updated", "success");
             });
         });
     </script>

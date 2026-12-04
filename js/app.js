@@ -64,6 +64,19 @@ function setTheme(theme) {
 function populateSiteConfig() {
     if (typeof SiteConfig === "undefined") return;
 
+    try {
+        const storedConfig = JSON.parse(localStorage.getItem("nexus_site_config") || "null");
+        if (storedConfig && typeof storedConfig === "object") {
+            if (storedConfig.appName) SiteConfig.appName = storedConfig.appName;
+            if (storedConfig.appSubtitle) SiteConfig.appSubtitle = storedConfig.appSubtitle;
+            if (storedConfig.currentUser && typeof storedConfig.currentUser === "object") {
+                Object.assign(SiteConfig.currentUser, storedConfig.currentUser);
+            }
+        }
+    } catch (err) {
+        // Ignore invalid JSON overrides
+    }
+
     // Brand headers
     document.querySelectorAll(".site-brand-title").forEach(el => el.textContent = SiteConfig.appName);
     document.querySelectorAll(".site-brand-subtitle").forEach(el => el.textContent = SiteConfig.appSubtitle);
@@ -199,6 +212,24 @@ function setupGlobalEventListeners() {
                 const openModals = document.querySelectorAll(".modal-overlay.modal-open");
                 openModals.forEach(m => closeModal(m.id));
             }
+        }
+    });
+
+    // Password Visibility Toggle Delegation (Auth / Profile / Settings)
+    document.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest(".password-toggle-btn");
+        if (!toggleBtn) return;
+        const wrapper = toggleBtn.closest(".password-wrapper");
+        if (!wrapper) return;
+        const input = wrapper.querySelector("input");
+        if (!input) return;
+
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        toggleBtn.innerHTML = `<i data-lucide="${isHidden ? "eye-off" : "eye"}" style="width: 16px; height: 16px;"></i>`;
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
         }
     });
 

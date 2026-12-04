@@ -111,10 +111,37 @@
                                 <i data-lucide="list" style="width: 16px; height: 16px;"></i>
                             </button>
                         </div>
-                        <button type="button" class="btn-primary" data-open-modal="modal-add-product">
+                        <button type="button" class="btn-primary" id="btn-open-add-product">
                             <i data-lucide="plus" style="width: 15px;"></i>
                             <span>Add Product</span>
                         </button>
+                    </div>
+                </section>
+
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Catalog Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="products-search-input" class="table-search-input" placeholder="Search product name, SKU, category..." aria-label="Filter products">
+                            </div>
+                            <select id="products-category-filter" class="form-select" aria-label="Filter by category">
+                                <option value="all">All Categories</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Security">Security</option>
+                                <option value="Storage">Storage</option>
+                                <option value="Services">Services</option>
+                                <option value="General">General</option>
+                            </select>
+                            <select id="products-status-filter" class="form-select" aria-label="Filter by stock status">
+                                <option value="all">All Stock States</option>
+                                <option value="In Stock">In Stock</option>
+                                <option value="Low Stock">Low Stock</option>
+                                <option value="Out of Stock">Out of Stock</option>
+                            </select>
+                        </div>
                     </div>
                 </section>
 
@@ -136,6 +163,7 @@
                                     <th>Price</th>
                                     <th>Stock</th>
                                     <th>Status</th>
+                                    <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="products-tbody"></tbody>
@@ -155,11 +183,11 @@
         </div>
     </div>
 
-    <!-- ADD PRODUCT MODAL WITH QUILL.JS EDITOR -->
+    <!-- ADD / EDIT PRODUCT MODAL WITH QUILL.JS EDITOR -->
     <div class="modal-overlay" id="modal-add-product" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="modal-dialog" style="max-width: 620px;">
             <div class="modal-header">
-                <h3 class="modal-title">Add New Product</h3>
+                <h3 class="modal-title" id="product-modal-title">Add New Product</h3>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
             </div>
             <form id="add-product-form" novalidate>
@@ -175,13 +203,31 @@
                             <input type="text" id="prod-sku" class="form-input" placeholder="ECS-900" required>
                         </div>
                         <div class="form-group">
+                            <label for="prod-category" class="form-label">Category</label>
+                            <select id="prod-category" class="form-select-ctrl">
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Security">Security</option>
+                                <option value="Storage">Storage</option>
+                                <option value="Services">Services</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
                             <label for="prod-price" class="form-label">Price ($)</label>
                             <input type="number" id="prod-price" class="form-input" placeholder="299.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-stock" class="form-label">Stock Units</label>
+                            <input type="number" id="prod-stock" class="form-input" value="50" min="0" required>
                         </div>
                     </div>
 
                     <!-- Quill.js Rich Text Description Field -->
-                    <div class="form-group">
+                    <div class="form-group" style="margin-top: 12px;">
                         <label class="form-label">Product Description</label>
                         <input type="hidden" id="prod-description-hidden" name="description">
                         <div id="product-editor-container"></div>
@@ -189,7 +235,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-                    <button type="submit" class="btn-primary">Save Product</button>
+                    <button type="submit" class="btn-primary" id="product-submit-btn">Save Product</button>
                 </div>
             </form>
         </div>
@@ -205,51 +251,149 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Render Grid & Table
             const gridContainer = document.getElementById("products-grid-view");
             const tbody = document.getElementById("products-tbody");
+            const searchInput = document.getElementById("products-search-input");
+            const catFilter = document.getElementById("products-category-filter");
+            const statusFilter = document.getElementById("products-status-filter");
+            let editingProductId = null;
+
+            const prodEditor = initEditor("#product-editor-container", {
+                placeholder: "Detailed product specifications, feature list, and guarantees...",
+                hiddenInputId: "prod-description-hidden",
+                ariaLabel: "Product Description Rich Text Editor"
+            });
+
+            function resolveStockStatus(stock) {
+                if (stock <= 0) return "Out of Stock";
+                if (stock <= 15) return "Low Stock";
+                return "In Stock";
+            }
 
             function renderProducts() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const catVal = catFilter?.value || "all";
+                const statusVal = statusFilter?.value || "all";
+
                 let gridHtml = "";
                 let tableHtml = "";
 
                 MockProductsData.forEach(p => {
+                    if (catVal !== "all" && p.category !== catVal) return;
+                    if (statusVal !== "all" && p.stockStatus !== statusVal) return;
+                    if (q && !(`${p.name} ${p.sku} ${p.category}`.toLowerCase().includes(q))) return;
+
                     let badgeClass = "badge-success";
                     if (p.stockStatus === "Low Stock") badgeClass = "badge-warning";
                     if (p.stockStatus === "Out of Stock") badgeClass = "badge-danger";
 
                     gridHtml += `
                         <div class="product-card">
-                            <img src="${p.image}" alt="${p.name}" class="product-card-img" width="200" height="140" loading="lazy">
-                            <h3 class="product-card-title">${p.name}</h3>
-                            <p class="product-card-sku">SKU: ${p.sku} &bull; ${p.category}</p>
-                            <div class="product-card-price-row">
-                                <span style="font-size: 16px; font-weight: 700; color: var(--color-primary); font-variant-numeric: tabular-nums;">${p.price}</span>
-                                <span class="badge ${badgeClass}">${p.stockStatus} (${p.stock})</span>
+                            <img src="${p.image}" alt="${p.name}" class="product-card-img" width="200" height="110" loading="lazy">
+                            <div class="entity-card-header">
+                                <div class="entity-card-title-group">
+                                    <h3 class="entity-card-title">${p.name}</h3>
+                                    <p class="entity-card-subtitle">SKU: ${p.sku}</p>
+                                </div>
+                                <span class="badge badge-info">${p.category}</span>
+                            </div>
+                            <div class="entity-meta-grid">
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Unit Price</span>
+                                    <span class="entity-meta-value" style="color: var(--color-primary-text);">${p.price}</span>
+                                </div>
+                                <div class="entity-meta-item">
+                                    <span class="entity-meta-label">Inventory</span>
+                                    <span class="entity-meta-value">${p.stock} units</span>
+                                </div>
+                            </div>
+                            <div class="entity-card-footer">
+                                <span class="badge ${badgeClass}">${p.stockStatus}</span>
+                                <div class="action-btn-group">
+                                    <button type="button" class="action-btn action-view" title="View product" onclick="viewProduct('${p.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit product" onclick="editProduct('${p.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete product" onclick="deleteProduct('${p.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
                             </div>
                         </div>
                     `;
 
                     tableHtml += `
                         <tr>
-                            <td><img src="${p.image}" alt="${p.name}" width="36" height="36" style="border-radius: 4px; background: var(--color-bg);"></td>
+                            <td><img src="${p.image}" alt="${p.name}" width="36" height="36" style="border-radius: 6px; background: var(--color-surface-subtle);"></td>
                             <td style="font-weight: 600;">${p.name}</td>
                             <td>${p.sku}</td>
                             <td>${p.category}</td>
-                            <td style="font-weight: 600;">${p.price}</td>
+                            <td style="font-weight: 700;">${p.price}</td>
                             <td>${p.stock} units</td>
                             <td><span class="badge ${badgeClass}">${p.stockStatus}</span></td>
+                            <td style="text-align: right;">
+                                <div class="action-btn-group" style="justify-content: flex-end;">
+                                    <button type="button" class="action-btn action-view" title="View product" onclick="viewProduct('${p.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit product" onclick="editProduct('${p.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete product" onclick="deleteProduct('${p.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
+                            </td>
                         </tr>
                     `;
                 });
 
-                if (gridContainer) gridContainer.innerHTML = gridHtml;
-                if (tbody) tbody.innerHTML = tableHtml;
+                if (gridContainer) gridContainer.innerHTML = gridHtml || `<div class="card-panel" style="grid-column: 1 / -1; text-align: center; color: var(--color-text-subtle);">No matching catalog products found.</div>`;
+                if (tbody) tbody.innerHTML = tableHtml || `<tr><td colspan="8" style="text-align: center; padding: 28px; color: var(--color-text-subtle);">No matching catalog products found.</td></tr>`;
+                if (window.lucide) window.lucide.createIcons();
             }
+
+            window.viewProduct = (id) => {
+                const p = MockProductsData.find(x => x.id === id);
+                if (!p) return;
+                const badgeClass = p.stockStatus === "In Stock" ? "badge-success" : p.stockStatus === "Low Stock" ? "badge-warning" : "badge-danger";
+                openDetailModal({
+                    title: p.name,
+                    subtitle: `SKU ${p.sku} • ${p.category}`,
+                    badge: `${p.stockStatus} (${p.stock})`,
+                    badgeClass,
+                    fields: [
+                        { label: "Unit Price", value: p.price },
+                        { label: "Stock Count", value: `${p.stock} units` },
+                        { label: "SKU Code", value: p.sku },
+                        { label: "Category", value: p.category }
+                    ],
+                    htmlContent: p.description || ""
+                });
+            };
+
+            window.editProduct = (id) => {
+                const p = MockProductsData.find(x => x.id === id);
+                if (!p) return;
+                editingProductId = id;
+                document.getElementById("product-modal-title").textContent = "Edit Product";
+                document.getElementById("product-submit-btn").textContent = "Save Changes";
+                document.getElementById("prod-name").value = p.name;
+                document.getElementById("prod-sku").value = p.sku;
+                document.getElementById("prod-category").value = p.category;
+                document.getElementById("prod-price").value = parseFloat(String(p.price).replace(/[^0-9.]/g, "")) || 0;
+                document.getElementById("prod-stock").value = p.stock;
+                if (prodEditor) prodEditor.clipboard.dangerouslyPasteHTML(p.description || "");
+                openModal("modal-add-product");
+            };
+
+            window.deleteProduct = (id) => {
+                const idx = MockProductsData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const p = MockProductsData[idx];
+                confirmAction("Delete Product", `Remove "${p.name}" (${p.sku}) from catalog?`, () => {
+                    MockProductsData.splice(idx, 1);
+                    renderProducts();
+                    showToast(`Deleted ${p.name}`, "success");
+                });
+            };
+
+            if (searchInput) searchInput.addEventListener("input", renderProducts);
+            if (catFilter) catFilter.addEventListener("change", renderProducts);
+            if (statusFilter) statusFilter.addEventListener("change", renderProducts);
 
             renderProducts();
 
-            // View toggle
             const gridBtn = document.getElementById("view-grid-btn");
             const tableBtn = document.getElementById("view-table-btn");
             const gridView = document.getElementById("products-grid-view");
@@ -262,7 +406,6 @@
                     gridView.style.display = "grid";
                     tableView.style.display = "none";
                 });
-
                 tableBtn.addEventListener("click", () => {
                     tableBtn.classList.add("active");
                     gridBtn.classList.remove("active");
@@ -271,36 +414,57 @@
                 });
             }
 
-            // Initialize Quill Editor for Product Description
-            const prodEditor = initEditor("#product-editor-container", {
-                placeholder: "Detailed product specifications, feature list, and guarantees...",
-                hiddenInputId: "prod-description-hidden",
-                ariaLabel: "Product Description Rich Text Editor"
+            document.getElementById("btn-open-add-product").addEventListener("click", () => {
+                editingProductId = null;
+                document.getElementById("product-modal-title").textContent = "Add New Product";
+                document.getElementById("product-submit-btn").textContent = "Save Product";
+                document.getElementById("add-product-form").reset();
+                document.getElementById("prod-stock").value = 50;
+                if (prodEditor) prodEditor.setText("");
+                openModal("modal-add-product");
             });
 
-            // Form submission
             setupFormValidation("#add-product-form", (form) => {
-                const name = document.getElementById("prod-name").value;
-                const sku = document.getElementById("prod-sku").value;
-                const price = document.getElementById("prod-price").value;
+                const name = document.getElementById("prod-name").value.trim();
+                const sku = document.getElementById("prod-sku").value.trim();
+                const category = document.getElementById("prod-category").value;
+                const priceNum = parseFloat(document.getElementById("prod-price").value) || 0;
+                const stock = parseInt(document.getElementById("prod-stock").value, 10) || 0;
+                const stockStatus = resolveStockStatus(stock);
+                const desc = prodEditor ? prodEditor.root.innerHTML : "";
 
-                MockProductsData.unshift({
-                    id: "PRD-" + Math.floor(100 + Math.random() * 900),
-                    name: name,
-                    sku: sku,
-                    category: "General",
-                    price: `$${parseFloat(price).toFixed(2)}`,
-                    stock: 50,
-                    stockStatus: "In Stock",
-                    image: "assets/images/product-placeholder.svg",
-                    description: prodEditor ? prodEditor.root.innerHTML : ""
-                });
+                if (editingProductId) {
+                    const existing = MockProductsData.find(x => x.id === editingProductId);
+                    if (existing) {
+                        existing.name = name;
+                        existing.sku = sku;
+                        existing.category = category;
+                        existing.price = `$${priceNum.toFixed(2)}`;
+                        existing.stock = stock;
+                        existing.stockStatus = stockStatus;
+                        existing.description = desc;
+                    }
+                    showToast(`Updated ${name}`, "success");
+                } else {
+                    MockProductsData.unshift({
+                        id: "PRD-" + Math.floor(107 + Math.random() * 800),
+                        name,
+                        sku,
+                        category,
+                        price: `$${priceNum.toFixed(2)}`,
+                        stock,
+                        stockStatus,
+                        image: "assets/images/product-placeholder.svg",
+                        description: desc
+                    });
+                    showToast(`Product ${name} created`, "success");
+                }
 
+                editingProductId = null;
                 renderProducts();
                 closeModal("modal-add-product");
                 form.reset();
                 if (prodEditor) prodEditor.setText("");
-                showToast(`Product ${name} created`, "success");
             });
         });
     </script>

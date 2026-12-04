@@ -228,4 +228,13 @@ Always use `htmlspecialchars($val, ENT_QUOTES, 'UTF-8')` when echoing dynamic va
 - **React / Next.js**:
   - Import `styles.css` in your root layout (`app/layout.tsx` or `main.tsx`).
   - Wrap `<AdminLayout>` with `<div className="app-container">` -> `<Sidebar />` + `<div className="main-wrapper">` -> `<Topbar />` + `<main className="content-container">{children}</main>` + `<Footer />`.
-  - Keep exact CSS class names (`className="card-panel"`, `className="kpi-grid"`, `className="table-responsive-wrapper"`, `className="data-table"`).
+  - Keep exact CSS class names (`className="card-panel"`, `className="kpi-grid"`, `className="entity-grid"`, `className="entity-card"`, `className="table-responsive-wrapper"`, `className="data-table"`).
+
+---
+
+## 5. Full CRUD Action Groups & Balanced Two-Column Layouts
+
+Across every generated backend view (Laravel, CodeIgniter, Core PHP, Django, Express, React):
+1. **Standard Table & Card Row Actions**: Always render `.action-btn-group` with `.action-view` (`eye`), `.action-edit` (`edit-2`), and `.action-delete` (`trash-2`) buttons. For view/inspect modals, call `openDetailModal({ title, subtitle, badge, badgeClass, fields, htmlContent })` from `js/modals.js`.
+2. **Rich Card Views**: Whenever displaying non-tabular entities (products, campaigns, rules, integrations, templates), render `.entity-grid` (3 columns on `>= 1024px`) containing `.entity-card` -> `.entity-card-icon.tone-*` + `.entity-meta-grid` + `.entity-card-footer`.
+3. **Zero-Void Settings & Profile**: Wrap profile and settings tabs in `.profile-grid` and `.settings-grid-2` (automatically 2 columns on desktop `>= 1024px`, 1 column on mobile) and use `.password-wrapper` + `.password-toggle-btn` for every password input.

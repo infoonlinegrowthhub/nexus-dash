@@ -98,14 +98,31 @@
                         <p class="page-header-subtitle">Event triggers, automated dispatch rules, and webhook pipelines</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="btn-primary" onclick="showToast('New automation builder opened', 'info')">
+                        <button type="button" class="btn-primary" id="btn-open-new-automation">
                             <i data-lucide="plus" style="width: 15px;"></i>
                             <span>New Rule</span>
                         </button>
                     </div>
                 </section>
 
-                <section class="toggle-cards-grid" id="automations-grid-container" aria-label="Automation Rule Cards">
+                <!-- FILTER BAR -->
+                <section class="card-panel" style="padding: 12px 16px;" aria-label="Automation Filters">
+                    <div class="table-toolbar" style="margin-bottom: 0;">
+                        <div class="table-toolbar-left">
+                            <div class="table-search-box">
+                                <i data-lucide="search" class="table-search-icon"></i>
+                                <input type="text" id="aut-search-input" class="table-search-input" placeholder="Search rule name, trigger, action..." aria-label="Filter automations">
+                            </div>
+                            <select id="aut-status-filter" class="form-select" aria-label="Filter automations by status">
+                                <option value="all">All Rules</option>
+                                <option value="enabled">Enabled Only</option>
+                                <option value="disabled">Disabled Only</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="entity-grid" id="automations-grid-container" aria-label="Automation Rule Cards">
                     <!-- Populated dynamically -->
                 </section>
             </main>
@@ -121,53 +138,194 @@
         </div>
     </div>
 
+    <!-- CREATE / EDIT AUTOMATION MODAL -->
+    <div class="modal-overlay" id="modal-automation" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="automation-modal-title">New Automation Rule</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="automation-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="aut-name" class="form-label">Rule Name</label>
+                        <input type="text" id="aut-name" class="form-input" placeholder="e.g. Payment Failure Webhook Alert" required minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="aut-trigger" class="form-label">Event Trigger</label>
+                        <input type="text" id="aut-trigger" class="form-input" placeholder="e.g. Invoice Charge Failed" required minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="aut-action" class="form-label">Automated Action</label>
+                        <input type="text" id="aut-action" class="form-input" placeholder="e.g. Dispatch urgent Slack & email alert" required minlength="3">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary" id="automation-submit-btn">Save Rule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const container = document.getElementById("automations-grid-container");
+            const searchInput = document.getElementById("aut-search-input");
+            const statusFilter = document.getElementById("aut-status-filter");
+            let editingAutId = null;
 
             function renderAutomations() {
+                const q = (searchInput?.value || "").trim().toLowerCase();
+                const st = statusFilter?.value || "all";
                 let html = "";
-                MockAutomationsData.forEach((a, idx) => {
-                    const statusClass = a.active ? "badge-success" : "badge-info";
+
+                MockAutomationsData.forEach((a) => {
+                    if (st === "enabled" && !a.active) return;
+                    if (st === "disabled" && a.active) return;
+                    if (q && !(`${a.name} ${a.trigger} ${a.action}`.toLowerCase().includes(q))) return;
+
+                    const statusClass = a.active ? "badge-success" : "badge-neutral";
                     const statusText = a.active ? "Enabled" : "Disabled";
 
                     html += `
-                        <div class="toggle-card">
-                            <div class="toggle-card-header">
-                                <div>
-                                    <h3 class="toggle-card-title">${a.name}</h3>
-                                    <p class="toggle-card-desc" style="margin-top: 4px;">Trigger: <strong>${a.trigger}</strong></p>
+                        <div class="entity-card">
+                            <div class="entity-card-header">
+                                <div class="entity-card-head-left">
+                                    <div class="entity-card-icon tone-warning"><i data-lucide="zap" style="width: 17px; height: 17px;"></i></div>
+                                    <div class="entity-card-title-group">
+                                        <h3 class="entity-card-title">${a.name}</h3>
+                                        <p class="entity-card-subtitle">Trigger: <strong>${a.trigger}</strong></p>
+                                    </div>
                                 </div>
                                 <label class="switch-toggle" aria-label="Toggle automation state">
-                                    <input type="checkbox" class="switch-input" ${a.active ? 'checked' : ''} onchange="toggleAutomation(${idx}, this.checked)">
+                                    <input type="checkbox" class="switch-input" ${a.active ? 'checked' : ''} onchange="toggleAutomation('${a.id}', this.checked)">
                                     <span class="switch-slider"></span>
                                 </label>
                             </div>
                             <div class="automation-action-box">
-                                Action: ${a.action}
+                                <i data-lucide="play" style="width: 14px; height: 14px; flex-shrink: 0; color: var(--color-primary-text);"></i>
+                                <span>Action: ${a.action}</span>
                             </div>
-                            <div class="card-divider-row">
-                                <span>Last run: ${a.lastRun}</span>
-                                <span class="badge ${statusClass}">${statusText}</span>
+                            <div class="entity-card-footer">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span class="badge ${statusClass}">${statusText}</span>
+                                    <span style="font-size: 0.75rem; color: var(--color-text-subtle);">Run: ${a.lastRun}</span>
+                                </div>
+                                <div class="action-btn-group">
+                                    <button type="button" class="action-btn action-view" title="Inspect rule" onclick="viewAutomation('${a.id}')"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-edit" title="Edit rule" onclick="editAutomation('${a.id}')"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                                    <button type="button" class="action-btn action-delete" title="Delete rule" onclick="deleteAutomation('${a.id}')"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                                </div>
                             </div>
                         </div>
                     `;
                 });
-                if (container) container.innerHTML = html;
+
+                if (container) {
+                    container.innerHTML = html || `<div class="card-panel" style="grid-column: 1 / -1; text-align: center; color: var(--color-text-subtle);">No matching automation rules found.</div>`;
+                }
+                if (window.lucide) window.lucide.createIcons();
             }
+
+            window.toggleAutomation = function(id, isChecked) {
+                const rule = MockAutomationsData.find(x => x.id === id);
+                if (!rule) return;
+                rule.active = isChecked;
+                renderAutomations();
+                showToast(`Rule "${rule.name}" ${isChecked ? 'enabled' : 'disabled'}`, "info");
+            };
+
+            window.viewAutomation = function(id) {
+                const a = MockAutomationsData.find(x => x.id === id);
+                if (!a) return;
+                openDetailModal({
+                    title: a.name,
+                    subtitle: `Workflow Rule ${a.id}`,
+                    badge: a.active ? "Enabled" : "Disabled",
+                    badgeClass: a.active ? "badge-success" : "badge-neutral",
+                    fields: [
+                        { label: "Event Trigger", value: a.trigger },
+                        { label: "Automated Action", value: a.action },
+                        { label: "Last Executed", value: a.lastRun },
+                        { label: "Rule Status", value: a.active ? "Running" : "Paused" }
+                    ]
+                });
+            };
+
+            window.editAutomation = function(id) {
+                const a = MockAutomationsData.find(x => x.id === id);
+                if (!a) return;
+                editingAutId = id;
+                document.getElementById("automation-modal-title").textContent = "Edit Automation Rule";
+                document.getElementById("automation-submit-btn").textContent = "Save Changes";
+                document.getElementById("aut-name").value = a.name;
+                document.getElementById("aut-trigger").value = a.trigger;
+                document.getElementById("aut-action").value = a.action;
+                openModal("modal-automation");
+            };
+
+            window.deleteAutomation = function(id) {
+                const idx = MockAutomationsData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const a = MockAutomationsData[idx];
+                confirmAction("Delete Rule", `Delete automation rule "${a.name}" (${a.id})?`, () => {
+                    MockAutomationsData.splice(idx, 1);
+                    renderAutomations();
+                    showToast(`Deleted rule "${a.name}"`, "success");
+                });
+            };
+
+            document.getElementById("btn-open-new-automation").addEventListener("click", () => {
+                editingAutId = null;
+                document.getElementById("automation-modal-title").textContent = "New Automation Rule";
+                document.getElementById("automation-submit-btn").textContent = "Create Rule";
+                document.getElementById("automation-form").reset();
+                openModal("modal-automation");
+            });
+
+            if (searchInput) searchInput.addEventListener("input", renderAutomations);
+            if (statusFilter) statusFilter.addEventListener("change", renderAutomations);
 
             renderAutomations();
 
-            window.toggleAutomation = function(idx, isChecked) {
-                MockAutomationsData[idx].active = isChecked;
+            setupFormValidation("#automation-form", (form) => {
+                const name = document.getElementById("aut-name").value.trim();
+                const trigger = document.getElementById("aut-trigger").value.trim();
+                const action = document.getElementById("aut-action").value.trim();
+
+                if (editingAutId) {
+                    const existing = MockAutomationsData.find(x => x.id === editingAutId);
+                    if (existing) {
+                        existing.name = name;
+                        existing.trigger = trigger;
+                        existing.action = action;
+                    }
+                    showToast(`Updated rule "${name}"`, "success");
+                } else {
+                    MockAutomationsData.unshift({
+                        id: "AUT-" + Math.floor(10 + Math.random() * 90),
+                        name,
+                        trigger,
+                        action,
+                        active: true,
+                        lastRun: "Scheduled"
+                    });
+                    showToast(`Created automation "${name}"`, "success");
+                }
+
+                editingAutId = null;
                 renderAutomations();
-                showToast(`Rule ${isChecked ? 'enabled' : 'disabled'}`, "info");
-            };
+                closeModal("modal-automation");
+                form.reset();
+            });
         });
     </script>
 </body>

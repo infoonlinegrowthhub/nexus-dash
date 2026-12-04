@@ -101,10 +101,16 @@
                         <h1 class="page-header-title">Direct Messages & Inquiries</h1>
                         <p class="page-header-subtitle">Real-time team communications and customer conversations</p>
                     </div>
+                    <div class="page-header-actions">
+                        <button type="button" class="btn-primary" data-open-modal="modal-new-conversation">
+                            <i data-lucide="message-square-plus" style="width: 15px;"></i>
+                            <span>New Message</span>
+                        </button>
+                    </div>
                 </section>
 
-                <!-- TWO-PANE INBOX LAYOUT -->
-                <section class="messages-layout" aria-label="Inbox Viewport">
+                <!-- TWO-PANE INBOX LAYOUT (Mobile List/Thread Switcher) -->
+                <section class="messages-layout" id="messages-layout" aria-label="Inbox Viewport">
                     <!-- Left: Conversation list -->
                     <div class="messages-sidebar">
                         <div class="messages-sidebar-header">
@@ -118,12 +124,20 @@
                     <!-- Right: Thread Pane -->
                     <div class="message-thread-pane">
                         <div class="message-thread-header">
-                            <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="messages-header-meta">
+                                <button type="button" class="messages-back-btn" id="messages-back-btn" aria-label="Back to conversations">
+                                    <i data-lucide="arrow-left" style="width: 15px; height: 15px;"></i>
+                                </button>
                                 <div class="conversation-avatar" id="thread-avatar">SJ</div>
                                 <div>
                                     <h2 class="conversation-name" id="thread-name">Sarah Jenkins</h2>
                                     <p class="conversation-time" id="thread-status">Active now &bull; Super Admin</p>
                                 </div>
+                            </div>
+                            <div class="action-btn-group">
+                                <button type="button" class="action-btn action-delete" id="btn-delete-thread" title="Delete conversation">
+                                    <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                </button>
                             </div>
                         </div>
 
@@ -159,21 +173,54 @@
         </div>
     </div>
 
+    <!-- NEW CONVERSATION MODAL -->
+    <div class="modal-overlay" id="modal-new-conversation" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Start New Conversation</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="new-conversation-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="msg-recipient" class="form-label">Recipient Name</label>
+                        <input type="text" id="msg-recipient" class="form-input" placeholder="e.g. David Kim" required minlength="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="msg-role" class="form-label">Department / Role</label>
+                        <input type="text" id="msg-role" class="form-input" placeholder="e.g. Lead Developer" value="Workspace Member" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="msg-initial" class="form-label">Opening Message</label>
+                        <textarea id="msg-initial" class="form-input" rows="3" placeholder="Type your opening message..." required minlength="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
     <script src="js/forms.js"></script>
     <script src="js/editor.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            const layoutEl = document.getElementById("messages-layout");
             const convContainer = document.getElementById("conversations-list-container");
             const bubblesContainer = document.getElementById("message-bubbles-container");
             const chatFilterInput = document.getElementById("chat-filter-input");
             const threadAvatar = document.getElementById("thread-avatar");
             const threadName = document.getElementById("thread-name");
             const threadStatus = document.getElementById("thread-status");
+            const backBtn = document.getElementById("messages-back-btn");
 
             let activeConvId = MockMessagesData.conversations[0]?.id || "MSG-1";
 
@@ -202,27 +249,29 @@
 
             function renderThread() {
                 const activeConv = MockMessagesData.conversations.find(c => c.id === activeConvId) || MockMessagesData.conversations[0];
-                if (activeConv) {
-                    if (threadAvatar) threadAvatar.textContent = activeConv.avatar;
-                    if (threadName) threadName.textContent = activeConv.name;
-                    if (threadStatus) threadStatus.textContent = `Active now • ${activeConv.role || "Contact"}`;
+                if (!activeConv) {
+                    if (threadName) threadName.textContent = "No Conversation Selected";
+                    if (threadStatus) threadStatus.textContent = "Start a new message above";
+                    if (bubblesContainer) bubblesContainer.innerHTML = `<div style="text-align:center; padding: 36px; color: var(--color-text-subtle);">Select or start a conversation.</div>`;
+                    return;
                 }
+                if (threadAvatar) threadAvatar.textContent = activeConv.avatar;
+                if (threadName) threadName.textContent = activeConv.name;
+                if (threadStatus) threadStatus.textContent = `Active now • ${activeConv.role || "Contact"}`;
 
-                const messages = (MockMessagesData.threads && MockMessagesData.threads[activeConvId]) || MockMessagesData.thread || [];
+                const messages = (MockMessagesData.threads && MockMessagesData.threads[activeConv.id]) || [];
                 let threadHtml = "";
                 messages.forEach(msg => {
-                    const sideClass = msg.isMe ? "mine" : "theirs";
+                    const sideClass = msg.isMe ? "outgoing" : "incoming";
                     threadHtml += `
                         <div class="message-bubble-wrapper ${sideClass}">
-                            <div>
-                                <div class="message-bubble">${msg.text}</div>
-                                <div class="message-meta-time" style="text-align: ${msg.isMe ? 'right' : 'left'};">${msg.time}</div>
-                            </div>
+                            <div class="message-bubble">${msg.text}</div>
+                            <div class="message-meta-time">${msg.time}</div>
                         </div>
                     `;
                 });
                 if (bubblesContainer) {
-                    bubblesContainer.innerHTML = threadHtml;
+                    bubblesContainer.innerHTML = threadHtml || `<div style="text-align:center; padding: 28px; color: var(--color-text-subtle);">No messages yet in this thread.</div>`;
                     bubblesContainer.scrollTop = bubblesContainer.scrollHeight;
                 }
             }
@@ -234,12 +283,71 @@
                     activeConvId = item.getAttribute("data-conv-id");
                     renderConversations();
                     renderThread();
+                    if (layoutEl && window.innerWidth < 1024) {
+                        layoutEl.classList.add("thread-active");
+                    }
                 });
             }
+
+            if (backBtn && layoutEl) {
+                backBtn.addEventListener("click", () => {
+                    layoutEl.classList.remove("thread-active");
+                });
+            }
+
+            document.getElementById("btn-delete-thread").addEventListener("click", () => {
+                const idx = MockMessagesData.conversations.findIndex(c => c.id === activeConvId);
+                if (idx === -1) return;
+                const c = MockMessagesData.conversations[idx];
+                confirmAction("Delete Conversation", `Delete conversation history with ${c.name}?`, () => {
+                    MockMessagesData.conversations.splice(idx, 1);
+                    if (MockMessagesData.threads) delete MockMessagesData.threads[c.id];
+                    activeConvId = MockMessagesData.conversations[0]?.id || null;
+                    if (layoutEl) layoutEl.classList.remove("thread-active");
+                    renderConversations();
+                    renderThread();
+                    showToast(`Removed thread with ${c.name}`, "success");
+                });
+            });
 
             if (chatFilterInput) {
                 chatFilterInput.addEventListener("input", renderConversations);
             }
+
+            setupFormValidation("#new-conversation-form", (form) => {
+                const recipient = document.getElementById("msg-recipient").value.trim();
+                const role = document.getElementById("msg-role").value.trim();
+                const text = document.getElementById("msg-initial").value.trim();
+                const newId = "MSG-" + Date.now();
+                const initials = recipient.split(" ").filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(0, 2) || "DM";
+
+                MockMessagesData.conversations.unshift({
+                    id: newId,
+                    name: recipient,
+                    role,
+                    email: "",
+                    avatar: initials,
+                    lastMessage: text,
+                    time: "Just now",
+                    unread: 0
+                });
+                if (!MockMessagesData.threads) MockMessagesData.threads = {};
+                MockMessagesData.threads[newId] = [{
+                    id: "th-" + Date.now(),
+                    sender: "Admin User",
+                    avatar: "AU",
+                    isMe: true,
+                    time: "Just now",
+                    text
+                }];
+                activeConvId = newId;
+                renderConversations();
+                renderThread();
+                if (layoutEl && window.innerWidth < 1024) layoutEl.classList.add("thread-active");
+                closeModal("modal-new-conversation");
+                form.reset();
+                showToast(`Conversation started with ${recipient}`, "success");
+            });
 
             renderConversations();
             renderThread();
@@ -258,7 +366,7 @@
             if (form) {
                 form.addEventListener("submit", (e) => {
                     e.preventDefault();
-                    if (!replyEditor) return;
+                    if (!replyEditor || !activeConvId) return;
                     const text = replyEditor.getText().trim();
                     if (text === "") {
                         showToast("Message cannot be empty", "warning");

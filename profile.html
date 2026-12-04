@@ -97,40 +97,116 @@
                         <h1 class="page-header-title">My Profile</h1>
                         <p class="page-header-subtitle">Account credentials, role designation, and personal details</p>
                     </div>
+                    <div class="page-header-actions">
+                        <a href="settings.html" class="btn-secondary">
+                            <i data-lucide="settings" style="width: 15px;"></i>
+                            <span>Workspace Settings</span>
+                        </a>
+                    </div>
                 </section>
 
-                <div class="card-panel profile-card">
-                    <div class="profile-header">
-                        <div class="profile-avatar-lg">
-                            <span class="user-initials">AU</span>
-                        </div>
-                        <div>
-                            <h2 style="font-size: 18px; font-weight: 700;" id="profile-display-name">Admin User</h2>
-                            <p style="font-size: 13.5px; color: var(--color-text-muted); margin-top: 2px;" id="profile-display-role">Administrator &bull; Primary Workspace Owner</p>
-                        </div>
-                    </div>
-
-                    <form id="profile-edit-form" novalidate style="display: flex; flex-direction: column; gap: 16px;">
-                        <div class="form-group">
-                            <label for="prof-name" class="form-label">Full Legal Name</label>
-                            <input type="text" id="prof-name" class="form-input" value="Admin User" required minlength="2">
+                <!-- 2-COLUMN BALANCED PROFILE GRID (Zero Right-Side Blank Space) -->
+                <div class="profile-grid">
+                    <!-- Left: Identity Summary & Telemetry -->
+                    <section class="card-panel" aria-label="Account Summary">
+                        <div class="profile-header" style="margin-bottom: 18px;">
+                            <div class="profile-avatar-lg">
+                                <span class="user-initials">AU</span>
+                            </div>
+                            <div>
+                                <h2 class="panel-title" style="font-size: 1.15rem;" id="profile-display-name">Admin User</h2>
+                                <p class="panel-subtitle" id="profile-display-role">Administrator &bull; Primary Workspace Owner</p>
+                                <span class="badge badge-success" style="margin-top: 8px;">Verified Account</span>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="prof-email" class="form-label">Primary Email</label>
-                            <input type="email" id="prof-email" class="form-input" value="admin@example.com" required>
+                        <div class="entity-meta-grid" style="margin-bottom: 16px;">
+                            <div class="entity-meta-item">
+                                <span class="entity-meta-label">Primary Email</span>
+                                <span class="entity-meta-value" id="profile-summary-email">admin@example.com</span>
+                            </div>
+                            <div class="entity-meta-item">
+                                <span class="entity-meta-label">Workspace ID</span>
+                                <span class="entity-meta-value">WS-2026-01</span>
+                            </div>
+                            <div class="entity-meta-item">
+                                <span class="entity-meta-label">Security Tier</span>
+                                <span class="entity-meta-value" style="color: var(--color-primary-text);">2FA Enforced</span>
+                            </div>
+                            <div class="entity-meta-item">
+                                <span class="entity-meta-label">Last Session</span>
+                                <span class="entity-meta-value">Active Now</span>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="prof-title" class="form-label">Designation / Role</label>
-                            <input type="text" id="prof-title" class="form-input" value="Administrator" required>
+                        <div class="settings-stack">
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-title">Direct Inbox Alerts</div>
+                                    <div class="settings-row-desc">Receive daily executive metric digests</div>
+                                </div>
+                                <label class="switch-toggle" aria-label="Toggle daily digest alerts">
+                                    <input type="checkbox" class="switch-input" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <div class="settings-row-title">API Token Access</div>
+                                    <div class="settings-row-desc">Personal access token scopes enabled</div>
+                                </div>
+                                <span class="badge badge-info">Active</span>
+                            </div>
                         </div>
+                    </section>
 
-                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
-                            <button type="submit" class="btn-primary">Update Profile</button>
-                            <button type="reset" class="btn-secondary">Revert</button>
+                    <!-- Right: Profile Form -->
+                    <section class="card-panel" aria-label="Edit Personal Details">
+                        <div class="card-panel-header">
+                            <div>
+                                <h2 class="panel-title">Personal Information</h2>
+                                <p class="panel-subtitle">Update your workspace display name, contact address, and regional defaults</p>
+                            </div>
                         </div>
-                    </form>
+                        <form id="profile-edit-form" novalidate class="settings-stack">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="prof-name" class="form-label">Full Legal Name</label>
+                                    <input type="text" id="prof-name" class="form-input" value="Admin User" required minlength="2">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prof-title" class="form-label">Designation / Role</label>
+                                    <input type="text" id="prof-title" class="form-input" value="Administrator" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="prof-email" class="form-label">Primary Email</label>
+                                    <input type="email" id="prof-email" class="form-input" value="admin@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prof-phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="prof-phone" class="form-input" value="+91 9032666855">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prof-timezone" class="form-label">Workspace Timezone</label>
+                                <select id="prof-timezone" class="form-select-ctrl">
+                                    <option value="Asia/Kolkata">Asia/Kolkata (IST UTC+05:30)</option>
+                                    <option value="UTC">Coordinated Universal Time (UTC)</option>
+                                    <option value="America/New_York">America/New_York (EST)</option>
+                                    <option value="Europe/London">Europe/London (GMT)</option>
+                                </select>
+                            </div>
+
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                                <button type="submit" class="btn-primary">Update Profile</button>
+                                <button type="reset" class="btn-secondary">Revert</button>
+                            </div>
+                        </form>
+                    </section>
                 </div>
             </main>
 
@@ -153,21 +229,34 @@
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            setupFormValidation("#profile-edit-form", (form) => {
-                const newName = document.getElementById("prof-name").value;
-                const newEmail = document.getElementById("prof-email").value;
-                const newRole = document.getElementById("prof-title").value;
+            function syncProfileDisplay() {
+                document.getElementById("prof-name").value = SiteConfig.currentUser.name;
+                document.getElementById("prof-email").value = SiteConfig.currentUser.email;
+                document.getElementById("prof-title").value = SiteConfig.currentUser.role;
+                document.getElementById("profile-display-name").textContent = SiteConfig.currentUser.name;
+                document.getElementById("profile-display-role").textContent = `${SiteConfig.currentUser.role} • Primary Workspace Owner`;
+                document.getElementById("profile-summary-email").textContent = SiteConfig.currentUser.email;
+            }
+            syncProfileDisplay();
+
+            setupFormValidation("#profile-edit-form", () => {
+                const newName = document.getElementById("prof-name").value.trim();
+                const newEmail = document.getElementById("prof-email").value.trim();
+                const newRole = document.getElementById("prof-title").value.trim();
+                const initials = newName.split(" ").filter(Boolean).map(w => w[0]).join("").toUpperCase().slice(0, 2) || "AU";
 
                 SiteConfig.currentUser.name = newName;
                 SiteConfig.currentUser.email = newEmail;
                 SiteConfig.currentUser.role = newRole;
-                SiteConfig.currentUser.initials = newName.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2);
+                SiteConfig.currentUser.initials = initials;
+
+                const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                saved.currentUser = SiteConfig.currentUser;
+                localStorage.setItem("nexus_site_config", JSON.stringify(saved));
 
                 populateSiteConfig();
-                document.getElementById("profile-display-name").textContent = newName;
-                document.getElementById("profile-display-role").textContent = `${newRole} • Primary Workspace Owner`;
-
-                showToast("Profile updated successfully", "success");
+                syncProfileDisplay();
+                showToast("Profile updated & saved locally", "success");
             });
         });
     </script>

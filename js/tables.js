@@ -26,6 +26,12 @@ class DataTableController {
         this.applyFilterAndSort();
     }
 
+    setData(newData) {
+        this.rawData = Array.isArray(newData) ? [...newData] : [];
+        this.currentPage = 1;
+        this.applyFilterAndSort();
+    }
+
     bindEvents() {
         // Search Input
         if (this.searchInputId) {

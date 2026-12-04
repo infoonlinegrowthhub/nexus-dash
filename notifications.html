@@ -94,23 +94,77 @@
             <main class="content-container">
                 <section class="page-header" aria-label="Notifications Header">
                     <div>
-                        <h1 class="page-header-title">Notifications</h1>
-                        <p class="page-header-subtitle">System status broadcasts, audit notices, and transaction alerts</p>
+                        <h1 class="page-header-title">Notifications Center</h1>
+                        <p class="page-header-subtitle">System status broadcasts, audit notices, and real-time operational alerts</p>
                     </div>
                     <div class="page-header-actions">
                         <button type="button" class="btn-secondary" id="mark-all-read-btn">
                             <i data-lucide="check" style="width: 15px;"></i>
-                            <span>Mark all as read</span>
+                            <span>Mark all read</span>
+                        </button>
+                        <button type="button" class="btn-primary" data-open-modal="modal-broadcast-notif">
+                            <i data-lucide="bell-plus" style="width: 15px;"></i>
+                            <span>Send Alert</span>
                         </button>
                     </div>
                 </section>
 
-                <section class="card-panel" aria-label="Notifications List">
-                    <div class="notification-filter-bar" role="group" aria-label="Filter notifications">
-                        <button type="button" class="filter-pill active" data-notif-filter="all">All Alerts</button>
-                        <button type="button" class="filter-pill" data-notif-filter="unread">Unread Only</button>
+                <!-- 4 SUMMARY METRICS (Zero Empty Space) -->
+                <section aria-label="Notification Summary Metrics">
+                    <div class="kpi-grid-4">
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-primary"><i data-lucide="bell"></i></div>
+                                <span class="badge badge-info">Live</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="notif-stat-total">0</div>
+                                <div class="kpi-label">Total Broadcasts</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-info"><i data-lucide="mail"></i></div>
+                                <span class="badge badge-warning">Action</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="notif-stat-unread">0</div>
+                                <div class="kpi-label">Unread Notices</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-warning"><i data-lucide="alert-triangle"></i></div>
+                                <span class="badge badge-danger">Alerts</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="notif-stat-warn">0</div>
+                                <div class="kpi-label">Warnings & Security</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-teal"><i data-lucide="check-circle"></i></div>
+                                <span class="badge badge-success">Reviewed</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value" id="notif-stat-read">0</div>
+                                <div class="kpi-label">Acknowledged</div>
+                            </div>
+                        </div>
                     </div>
-                    <div id="notifications-list-container" class="notification-list">
+                </section>
+
+                <!-- FILTER BAR + 2-COL GRID (Eliminates Double-Nested Border Void) -->
+                <section aria-label="Notifications Feed">
+                    <div class="notification-filter-bar">
+                        <div class="notification-filter-pills" role="group" aria-label="Filter notifications">
+                            <button type="button" class="filter-pill active" data-notif-filter="all">All Alerts</button>
+                            <button type="button" class="filter-pill" data-notif-filter="unread">Unread Only</button>
+                            <button type="button" class="filter-pill" data-notif-filter="warning">Warnings</button>
+                        </div>
+                    </div>
+                    <div id="notifications-list-container" class="notification-grid">
                         <!-- Populated dynamically -->
                     </div>
                 </section>
@@ -127,10 +181,58 @@
         </div>
     </div>
 
+    <!-- SEND NOTIFICATION BROADCAST MODAL -->
+    <div class="modal-overlay" id="modal-broadcast-notif" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Broadcast New Alert</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="broadcast-notif-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="ntf-title" class="form-label">Alert Headline</label>
+                        <input type="text" id="ntf-title" class="form-input" placeholder="e.g. Scheduled API Maintenance" required minlength="3">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="ntf-category" class="form-label">Category</label>
+                            <select id="ntf-category" class="form-select-ctrl">
+                                <option value="System">System</option>
+                                <option value="Security">Security</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Billing">Billing</option>
+                                <option value="API">API</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ntf-type" class="form-label">Severity</label>
+                            <select id="ntf-type" class="form-select-ctrl">
+                                <option value="info">Information</option>
+                                <option value="success">Success</option>
+                                <option value="warning">Warning</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="ntf-desc" class="form-label">Message Body</label>
+                        <textarea id="ntf-desc" class="form-input" rows="3" placeholder="Concise description shown to administrators..." required minlength="5"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary">Send Alert</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="config/site.js"></script>
     <script src="data/mock.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -138,44 +240,104 @@
             const filterBtns = document.querySelectorAll("[data-notif-filter]");
             let currentFilter = "all";
 
+            function updateNotifStats() {
+                const total = MockNotificationsData.length;
+                const unread = MockNotificationsData.filter(n => n.unread).length;
+                const warn = MockNotificationsData.filter(n => n.type === "warning" || n.category === "Security").length;
+                document.getElementById("notif-stat-total").textContent = total;
+                document.getElementById("notif-stat-unread").textContent = unread;
+                document.getElementById("notif-stat-warn").textContent = warn;
+                document.getElementById("notif-stat-read").textContent = total - unread;
+            }
+
             function renderNotifications() {
+                updateNotifStats();
                 let html = "";
-                MockNotificationsData.forEach((n, idx) => {
+                MockNotificationsData.forEach((n) => {
                     if (currentFilter === "unread" && !n.unread) return;
+                    if (currentFilter === "warning" && n.type !== "warning") return;
+
                     let iconName = "bell";
-                    let iconColor = "var(--color-primary)";
-                    if (n.type === "success") { iconName = "check-circle"; iconColor = "var(--color-success)"; }
-                    if (n.type === "warning") { iconName = "alert-triangle"; iconColor = "var(--color-warning)"; }
-                    if (n.type === "info") { iconName = "info"; iconColor = "var(--color-info)"; }
+                    let toneClass = "tone-primary";
+                    if (n.type === "success") { iconName = "check-circle"; toneClass = "tone-primary"; }
+                    if (n.type === "warning") { iconName = "alert-triangle"; toneClass = "tone-warning"; }
+                    if (n.type === "info") { iconName = "info"; toneClass = "tone-info"; }
 
                     html += `
-                        <div class="notification-item ${n.unread ? 'unread' : ''}" onclick="toggleNotificationRead(${idx})" role="button" tabindex="0">
+                        <div class="notification-item ${n.unread ? 'unread' : ''}">
                             <div class="notification-item-main">
-                                <div style="margin-top: 2px; flex-shrink: 0;">
-                                    <i data-lucide="${iconName}" style="width: 20px; height: 20px; color: ${iconColor};"></i>
+                                <div class="entity-card-icon ${toneClass}" style="width: 38px; height: 38px;">
+                                    <i data-lucide="${iconName}" style="width: 18px; height: 18px;"></i>
                                 </div>
-                                <div style="min-width: 0;">
+                                <div style="min-width: 0; flex: 1;">
+                                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px;">
+                                        <span class="badge badge-neutral">${n.category || "System"}</span>
+                                        ${n.unread ? `<span class="badge badge-info">Unread</span>` : `<span class="badge badge-success">Read</span>`}
+                                    </div>
                                     <h3 class="notification-item-title">${n.title}</h3>
                                     <p class="notification-item-desc">${n.desc}</p>
-                                    <span class="notification-item-time">${n.time}</span>
+                                    <div class="notification-item-time">${n.time}</div>
                                 </div>
                             </div>
-                            ${n.unread ? `<span class="badge badge-info">Unread</span>` : `<span style="font-size: 12px; font-weight: 500; color: var(--color-text-subtle); flex-shrink: 0;">Read</span>`}
+                            <div class="action-btn-group">
+                                <button type="button" class="action-btn action-view" title="Inspect alert" onclick="viewNotification('${n.id}')">
+                                    <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
+                                </button>
+                                <button type="button" class="action-btn action-edit" title="Toggle read status" onclick="toggleNotificationRead('${n.id}')">
+                                    <i data-lucide="${n.unread ? 'mail-open' : 'mail'}" style="width: 14px; height: 14px;"></i>
+                                </button>
+                                <button type="button" class="action-btn action-delete" title="Dismiss alert" onclick="deleteNotification('${n.id}')">
+                                    <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                </button>
+                            </div>
                         </div>
                     `;
                 });
 
                 if (!html) {
-                    html = `<div style="text-align: center; padding: 32px 16px; color: var(--color-text-muted); font-size: 13.5px;">No unread notifications right now.</div>`;
+                    html = `<div class="card-panel" style="grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--color-text-muted);">No matching notifications right now.</div>`;
                 }
 
                 if (container) container.innerHTML = html;
                 if (window.lucide) window.lucide.createIcons();
             }
 
-            window.toggleNotificationRead = function(idx) {
-                MockNotificationsData[idx].unread = !MockNotificationsData[idx].unread;
+            window.viewNotification = function(id) {
+                const n = MockNotificationsData.find(x => x.id === id);
+                if (!n) return;
+                n.unread = false;
                 renderNotifications();
+                openDetailModal({
+                    title: n.title,
+                    subtitle: `${n.category || "System"} • ${n.time}`,
+                    badge: n.type.toUpperCase(),
+                    badgeClass: n.type === "warning" ? "badge-warning" : n.type === "success" ? "badge-success" : "badge-info",
+                    fields: [
+                        { label: "Alert ID", value: n.id },
+                        { label: "Category", value: n.category || "System" },
+                        { label: "Timestamp", value: n.time },
+                        { label: "State", value: "Read" }
+                    ],
+                    htmlContent: `<p>${n.desc}</p>`
+                });
+            };
+
+            window.toggleNotificationRead = function(id) {
+                const n = MockNotificationsData.find(x => x.id === id);
+                if (!n) return;
+                n.unread = !n.unread;
+                renderNotifications();
+            };
+
+            window.deleteNotification = function(id) {
+                const idx = MockNotificationsData.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const n = MockNotificationsData[idx];
+                confirmAction("Dismiss Notification", `Remove alert "${n.title}" from the notifications center?`, () => {
+                    MockNotificationsData.splice(idx, 1);
+                    renderNotifications();
+                    showToast("Notification dismissed", "success");
+                });
             };
 
             filterBtns.forEach(btn => {
@@ -185,6 +347,27 @@
                     currentFilter = btn.getAttribute("data-notif-filter");
                     renderNotifications();
                 });
+            });
+
+            setupFormValidation("#broadcast-notif-form", (form) => {
+                const title = document.getElementById("ntf-title").value.trim();
+                const category = document.getElementById("ntf-category").value;
+                const type = document.getElementById("ntf-type").value;
+                const desc = document.getElementById("ntf-desc").value.trim();
+
+                MockNotificationsData.unshift({
+                    id: "NTF-" + Math.floor(10 + Math.random() * 90),
+                    title,
+                    category,
+                    desc,
+                    time: "Just now",
+                    unread: true,
+                    type
+                });
+                renderNotifications();
+                closeModal("modal-broadcast-notif");
+                form.reset();
+                showToast("Broadcast alert dispatched", "success");
             });
 
             renderNotifications();

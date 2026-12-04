@@ -230,6 +230,7 @@
                                     <th>Account</th>
                                     <th>Budget</th>
                                     <th>Status</th>
+                                    <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="recent-records-tbody">
@@ -246,7 +247,14 @@
                             <h2 class="panel-title">Prebuilt Template Pages (22 Available)</h2>
                             <p class="panel-subtitle">Every administrative screen is prebuilt, responsive, and ready for customization</p>
                         </div>
-                        <span class="badge badge-success">22 Ready Views</span>
+                        <div class="notification-filter-pills" id="showcase-filter-pills">
+                            <button type="button" class="filter-pill active" data-category="all">All (22)</button>
+                            <button type="button" class="filter-pill" data-category="Overview">Overview</button>
+                            <button type="button" class="filter-pill" data-category="Management">Management</button>
+                            <button type="button" class="filter-pill" data-category="Operations">Operations</button>
+                            <button type="button" class="filter-pill" data-category="Settings">Workspace</button>
+                            <button type="button" class="filter-pill" data-category="Authentication">Auth</button>
+                        </div>
                     </div>
 
                     <div class="template-pages-grid">
@@ -526,10 +534,11 @@
                 KpiMetricsData.forEach(card => {
                     const trendClass = card.trendUp ? "up" : "down";
                     const trendIcon = card.trendUp ? "trending-up" : "trending-down";
+                    const toneClass = card.tone ? "tone-" + card.tone : "tone-primary";
                     html += `
                         <div class="kpi-card" id="${card.id}">
                             <div class="kpi-card-header">
-                                <div class="kpi-icon-box"><i data-lucide="${card.icon}" style="width: 17px; height: 17px;"></i></div>
+                                <div class="kpi-icon-box ${toneClass}"><i data-lucide="${card.icon}" style="width: 17px; height: 17px;"></i></div>
                                 <span class="kpi-trend-pill ${trendClass}"><i data-lucide="${trendIcon}" style="width: 12px; height: 12px;"></i> ${card.trend}</span>
                             </div>
                             <div class="kpi-card-body">
@@ -544,13 +553,15 @@
             }
 
             // Render Quick Actions
+            const qaTones = ["tone-primary", "tone-info", "tone-purple", "tone-teal", "tone-warning", "tone-danger"];
             const qaContainer = document.getElementById("quick-actions-grid");
             if (qaContainer && typeof QuickActionsData !== "undefined") {
                 let html = "";
-                QuickActionsData.forEach(action => {
+                QuickActionsData.forEach((action, idx) => {
+                    const tone = qaTones[idx % qaTones.length];
                     html += `
                         <a href="${action.url || '#'}" class="action-tile" id="${action.id}" aria-label="${action.title}">
-                            <div class="action-tile-icon"><i data-lucide="${action.icon}" style="width: 16px; height: 16px;"></i></div>
+                            <div class="action-tile-icon ${tone}"><i data-lucide="${action.icon}" style="width: 17px; height: 17px;"></i></div>
                             <span class="action-tile-title">${action.title}</span>
                             <span class="action-tile-desc">${action.description}</span>
                         </a>
@@ -559,9 +570,14 @@
                 qaContainer.innerHTML = html;
             }
 
-            // Render Recent Records
-            const tbody = document.getElementById("recent-records-tbody");
-            if (tbody && typeof RecentRecordsData !== "undefined") {
+            // Render Recent Records with Detail & Delete Actions
+            function renderRecentRecords() {
+                const tbody = document.getElementById("recent-records-tbody");
+                if (!tbody || typeof RecentRecordsData === "undefined") return;
+                if (RecentRecordsData.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 28px; color: var(--color-text-subtle);">No recent activity records available.</td></tr>`;
+                    return;
+                }
                 let html = "";
                 RecentRecordsData.forEach(item => {
                     let badgeClass = "badge-info";
@@ -575,11 +591,70 @@
                             <td>${item.account}</td>
                             <td style="font-weight: 600;">${item.budget}</td>
                             <td><span class="badge ${badgeClass}">${item.status}</span></td>
+                            <td style="text-align: right;">
+                                <div class="action-btn-group" style="justify-content: flex-end;">
+                                    <button type="button" class="action-btn action-view" title="View details" onclick="viewRecentRecord('${item.id}')">
+                                        <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
+                                    </button>
+                                    <button type="button" class="action-btn action-delete" title="Remove record" onclick="deleteRecentRecord('${item.id}')">
+                                        <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     `;
                 });
                 tbody.innerHTML = html;
+                if (window.lucide) window.lucide.createIcons();
             }
+
+            window.viewRecentRecord = (id) => {
+                const item = RecentRecordsData.find(r => r.id === id);
+                if (!item) return;
+                const badgeClass = item.statusType === "success" ? "badge-success" : item.statusType === "warning" ? "badge-warning" : "badge-info";
+                openDetailModal({
+                    title: item.title,
+                    subtitle: `Reference ${item.id}`,
+                    badge: item.status,
+                    badgeClass,
+                    fields: [
+                        { label: "Category", value: item.category },
+                        { label: "Client Account", value: item.account },
+                        { label: "Allocated Budget", value: item.budget },
+                        { label: "Execution Status", value: item.status }
+                    ]
+                });
+            };
+
+            window.deleteRecentRecord = (id) => {
+                const idx = RecentRecordsData.findIndex(r => r.id === id);
+                if (idx === -1) return;
+                const item = RecentRecordsData[idx];
+                confirmAction("Delete Activity Record", `Remove "${item.title}" (${item.id}) from recent activity?`, () => {
+                    RecentRecordsData.splice(idx, 1);
+                    renderRecentRecords();
+                    showToast(`Removed activity record ${item.id}`, "success");
+                });
+            };
+
+            renderRecentRecords();
+
+            // Showcase Category Filter Pills
+            const showcasePills = document.querySelectorAll("#showcase-filter-pills .filter-pill");
+            const showcaseCards = document.querySelectorAll(".template-pages-grid .template-page-card");
+            showcasePills.forEach(pill => {
+                pill.addEventListener("click", () => {
+                    showcasePills.forEach(p => p.classList.remove("active"));
+                    pill.classList.add("active");
+                    const selectedCat = pill.getAttribute("data-category");
+                    showcaseCards.forEach(card => {
+                        const badgeEl = card.querySelector(".template-page-card-header .badge");
+                        const catText = badgeEl ? badgeEl.textContent.trim() : "";
+                        const match = selectedCat === "all" || catText.toLowerCase() === selectedCat.toLowerCase();
+                        card.style.display = match ? "" : "none";
+                    });
+                });
+            });
 
             // Chart Range Filter
             const timeRangeSelect = document.getElementById("chart-time-range");
@@ -589,11 +664,21 @@
                 });
             }
 
-            // Export button toast
+            // Export Real CSV Report
             const exportBtn = document.getElementById("export-kpi-btn");
             if (exportBtn) {
                 exportBtn.addEventListener("click", () => {
-                    showToast("Exporting activity report summary...", "info");
+                    const rows = RecentRecordsData.map(r => `"${r.id}","${r.title}","${r.category}","${r.account}","${r.budget}","${r.status}"`);
+                    const csv = "ID,Title,Category,Account,Budget,Status\n" + rows.join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "nexus-dashboard-summary.csv";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast("Downloaded nexus-dashboard-summary.csv", "success");
                 });
             }
 

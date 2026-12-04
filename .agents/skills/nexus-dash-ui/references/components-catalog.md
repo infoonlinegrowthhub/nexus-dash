@@ -149,13 +149,14 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
 
 ---
 
-## 2. KPI Metrics Grid
+## 2. KPI Metrics Grid (6-Col Row >=1200px, Semantic Tones)
 
 ```html
 <section class="kpi-grid">
     <div class="kpi-card">
         <div class="kpi-card-header">
-            <div class="kpi-icon-box"><i data-lucide="users" style="width: 17px; height: 17px;"></i></div>
+            <!-- Supported tones: .tone-primary | .tone-info | .tone-teal | .tone-warning | .tone-purple | .tone-danger -->
+            <div class="kpi-icon-box tone-primary"><i data-lucide="users" style="width: 17px; height: 17px;"></i></div>
             <span class="kpi-trend-pill up"><i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +12.4%</span>
         </div>
         <div class="kpi-card-body">
@@ -166,7 +167,7 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
     </div>
 </section>
 ```
-*(Use `.kpi-trend-pill down` with `trending-down` for negative deltas.)*
+*(Use `.kpi-grid-4` for 4-card strips like Analytics/Notifications, `.kpi-grid-3` for 3-card strips like Reports, and `.kpi-trend-pill down` with `trending-down` for negative deltas.)*
 
 ---
 
@@ -247,9 +248,10 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
                     </td>
                     <td><span class="badge badge-success">Active</span></td>
                     <td style="text-align: right;">
-                        <div class="table-row-actions" style="justify-content: flex-end;">
-                            <button type="button" class="table-action-icon-btn" title="Edit"><i data-lucide="edit-2" style="width: 14px;"></i></button>
-                            <button type="button" class="table-action-icon-btn" title="Delete"><i data-lucide="trash-2" style="width: 14px; color: var(--color-danger);"></i></button>
+                        <div class="action-btn-group" style="justify-content: flex-end;">
+                            <button type="button" class="action-btn action-view" title="View"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                            <button type="button" class="action-btn action-edit" title="Edit"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                            <button type="button" class="action-btn action-delete" title="Delete"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
                         </div>
                     </td>
                 </tr>
@@ -311,13 +313,40 @@ Use these exact HTML structures and CSS classes when generating new pages or tra
 
 ---
 
-## 6. Specialized Views
+## 6. Universal Entity Cards & Specialized Views
 
-- **Toggle Cards (`campaigns`, `automations`, `integrations`, `templates`)**: `.toggle-cards-grid` -> `.toggle-card` -> `.toggle-card-header` + `.switch-toggle` (`input.switch-input` + `span.switch-slider`) + `.card-divider-row`.
-- **Products Grid & Table Toggle**: `.view-toggle-group` -> `.view-toggle-btn.active` switching `.products-grid` (`.product-card`) and `.card-panel` table.
-- **Kanban Board**: `.kanban-board-wrapper` -> `.kanban-board` -> 3 `.kanban-column` -> `.kanban-card-list` -> `.kanban-card` (with `.kanban-status-select` for touch devices).
-- **Two-Pane Chat Inbox**: `.messages-layout` -> `.messages-sidebar` (`.conversation-item.active`) + `.message-thread-pane` (`.message-bubbles-area` + `.message-reply-container`).
-- **Notifications**: `.card-panel` -> `.notification-filter-bar` (`.filter-pill.active`) + `.notification-list` -> `.notification-item.unread`.
-- **Tabs & Settings**: `.tab-container.card-panel` -> `.tab-navigation` (`.tab-btn.active` with `data-tab-target="tab-id"`) -> `.tab-pane.active#tab-id` containing `.settings-stack` and `.settings-row`.
-- **Profile**: `.card-panel.profile-card` -> `.profile-header` (`.profile-avatar-lg`) + form.
-- **Auth & 404**: `<body class="auth-layout">` -> `<div class="auth-card">` -> `.auth-header` (`.brand-badge`, `.auth-title`, `.auth-subtitle`) + form.
+- **Entity Cards (`.entity-grid`, `campaigns`, `automations`, `integrations`, `templates`)**:
+  ```html
+  <section class="entity-grid">
+      <div class="entity-card">
+          <div class="entity-card-header">
+              <div class="entity-card-head-left">
+                  <div class="entity-card-icon tone-purple"><i data-lucide="megaphone" style="width: 17px; height: 17px;"></i></div>
+                  <div class="entity-card-title-group">
+                      <h3 class="entity-card-title">Autumn Product Launch</h3>
+                      <p class="entity-card-subtitle">Email Newsletter &bull; 18,400 recipients</p>
+                  </div>
+              </div>
+              <label class="switch-toggle"><input type="checkbox" class="switch-input" checked><span class="switch-slider"></span></label>
+          </div>
+          <div class="entity-meta-grid">
+              <div class="entity-meta-item"><span class="entity-meta-label">Budget</span><span class="entity-meta-value">$1,200</span></div>
+              <div class="entity-meta-item"><span class="entity-meta-label">Conversion</span><span class="entity-meta-value">4.8%</span></div>
+          </div>
+          <div class="entity-card-footer">
+              <span class="badge badge-success">Active</span>
+              <div class="action-btn-group">
+                  <button type="button" class="action-btn action-view" title="View"><i data-lucide="eye" style="width: 14px; height: 14px;"></i></button>
+                  <button type="button" class="action-btn action-edit" title="Edit"><i data-lucide="edit-2" style="width: 14px; height: 14px;"></i></button>
+                  <button type="button" class="action-btn action-delete" title="Delete"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+              </div>
+          </div>
+      </div>
+  </section>
+  ```
+- **Products Grid & Table Toggle**: `.view-toggle-group` -> `.view-toggle-btn.active` switching `.products-grid` (`.product-card` containing `.entity-meta-grid` & `.entity-card-footer`) and `.card-panel` table.
+- **Kanban Board**: `.kanban-board-wrapper` -> `.kanban-board` -> 3 `.kanban-column` -> `.kanban-card-list` -> `.kanban-card.priority-high|.priority-medium|.priority-low` (with `.kanban-status-select` and `.action-btn-group`).
+- **Mobile-First Two-Pane Chat Inbox**: `.messages-layout` (add `.thread-active` on `< 1024px` when thread selected, with `.messages-back-btn` inside `.message-thread-header`) -> `.messages-sidebar` + `.message-thread-pane` (`.message-bubbles-area` + `.message-reply-container`).
+- **Notifications Center (Zero Double Box)**: `.kpi-grid-4` summary cards + `.notification-filter-bar` + `.notification-grid` -> `.notification-item.unread` with `.entity-card-icon.tone-*` and `.action-btn-group` (`View`, `Toggle Read`, `Delete`).
+- **Balanced Two-Column Settings & Profile**: `.profile-grid` (`>= 1024px` 2-col identity card + edit form) and `.tab-container.card-panel` -> `.tab-pane` -> `.settings-grid-2` (`>= 1024px` 2-col settings cards/forms).
+- **Auth & 404**: `<body class="auth-layout">` + `.auth-theme-toggle` + `<div class="auth-card">` + `.password-wrapper` with `.password-toggle-btn`.
