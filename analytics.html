@@ -29,7 +29,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -104,17 +104,14 @@
                         <h1 class="page-header-title">Analytics & Insights</h1>
                         <p class="page-header-subtitle">Traffic volume, acquisition attribution, and audience demographics</p>
                     </div>
-                    <div class="page-header-actions">
-                        <div style="display: flex; align-items: center; gap: 8px; flex: 1 1 auto;">
-                            <label for="analytics-date-filter" style="font-size: 13px; color: var(--color-text-muted); font-weight: 600;">Period:</label>
-                            <select id="analytics-date-filter" class="filter-select" aria-label="Select date range filter" style="flex: 1;">
-                                <option value="this-year">Current Year (2026)</option>
-                                <option value="last-year">Previous Year (2025)</option>
-                                <option value="last-quarter">Last Quarter</option>
-                            </select>
-                        </div>
-                        <button type="button" class="btn-secondary" id="export-analytics-btn">
-                            <i data-lucide="download" style="width: 15px;"></i>
+                    <div class="page-header-actions analytics-controls-bar">
+                        <select id="analytics-date-filter" class="form-select-ctrl" aria-label="Select analytics period">
+                            <option value="this-year">2026 (Current Year)</option>
+                            <option value="last-year">2025 (Last Year)</option>
+                            <option value="last-quarter">Last Quarter</option>
+                        </select>
+                        <button type="button" class="btn-secondary" id="export-analytics-btn" style="flex-shrink: 0;">
+                            <i data-lucide="download" style="width: 15px; height: 15px;"></i>
                             <span>Export CSV</span>
                         </button>
                     </div>
@@ -130,8 +127,8 @@
                             </div>
                             <div class="kpi-card-body">
                                 <div class="kpi-value" id="metric-visitors">3,95,200</div>
-                                <div class="kpi-label">Total Traffic Views</div>
-                                <div class="kpi-caption">Organic &amp; referral visits</div>
+                                <div class="kpi-label">Traffic Views</div>
+                                <div class="kpi-caption">Organic &amp; referral</div>
                             </div>
                         </div>
                         <div class="kpi-card">
@@ -140,9 +137,9 @@
                                 <span class="kpi-trend-pill up">+18.6%</span>
                             </div>
                             <div class="kpi-card-body">
-                                <div class="kpi-value" id="metric-revenue">â‚¹80,60,000</div>
-                                <div class="kpi-label">Attributed Revenue</div>
-                                <div class="kpi-caption">All acquisition channels</div>
+                                <div class="kpi-value" id="metric-revenue">₹80,60,000</div>
+                                <div class="kpi-label">Revenue (INR)</div>
+                                <div class="kpi-caption">All acquisition sources</div>
                             </div>
                         </div>
                         <div class="kpi-card">
@@ -153,7 +150,7 @@
                             <div class="kpi-card-body">
                                 <div class="kpi-value" id="metric-bounce">31.4%</div>
                                 <div class="kpi-label">Bounce Rate</div>
-                                <div class="kpi-caption">Lower than target (35%)</div>
+                                <div class="kpi-caption">Target: &lt; 35%</div>
                             </div>
                         </div>
                         <div class="kpi-card">
@@ -164,7 +161,7 @@
                             <div class="kpi-card-body">
                                 <div class="kpi-value" id="metric-conversion">4.6%</div>
                                 <div class="kpi-label">Goal Conversion</div>
-                                <div class="kpi-caption">Checkout & trial signups</div>
+                                <div class="kpi-caption">Checkout &amp; signups</div>
                             </div>
                         </div>
                     </div>
@@ -252,7 +249,7 @@
                                     <td data-label="Avg Duration" class="cell-nowrap">3m 45s</td>
                                     <td data-label="Bounce Rate" class="cell-nowrap">28.4%</td>
                                     <td data-label="Transactions" class="cell-nowrap">3,120</td>
-                                    <td data-label="Revenue (â‚¹)" class="cell-nowrap" style="font-weight: 700;">â‚¹34,20,000</td>
+                                    <td data-label="Revenue (₹)" class="cell-nowrap" style="font-weight: 700;">₹34,20,000</td>
                                 </tr>
                                 <tr>
                                     <td data-label="Channel" style="font-weight: 600;">Email &amp; WhatsApp</td>
@@ -260,7 +257,7 @@
                                     <td data-label="Avg Duration" class="cell-nowrap">4m 12s</td>
                                     <td data-label="Bounce Rate" class="cell-nowrap">21.8%</td>
                                     <td data-label="Transactions" class="cell-nowrap">1,840</td>
-                                    <td data-label="Revenue (â‚¹)" class="cell-nowrap" style="font-weight: 700;">â‚¹21,40,000</td>
+                                    <td data-label="Revenue (₹)" class="cell-nowrap" style="font-weight: 700;">₹21,40,000</td>
                                 </tr>
                                 <tr>
                                     <td data-label="Channel" style="font-weight: 600;">UPI Referral Partner</td>
@@ -268,7 +265,7 @@
                                     <td data-label="Avg Duration" class="cell-nowrap">2m 50s</td>
                                     <td data-label="Bounce Rate" class="cell-nowrap">34.1%</td>
                                     <td data-label="Transactions" class="cell-nowrap">980</td>
-                                    <td data-label="Revenue (â‚¹)" class="cell-nowrap" style="font-weight: 700;">â‚¹12,90,000</td>
+                                    <td data-label="Revenue (₹)" class="cell-nowrap" style="font-weight: 700;">₹12,90,000</td>
                                 </tr>
                                 <tr>
                                     <td data-label="Channel" style="font-weight: 600;">Paid Search</td>
@@ -276,7 +273,7 @@
                                     <td data-label="Avg Duration" class="cell-nowrap">2m 10s</td>
                                     <td data-label="Bounce Rate" class="cell-nowrap">41.2%</td>
                                     <td data-label="Transactions" class="cell-nowrap">1,450</td>
-                                    <td data-label="Revenue (â‚¹)" class="cell-nowrap" style="font-weight: 700;">â‚¹12,10,000</td>
+                                    <td data-label="Revenue (₹)" class="cell-nowrap" style="font-weight: 700;">₹12,10,000</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -303,10 +300,12 @@
     <script src="js/charts.js"></script>
     <script src="js/app.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
+        function initAnalyticsPage() {
+            if (window.__analyticsInited) return;
+            window.__analyticsInited = true;
             function syncSummaryCards(periodKey) {
                 const pData = (ChartDataSets.analyticsPeriods && ChartDataSets.analyticsPeriods[periodKey]) || {};
-                const s = pData.summary || { visitors: "3,95,200", revenue: "â‚¹80,60,000", bounceRate: "31.4%", conversionRate: "4.6%" };
+                const s = pData.summary || { visitors: "3,95,200", revenue: "₹80,60,000", bounceRate: "31.4%", conversionRate: "4.6%" };
                 document.getElementById("metric-visitors").textContent = s.visitors;
                 document.getElementById("metric-revenue").textContent = s.revenue;
                 document.getElementById("metric-bounce").textContent = s.bounceRate;
@@ -347,7 +346,12 @@
                     showToast(`Exported analytics-${periodKey}.csv`, "success");
                 });
             }
-        });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initAnalyticsPage);
+        } else {
+            initAnalyticsPage();
+        }
     </script>
 </body>
 </html>

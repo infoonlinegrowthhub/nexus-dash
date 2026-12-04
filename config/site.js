@@ -5,11 +5,16 @@
 
 const SiteConfig = {
     appName: "Nexus Dash",
-    appSubtitle: "Enterprise Commerce & Ops",
+    appSubtitle: "Commerce & Ops",
     brandDomain: "nexusdash.in",
     canonicalOrigin: "https://nexusdash.in",
     legalEntityName: "Online Growth Hub Pvt. Ltd.",
     gstin: "27AABCU9603R1ZM",
+    stateCode: "27 - Maharashtra",
+    taxMode: "inclusive",
+    invoicePrefix: "INV-2026-",
+    brandLogo: "",
+    signatureImg: "",
     supportEmail: "support@nexusdash.in",
     supportPhone: "+91 9032666855",
     headquarters: "Mumbai, Maharashtra, India",
@@ -27,6 +32,7 @@ const SiteConfig = {
         name: "Admin User",
         initials: "AU",
         role: "Super Admin",
-        email: "admin@nexusdash.in"
+        email: "admin@nexusdash.in",
+        avatarUrl: ""
     }
 };

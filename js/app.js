@@ -3,7 +3,10 @@
  * Purpose: Manages layout initialization, dark mode theme switching, mobile drawer, dropdowns, and icon rendering.
  */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initNexusApp() {
+    if (window.__nexusAppInited) return;
+    window.__nexusAppInited = true;
+
     initTheme();
     populateSiteConfig();
     injectDynamicKnowledgeGraph();
@@ -13,7 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons();
     }
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNexusApp);
+} else {
+    initNexusApp();
+}
 
 /**
  * Formats numbers using INR (₹) default or configured workspace currency
@@ -148,6 +157,11 @@ function populateSiteConfig() {
             if (storedConfig.currency) SiteConfig.currency = storedConfig.currency;
             if (storedConfig.legalEntityName) SiteConfig.legalEntityName = storedConfig.legalEntityName;
             if (storedConfig.gstin) SiteConfig.gstin = storedConfig.gstin;
+            if (storedConfig.stateCode) SiteConfig.stateCode = storedConfig.stateCode;
+            if (storedConfig.taxMode) SiteConfig.taxMode = storedConfig.taxMode;
+            if (storedConfig.invoicePrefix) SiteConfig.invoicePrefix = storedConfig.invoicePrefix;
+            if (storedConfig.brandLogo !== undefined) SiteConfig.brandLogo = storedConfig.brandLogo;
+            if (storedConfig.signatureImg !== undefined) SiteConfig.signatureImg = storedConfig.signatureImg;
             if (storedConfig.currentUser && typeof storedConfig.currentUser === "object") {
                 Object.assign(SiteConfig.currentUser, storedConfig.currentUser);
             }
@@ -156,27 +170,42 @@ function populateSiteConfig() {
         // Ignore invalid JSON overrides
     }
 
-    // Brand headers
+    // Brand headers & logo
     document.querySelectorAll(".site-brand-title").forEach(el => el.textContent = SiteConfig.appName);
     document.querySelectorAll(".site-brand-subtitle").forEach(el => el.textContent = SiteConfig.appSubtitle);
+    document.querySelectorAll(".sidebar-header .brand-badge").forEach(el => {
+        if (SiteConfig.brandLogo) {
+            el.innerHTML = `<img src="${SiteConfig.brandLogo}" alt="${SiteConfig.appName}" style="width:100%; height:100%; object-fit:contain; border-radius:inherit; background:#fff; padding:2px;">`;
+        } else {
+            el.textContent = (SiteConfig.appName || "N").charAt(0).toUpperCase();
+        }
+    });
 
     // Status Pill
     const statusTextEl = document.getElementById("topbar-status-text");
     if (statusTextEl) statusTextEl.textContent = SiteConfig.statusText;
 
-    // User details
-    const userNameEl = document.getElementById("topbar-user-name");
-    if (userNameEl) userNameEl.textContent = SiteConfig.currentUser.name;
+    // User details synced across topbar AND sidebar footer
+    document.querySelectorAll("#topbar-user-name, #sidebar-user-name, .sidebar-user-name, #greeting-user-name").forEach(el => {
+        el.textContent = SiteConfig.currentUser.name;
+    });
+    document.querySelectorAll("#topbar-user-role, #sidebar-user-role, .sidebar-user-role").forEach(el => {
+        el.textContent = SiteConfig.currentUser.role;
+    });
 
-    const userRoleEl = document.getElementById("topbar-user-role");
-    if (userRoleEl) userRoleEl.textContent = SiteConfig.currentUser.role;
-
-    const greetingUserEl = document.getElementById("greeting-user-name");
-    if (greetingUserEl) greetingUserEl.textContent = SiteConfig.currentUser.name;
-
-    // User Initials
+    // User Initials or Uploaded Avatar Photo
+    const avatarUrl = SiteConfig.currentUser.avatarUrl;
     document.querySelectorAll(".user-initials").forEach(el => {
         el.textContent = SiteConfig.currentUser.initials;
+    });
+    document.querySelectorAll(".user-avatar, .sidebar-user-avatar, .profile-avatar-lg").forEach(el => {
+        if (avatarUrl) {
+            el.innerHTML = `<img src="${avatarUrl}" alt="${SiteConfig.currentUser.name}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
+        } else if (!el.querySelector(".user-initials")) {
+            el.textContent = SiteConfig.currentUser.initials;
+        } else {
+            el.innerHTML = `<span class="user-initials">${SiteConfig.currentUser.initials}</span>`;
+        }
     });
 
     // Dropdown Details
@@ -319,8 +348,12 @@ function setupGlobalEventListeners() {
         tabs.forEach(tab => {
             tab.addEventListener("click", () => {
                 const targetId = tab.getAttribute("data-tab-target");
-                tabs.forEach(t => t.classList.remove("active"));
+                tabs.forEach(t => {
+                    t.classList.remove("active");
+                    t.setAttribute("aria-selected", "false");
+                });
                 tab.classList.add("active");
+                tab.setAttribute("aria-selected", "true");
 
                 const parentCard = group.closest(".tab-container") || document;
                 const panes = parentCard.querySelectorAll(".tab-pane");
@@ -333,4 +366,13 @@ function setupGlobalEventListeners() {
             });
         });
     });
+
+    // Support ?tab= query param auto-activation (e.g., invoices.html?tab=tax-slabs)
+    try {
+        const urlTab = new URLSearchParams(window.location.search).get("tab");
+        if (urlTab) {
+            const targetBtn = document.querySelector(`.tab-btn[data-tab-target="tab-${urlTab}"], .tab-btn[data-tab-target="${urlTab}"]`);
+            if (targetBtn) targetBtn.click();
+        }
+    } catch (e) {}
 }

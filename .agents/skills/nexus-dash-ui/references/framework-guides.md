@@ -45,7 +45,7 @@ Place Nexus Dash files under `public/nexus/` (`public/nexus/css/styles.css`, `pu
                     <div class="brand-badge">{{ strtoupper(substr(config('app.name', 'N'), 0, 1)) }}</div>
                     <div class="brand-details">
                         <span class="brand-title">{{ config('app.name', 'Nexus Dash') }}</span>
-                        <span class="brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">

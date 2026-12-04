@@ -29,7 +29,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -149,37 +149,35 @@
                             <section class="card-panel">
                                 <div class="card-panel-header">
                                     <div>
-                                        <h2 class="panel-title">Pricing &amp; GST Compliance (INR â‚¹ Default)</h2>
+                                        <h2 class="panel-title">Pricing &amp; GST Compliance (INR ₹ Default)</h2>
                                         <p class="panel-subtitle">MRP, selling price, cost margin, and HSN/SAC tax classification</p>
                                     </div>
                                     <span class="badge badge-success" id="pe-margin-badge">Margin: 32.1%</span>
                                 </div>
                                 <div class="form-grid-2">
                                     <div class="form-group">
-                                        <label for="pe-price" class="form-label">Selling Price (â‚¹ INR)</label>
+                                        <label for="pe-price" class="form-label">Selling Price (₹ INR)</label>
                                         <input type="number" id="pe-price" class="form-input" value="41999" min="0" step="1" required>
                                     </div>
                                     <div class="form-group">
-                                        <label for="pe-mrp" class="form-label">Compare-at MRP (â‚¹ INR)</label>
+                                        <label for="pe-mrp" class="form-label">Compare-at MRP (₹ INR)</label>
                                         <input type="number" id="pe-mrp" class="form-input" value="49999" min="0" step="1">
                                     </div>
                                 </div>
                                 <div class="form-grid-2" style="margin-top: 12px;">
                                     <div class="form-group">
-                                        <label for="pe-cost" class="form-label">Unit Cost Price (â‚¹ INR)</label>
+                                        <label for="pe-cost" class="form-label">Unit Cost Price (₹ INR)</label>
                                         <input type="number" id="pe-cost" class="form-input" value="28500" min="0" step="1">
                                     </div>
                                     <div class="form-group">
-                                        <label for="pe-gst" class="form-label">GST Tax Slab</label>
-                                        <select id="pe-gst" class="form-select-ctrl">
-                                            <option value="18">18% Standard GST</option>
-                                            <option value="12">12% GST</option>
-                                            <option value="5">5% Essential GST</option>
-                                            <option value="28">28% Luxury GST</option>
-                                            <option value="0">0% Exempt</option>
-                                        </select>
+                                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                                            <label for="pe-gst" class="form-label">GST Tax Slab</label>
+                                            <a href="invoices.html?tab=tax-slabs" style="font-size:0.74rem; color:var(--color-primary-text); font-weight:600; margin-bottom:6px;">Manage Slabs &rarr;</a>
+                                        </div>
+                                        <select id="pe-gst" class="form-select-ctrl"></select>
                                     </div>
                                 </div>
+                                <div id="pe-gst-breakdown" style="margin-top:10px; padding:10px 12px; border-radius:var(--radius-xs); background:var(--color-surface-subtle); border:1px solid var(--color-border-subtle); font-size:0.8rem; color:var(--color-text-muted);"></div>
                                 <div class="form-grid-2" style="margin-top: 12px;">
                                     <div class="form-group">
                                         <label for="pe-sku" class="form-label">Primary SKU</label>
@@ -190,6 +188,31 @@
                                         <input type="text" id="pe-hsn" class="form-input" value="85176290">
                                     </div>
                                 </div>
+                            </section>
+
+                            <!-- 2B. Spacious Multi-Image Product Gallery & Uploader -->
+                            <section class="card-panel">
+                                <div class="card-panel-header">
+                                    <div>
+                                        <h2 class="panel-title">Product Media &amp; Multi-Image Gallery</h2>
+                                        <p class="panel-subtitle">Upload unlimited high-resolution photos, reorder display sequence, and edit SEO alt tags</p>
+                                    </div>
+                                    <span class="badge badge-info" id="pe-gallery-count">1 Image</span>
+                                </div>
+                                <div class="media-dropzone" id="pe-media-dropzone" role="button" tabindex="0" aria-label="Upload product images">
+                                    <input type="file" id="pe-media-files" accept="image/*" multiple hidden>
+                                    <div class="media-dropzone-icon"><i data-lucide="upload-cloud" style="width: 18px; height: 18px;"></i></div>
+                                    <div style="font-weight: 600; font-size: 0.875rem; color: var(--color-text-main);">Click or drag &amp; drop product images here</div>
+                                    <div style="font-size: 0.76rem; color: var(--color-text-subtle);">Supports PNG, JPG, WebP, SVG &bull; Multi-file batch upload supported (auto-compressed)</div>
+                                </div>
+                                <div class="media-url-row">
+                                    <input type="url" id="pe-add-url-input" class="form-input" placeholder="Or paste an external image / CDN URL and click Add...">
+                                    <button type="button" class="btn-secondary" id="pe-add-url-btn">
+                                        <i data-lucide="plus" style="width: 14px;"></i>
+                                        <span>Add URL</span>
+                                    </button>
+                                </div>
+                                <div class="media-gallery-grid" id="pe-gallery-grid"></div>
                             </section>
 
                             <!-- 3. Inventory, Logistics & Variants -->
@@ -220,8 +243,8 @@
                                         <input type="text" id="pe-weight" class="form-input" value="2.4">
                                     </div>
                                     <div class="form-group">
-                                        <label for="pe-dims" class="form-label">Box Dimensions (L Ã— W Ã— H)</label>
-                                        <input type="text" id="pe-dims" class="form-input" value="32 Ã— 22 Ã— 6 cm">
+                                        <label for="pe-dims" class="form-label">Box Dimensions (L × W × H)</label>
+                                        <input type="text" id="pe-dims" class="form-input" value="32 × 22 × 6 cm">
                                     </div>
                                 </div>
 
@@ -232,7 +255,7 @@
                                                 <th>Option / Variant Label</th>
                                                 <th>Variant SKU</th>
                                                 <th>Stock</th>
-                                                <th>Price Delta (â‚¹)</th>
+                                                <th>Price Delta (₹)</th>
                                                 <th style="text-align: right;">Remove</th>
                                             </tr>
                                         </thead>
@@ -246,10 +269,13 @@
                         <div class="editor-side-column editor-sidebar-sticky">
                             <section class="card-panel">
                                 <div class="card-panel-header">
-                                    <h2 class="panel-title">Organization &amp; Media</h2>
+                                    <h2 class="panel-title">Organization &amp; Visibility</h2>
                                 </div>
                                 <div class="form-group">
-                                    <label for="pe-category" class="form-label">Product Category</label>
+                                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                                        <label for="pe-category" class="form-label">Product Category</label>
+                                        <a href="categories.html" style="font-size:0.74rem; color:var(--color-primary-text); font-weight:600; margin-bottom:6px;">Manage &rarr;</a>
+                                    </div>
                                     <select id="pe-category" class="form-select-ctrl"></select>
                                 </div>
                                 <div class="form-group">
@@ -261,14 +287,13 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="pe-image" class="form-label">Primary Hero Image URL</label>
-                                    <input type="text" id="pe-image" class="form-input" value="assets/images/product-placeholder.svg">
+                                    <label for="pe-image" class="form-label">Primary Hero Thumbnail URL</label>
+                                    <input type="text" id="pe-image" class="form-input" value="assets/images/product-placeholder.svg" readonly>
                                 </div>
                                 <div class="form-group">
-                                    <label for="pe-alt" class="form-label">LCP Image Alt Text</label>
+                                    <label for="pe-alt" class="form-label">Primary LCP Alt Text</label>
                                     <input type="text" id="pe-alt" class="form-input" value="Product front preview">
                                 </div>
-                                <img id="pe-img-preview" src="assets/images/product-placeholder.svg" alt="Product hero preview" width="320" height="145" fetchpriority="high" decoding="async" class="product-card-img">
                             </section>
 
                             <section class="card-panel">
@@ -316,14 +341,23 @@
     <script src="js/toast.js"></script>
     <script src="js/modals.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/editor.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const products = NexusStore.load("products", MockProductsData);
             const categories = NexusStore.load("categories", MockCategoriesData).filter(c => c.type === "Product");
+            const taxSlabs = NexusStore.load("tax_slabs", MockTaxSlabsData).filter(t => t.active !== false);
+            const taxConfig = NexusStore.load("tax_config", MockTaxConfig);
+
             const catSelect = document.getElementById("pe-category");
             catSelect.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join("") || `<option value="Hardware & Networking">Hardware &amp; Networking</option>`;
+
+            const gstSelect = document.getElementById("pe-gst");
+            gstSelect.innerHTML = (taxSlabs.length ? taxSlabs : MockTaxSlabsData).map(t =>
+                `<option value="${t.rate}" ${t.isDefault ? "selected" : ""}>${t.rate}% — ${t.name}</option>`
+            ).join("");
 
             const editor = initEditor("#pe-quill-editor", {
                 placeholder: "Detailed technical specs, INR warranty coverage, GST terms & package contents...",
@@ -336,6 +370,109 @@
             let currentVariants = [
                 { label: "Standard Edition", sku: "STD-01", stock: 25, priceDiff: 0 }
             ];
+            let currentGallery = [
+                { url: "assets/images/product-placeholder.svg", alt: "Primary product view", isPrimary: true }
+            ];
+
+            function renderGallery() {
+                const grid = document.getElementById("pe-gallery-grid");
+                const countEl = document.getElementById("pe-gallery-count");
+                if (countEl) countEl.textContent = `${currentGallery.length} Image${currentGallery.length === 1 ? "" : "s"}`;
+
+                const primary = currentGallery.find(g => g.isPrimary) || currentGallery[0] || { url: "assets/images/product-placeholder.svg", alt: "Product preview" };
+                document.getElementById("pe-image").value = primary.url;
+                if (!document.getElementById("pe-alt").value.trim()) {
+                    document.getElementById("pe-alt").value = primary.alt || "";
+                }
+
+                grid.innerHTML = currentGallery.map((img, idx) => `
+                    <div class="media-thumb-card ${img.isPrimary ? "is-primary" : ""}">
+                        <img src="${img.url}" alt="${img.alt || "Product photo"}" class="media-thumb-preview">
+                        <input type="text" class="form-input" style="font-size:0.75rem; padding:5px 8px;" value="${img.alt || ""}" placeholder="Alt text..." oninput="updateGalleryAlt(${idx}, this.value)">
+                        <div class="media-thumb-actions">
+                            ${img.isPrimary
+                                ? `<span class="badge badge-success" style="font-size:0.68rem;">Primary</span>`
+                                : `<button type="button" class="btn-secondary btn-sm" style="padding:3px 7px; font-size:0.7rem;" onclick="setPrimaryGallery(${idx})">Set Hero</button>`
+                            }
+                            <div style="display:flex; gap:4px;">
+                                <button type="button" class="action-btn action-view" style="width:26px; height:26px;" title="Move Left" onclick="moveGallery(${idx}, -1)" ${idx === 0 ? "disabled" : ""}><i data-lucide="chevron-left" style="width:12px; height:12px;"></i></button>
+                                <button type="button" class="action-btn action-view" style="width:26px; height:26px;" title="Move Right" onclick="moveGallery(${idx}, 1)" ${idx === currentGallery.length - 1 ? "disabled" : ""}><i data-lucide="chevron-right" style="width:12px; height:12px;"></i></button>
+                                <button type="button" class="action-btn action-delete" style="width:26px; height:26px;" title="Remove image" onclick="removeGallery(${idx})"><i data-lucide="trash-2" style="width:12px; height:12px;"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            window.setPrimaryGallery = (idx) => {
+                currentGallery.forEach((g, i) => g.isPrimary = (i === idx));
+                const sel = currentGallery[idx];
+                if (sel && sel.alt) document.getElementById("pe-alt").value = sel.alt;
+                renderGallery();
+            };
+
+            window.updateGalleryAlt = (idx, val) => {
+                if (!currentGallery[idx]) return;
+                currentGallery[idx].alt = val;
+                if (currentGallery[idx].isPrimary) document.getElementById("pe-alt").value = val;
+            };
+
+            window.moveGallery = (idx, dir) => {
+                const target = idx + dir;
+                if (target < 0 || target >= currentGallery.length) return;
+                const tmp = currentGallery[idx];
+                currentGallery[idx] = currentGallery[target];
+                currentGallery[target] = tmp;
+                renderGallery();
+            };
+
+            window.removeGallery = (idx) => {
+                if (currentGallery.length <= 1) {
+                    showToast("At least one product preview image is required.", "warning");
+                    return;
+                }
+                const wasPrimary = currentGallery[idx].isPrimary;
+                currentGallery.splice(idx, 1);
+                if (wasPrimary && currentGallery[0]) currentGallery[0].isPrimary = true;
+                renderGallery();
+            };
+
+            NexusMedia.bindDropzone({
+                zoneId: "pe-media-dropzone",
+                inputId: "pe-media-files",
+                maxWidth: 1000,
+                onFilesProcessed: (uploaded) => {
+                    uploaded.forEach((u) => {
+                        const isPlaceholderOnly = currentGallery.length === 1 && currentGallery[0].url === "assets/images/product-placeholder.svg";
+                        if (isPlaceholderOnly) {
+                            currentGallery = [{ url: u.url, alt: u.alt, isPrimary: true }];
+                        } else {
+                            currentGallery.push({ url: u.url, alt: u.alt, isPrimary: false });
+                        }
+                    });
+                    renderGallery();
+                    showToast(`Uploaded ${uploaded.length} image(s) to product gallery`, "success");
+                }
+            });
+
+            document.getElementById("pe-add-url-btn").addEventListener("click", () => {
+                const urlInput = document.getElementById("pe-add-url-input");
+                const rawUrl = urlInput.value.trim();
+                if (!rawUrl) {
+                    showToast("Paste a valid image URL first", "warning");
+                    return;
+                }
+                const isPlaceholderOnly = currentGallery.length === 1 && currentGallery[0].url === "assets/images/product-placeholder.svg";
+                if (isPlaceholderOnly) {
+                    currentGallery = [{ url: rawUrl, alt: document.getElementById("pe-name").value.trim() || "Product image", isPrimary: true }];
+                } else {
+                    currentGallery.push({ url: rawUrl, alt: "Additional angle", isPrimary: false });
+                }
+                urlInput.value = "";
+                renderGallery();
+                showToast("Added image URL to gallery", "success");
+            });
 
             function renderVariants() {
                 const tbody = document.getElementById("pe-variants-tbody");
@@ -348,7 +485,7 @@
                         <td data-label="Variant"><input type="text" class="form-input" value="${v.label}" oninput="updateVariant(${idx}, 'label', this.value)"></td>
                         <td data-label="SKU"><input type="text" class="form-input" value="${v.sku}" oninput="updateVariant(${idx}, 'sku', this.value)"></td>
                         <td data-label="Stock"><input type="number" class="form-input" value="${v.stock}" oninput="updateVariant(${idx}, 'stock', this.value)"></td>
-                        <td data-label="Delta (â‚¹)"><input type="number" class="form-input" value="${v.priceDiff}" oninput="updateVariant(${idx}, 'priceDiff', this.value)"></td>
+                        <td data-label="Delta (₹)"><input type="number" class="form-input" value="${v.priceDiff}" oninput="updateVariant(${idx}, 'priceDiff', this.value)"></td>
                         <td data-label="Action" style="text-align: right;">
                             <button type="button" class="action-btn action-delete" onclick="removeVariant(${idx})" title="Remove variant"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
                         </td>
@@ -375,8 +512,23 @@
             function updateCalculatedMetrics() {
                 const selling = parseFloat(document.getElementById("pe-price").value) || 0;
                 const cost = parseFloat(document.getElementById("pe-cost").value) || 0;
+                const gstPct = parseFloat(gstSelect.value) || 0;
                 const pct = selling > 0 ? (((selling - cost) / selling) * 100).toFixed(1) : "0.0";
                 document.getElementById("pe-margin-badge").textContent = `Margin: ${pct}%`;
+
+                const breakdownEl = document.getElementById("pe-gst-breakdown");
+                if (breakdownEl) {
+                    if ((taxConfig.priceMode || "inclusive") === "exclusive") {
+                        const gstAmt = Math.round(selling * (gstPct / 100));
+                        const finalTotal = selling + gstAmt;
+                        breakdownEl.innerHTML = `Tax-Exclusive Pricing: Base <strong>${formatCurrency(selling)}</strong> + GST (${gstPct}%) <strong>${formatCurrency(gstAmt)}</strong> = Final Customer Total <strong>${formatCurrency(finalTotal)}</strong>`;
+                    } else {
+                        const baseVal = Math.round(selling / (1 + gstPct / 100));
+                        const gstAmt = selling - baseVal;
+                        const half = (gstPct / 2).toFixed(1).replace(/\.0$/, "");
+                        breakdownEl.innerHTML = `GST-Inclusive Pricing: Taxable Value <strong>${formatCurrency(baseVal)}</strong> + GST (${gstPct}%: CGST ${half}% + SGST ${half}%) <strong>${formatCurrency(gstAmt)}</strong>`;
+                    }
+                }
 
                 const name = document.getElementById("pe-name").value.trim() || "Product Name";
                 const sku = document.getElementById("pe-sku").value.trim() || "SKU-001";
@@ -419,6 +571,10 @@
                     document.getElementById("pe-mrp").value = found.mrp || 0;
                     document.getElementById("pe-cost").value = found.cost || 0;
                     document.getElementById("pe-gst").value = String(found.gstRate ?? 18);
+                    if (!Array.from(gstSelect.options).some(o => o.value === String(found.gstRate ?? 18))) {
+                        gstSelect.insertAdjacentHTML("beforeend", `<option value="${found.gstRate ?? 18}">${found.gstRate ?? 18}% Custom GST</option>`);
+                        gstSelect.value = String(found.gstRate ?? 18);
+                    }
                     document.getElementById("pe-sku").value = found.sku || "";
                     document.getElementById("pe-hsn").value = found.hsn || "";
                     document.getElementById("pe-stock").value = found.stock ?? 0;
@@ -428,7 +584,11 @@
                     document.getElementById("pe-status").value = found.stockStatus || "In Stock";
                     document.getElementById("pe-image").value = found.image || "assets/images/product-placeholder.svg";
                     document.getElementById("pe-alt").value = found.alt || found.name;
-                    document.getElementById("pe-img-preview").src = found.image || "assets/images/product-placeholder.svg";
+                    if (Array.isArray(found.gallery) && found.gallery.length) {
+                        currentGallery = JSON.parse(JSON.stringify(found.gallery));
+                    } else {
+                        currentGallery = [{ url: found.image || "assets/images/product-placeholder.svg", alt: found.alt || found.name, isPrimary: true }];
+                    }
                     document.getElementById("pe-seo-title").value = found.seoTitle || `${found.name} - Nexus Dash | nexusdash.in`;
                     document.getElementById("pe-seo-desc").value = found.seoDesc || "";
                     if (found.category) {
@@ -454,10 +614,9 @@
             ["pe-slug", "pe-brand", "pe-price", "pe-cost", "pe-sku", "pe-status", "pe-seo-title", "pe-seo-desc"].forEach(id => {
                 document.getElementById(id).addEventListener("input", updateCalculatedMetrics);
             });
-            document.getElementById("pe-image").addEventListener("input", (e) => {
-                document.getElementById("pe-img-preview").src = e.target.value || "assets/images/product-placeholder.svg";
-            });
+            gstSelect.addEventListener("change", updateCalculatedMetrics);
 
+            renderGallery();
             renderVariants();
             updateCalculatedMetrics();
 
@@ -487,8 +646,9 @@
                     weightKg: document.getElementById("pe-weight").value.trim(),
                     dimensions: document.getElementById("pe-dims").value.trim(),
                     stockStatus,
-                    image: document.getElementById("pe-image").value.trim() || "assets/images/product-placeholder.svg",
+                    image: (currentGallery.find(g => g.isPrimary) || currentGallery[0])?.url || document.getElementById("pe-image").value.trim() || "assets/images/product-placeholder.svg",
                     alt: document.getElementById("pe-alt").value.trim() || name,
+                    gallery: currentGallery,
                     variants: currentVariants,
                     seoTitle: document.getElementById("pe-seo-title").value.trim(),
                     seoDesc: document.getElementById("pe-seo-desc").value.trim(),

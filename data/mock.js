@@ -230,6 +230,10 @@ const MockProductsData = [
         stockStatus: "In Stock",
         image: "assets/images/product-placeholder.svg",
         alt: "Enterprise Gateway Hub front chassis",
+        gallery: [
+            { url: "assets/images/product-placeholder.svg", alt: "Enterprise Gateway Hub front chassis", isPrimary: true },
+            { url: "assets/images/product-placeholder.svg", alt: "Rear dual-PSU ports view", isPrimary: false }
+        ],
         variants: [
             { label: "Standard 10Gbps (Space Grey)", sku: "EGH-2000-STD", stock: 44, priceDiff: 0 },
             { label: "Pro Dual-PSU (Matte Black)", sku: "EGH-2000-PRO", stock: 20, priceDiff: 6000 }
@@ -258,6 +262,9 @@ const MockProductsData = [
         stockStatus: "In Stock",
         image: "assets/images/product-placeholder.svg",
         alt: "Cloud Analytics License Activation Card",
+        gallery: [
+            { url: "assets/images/product-placeholder.svg", alt: "Cloud Analytics License Activation Card", isPrimary: true }
+        ],
         variants: [
             { label: "Annual Single Seat", sku: "CAS-LIC-1Y", stock: 800, priceDiff: 0 },
             { label: "Team 5-Seat Pack", sku: "CAS-LIC-5Y", stock: 400, priceDiff: 26000 }
@@ -286,6 +293,9 @@ const MockProductsData = [
         stockStatus: "Low Stock",
         image: "assets/images/product-placeholder.svg",
         alt: "Smart IoT Environmental Sensor Node",
+        gallery: [
+            { url: "assets/images/product-placeholder.svg", alt: "Smart IoT Environmental Sensor Node", isPrimary: true }
+        ],
         variants: [
             { label: "Wi-Fi + BLE 5.3 Edition", sku: "SIS-N10-WF", stock: 12, priceDiff: 0 }
         ],
@@ -313,6 +323,9 @@ const MockProductsData = [
         stockStatus: "Out of Stock",
         image: "assets/images/product-placeholder.svg",
         alt: "FIDO2 USB-C Hardware Security Key",
+        gallery: [
+            { url: "assets/images/product-placeholder.svg", alt: "FIDO2 USB-C Hardware Security Key", isPrimary: true }
+        ],
         variants: [
             { label: "USB-C + NFC Key", sku: "SHD-KEY-C", stock: 0, priceDiff: 0 }
         ],
@@ -340,6 +353,9 @@ const MockProductsData = [
         stockStatus: "In Stock",
         image: "assets/images/product-placeholder.svg",
         alt: "4TB Encrypted NAS Backup Appliance",
+        gallery: [
+            { url: "assets/images/product-placeholder.svg", alt: "4TB Encrypted NAS Backup Appliance", isPrimary: true }
+        ],
         variants: [
             { label: "4TB Dual-Mirror", sku: "MBA-4TB-M", stock: 20, priceDiff: 0 },
             { label: "8TB Enterprise RAID", sku: "MBA-8TB-R", stock: 8, priceDiff: 18000 }
@@ -368,6 +384,9 @@ const MockProductsData = [
         stockStatus: "In Stock",
         image: "assets/images/product-placeholder.svg",
         alt: "Developer API Pro Subscription Tier",
+        gallery: [
+            { url: "assets/images/product-placeholder.svg", alt: "Developer API Pro Subscription Tier", isPrimary: true }
+        ],
         variants: [
             { label: "1M Requests / Month", sku: "API-PRO-1M", stock: 999, priceDiff: 0 }
         ],
@@ -395,13 +414,31 @@ const MockCouponsData = [
     { id: "CPN-06", code: "SAVE250", type: "Flat INR", discount: "₹250", value: 250, minOrder: "₹1,200", maxCap: "₹250", used: 112, limit: 600, expiry: "15 Dec 2026", active: true, desc: "Win-back cart abandonment recovery coupon." }
 ];
 
+const MockTaxSlabsData = [
+    { id: "TAX-01", name: "GST 18% Standard", rate: 18, cgst: 9, sgst: 9, igst: 18, hsnGroup: "IT Hardware, Cloud SaaS & Enterprise Services", isDefault: true, active: true },
+    { id: "TAX-02", name: "GST 12% Business", rate: 12, cgst: 6, sgst: 6, igst: 12, hsnGroup: "Networking Components & Accessories", isDefault: false, active: true },
+    { id: "TAX-03", name: "GST 5% Essential", rate: 5, cgst: 2.5, sgst: 2.5, igst: 5, hsnGroup: "Print Manuals, Essentials & Apparel", isDefault: false, active: true },
+    { id: "TAX-04", name: "GST 28% Luxury", rate: 28, cgst: 14, sgst: 14, igst: 28, hsnGroup: "Premium Appliances & Digital Displays", isDefault: false, active: true },
+    { id: "TAX-05", name: "0% GST Exempt", rate: 0, cgst: 0, sgst: 0, igst: 0, hsnGroup: "Zero-Rated Exports & Exempt Services", isDefault: false, active: true }
+];
+
+const MockTaxConfig = {
+    gstin: "27AABCU9603R1ZM",
+    legalName: "Online Growth Hub Pvt. Ltd.",
+    stateCode: "27 - Maharashtra",
+    priceMode: "inclusive",
+    invoicePrefix: "INV-2026-",
+    sellerAddress: "Level 8, Trade Tower BKC, Bandra East, Mumbai, Maharashtra 400051",
+    enableReverseCharge: false
+};
+
 const MockInvoicesData = [
-    { id: "INV-2026-1001", orderId: "ORD-9401", customer: "Apex Global Dynamics", gstin: "27AABCA9011K1Z5", subtotal: 292373, tax: 52627, total: 345000, taxType: "CGST 9% + SGST 9%", gateway: "Razorpay UPI", awb: "DLV-88412093", courier: "Delhivery Air", date: "04 Nov 2026", status: "Paid" },
-    { id: "INV-2026-1002", orderId: "ORD-9402", customer: "BlueSky Media Corp", gstin: "29AAACB7412D1ZT", subtotal: 108475, tax: 19525, total: 128000, taxType: "IGST 18%", gateway: "Cashfree NEFT", awb: "SHP-44109281", courier: "Shiprocket", date: "04 Nov 2026", status: "Paid" },
-    { id: "INV-2026-1003", orderId: "ORD-9403", customer: "Cedar Ridge Health", gstin: "27AAACC1122P1Z2", subtotal: 586441, tax: 105559, total: 692000, taxType: "CGST 9% + SGST 9%", gateway: "Corporate Net-30", awb: "BLD-99210445", courier: "Blue Dart", date: "03 Nov 2026", status: "Paid" },
-    { id: "INV-2026-1004", orderId: "ORD-9404", customer: "Dovetail Interiors Ltd", gstin: "36AAACD5501R1Z9", subtotal: 38136, tax: 6864, total: 45000, taxType: "IGST 18%", gateway: "PhonePe Business", awb: "Pending", courier: "Unassigned", date: "03 Nov 2026", status: "Pending" },
-    { id: "INV-2026-1005", orderId: "ORD-9405", customer: "Evergreen Logistics", gstin: "33AAACE2288F1Z4", subtotal: 177966, tax: 32034, total: 210000, taxType: "IGST 18%", gateway: "Stripe Intl", awb: "DHL-77120311", courier: "DHL Express", date: "02 Nov 2026", status: "Paid" },
-    { id: "INV-2026-1006", orderId: "ORD-9407", customer: "Garrison Security", gstin: "32AAACG8820H1Z7", subtotal: 411017, tax: 73983, total: 485000, taxType: "IGST 18%", gateway: "Razorpay NetBanking", awb: "DLV-55019283", courier: "Delhivery Surface", date: "01 Nov 2026", status: "Paid" }
+    { id: "INV-2026-1001", orderId: "ORD-9401", customer: "Apex Global Dynamics", gstin: "27AABCA9011K1Z5", subtotal: 292373, tax: 52627, total: 345000, gstRate: 18, taxType: "CGST 9% + SGST 9%", gateway: "Razorpay UPI", awb: "DLV-88412093", courier: "Delhivery Air", date: "04 Nov 2026", weight: "2.4 kg", pin: "400001", address: "Plot 18, MIDC Andheri East, Mumbai, MH 400093", status: "Paid" },
+    { id: "INV-2026-1002", orderId: "ORD-9402", customer: "BlueSky Media Corp", gstin: "29AAACB7412D1ZT", subtotal: 108475, tax: 19525, total: 128000, gstRate: 18, taxType: "IGST 18%", gateway: "Cashfree NEFT", awb: "SHP-44109281", courier: "Shiprocket", date: "04 Nov 2026", weight: "1.8 kg", pin: "560001", address: "14th Floor, MG Road Tech Park, Bengaluru, KA 560001", status: "Paid" },
+    { id: "INV-2026-1003", orderId: "ORD-9403", customer: "Cedar Ridge Health", gstin: "27AAACC1122P1Z2", subtotal: 586441, tax: 105559, total: 692000, gstRate: 18, taxType: "CGST 9% + SGST 9%", gateway: "Corporate Net-30", awb: "BLD-99210445", courier: "Blue Dart", date: "03 Nov 2026", weight: "6.2 kg", pin: "411001", address: "Tower 4, Koregaon Park, Pune, MH 411001", status: "Paid" },
+    { id: "INV-2026-1004", orderId: "ORD-9404", customer: "Dovetail Interiors Ltd", gstin: "36AAACD5501R1Z9", subtotal: 38136, tax: 6864, total: 45000, gstRate: 18, taxType: "IGST 18%", gateway: "PhonePe Business", awb: "NXS-44109920", courier: "Delhivery Surface", date: "03 Nov 2026", weight: "3.1 kg", pin: "500081", address: "Cyber Towers Rd, HITEC City, Hyderabad, TS 500081", status: "Pending" },
+    { id: "INV-2026-1005", orderId: "ORD-9405", customer: "Evergreen Logistics", gstin: "33AAACE2288F1Z4", subtotal: 177966, tax: 32034, total: 210000, gstRate: 18, taxType: "IGST 18%", gateway: "Stripe Intl", awb: "DHL-77120311", courier: "DHL Express", date: "02 Nov 2026", weight: "4.5 kg", pin: "600002", address: "Spencer Plaza Wing B, Mount Road, Chennai, TN 600002", status: "Paid" },
+    { id: "INV-2026-1006", orderId: "ORD-9407", customer: "Garrison Security", gstin: "32AAACG8820H1Z7", subtotal: 411017, tax: 73983, total: 485000, gstRate: 18, taxType: "IGST 18%", gateway: "Razorpay NetBanking", awb: "DLV-55019283", courier: "Delhivery Surface", date: "01 Nov 2026", weight: "5.0 kg", pin: "682001", address: "Infopark Phase 2, Kakkanad, Kochi, KL 682030", status: "Paid" }
 ];
 
 const MockShippingPartnersData = [

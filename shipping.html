@@ -26,7 +26,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -111,7 +111,7 @@
                 <section class="card-panel" aria-label="Shipping Zones">
                     <div class="card-panel-header">
                         <div>
-                            <h2 class="panel-title">Domestic &amp; International Shipping Zones (INR â‚¹)</h2>
+                            <h2 class="panel-title">Domestic &amp; International Shipping Zones (INR ₹)</h2>
                             <p class="panel-subtitle">Pincode slab freight rates, free shipping order thresholds, and COD collection charges</p>
                         </div>
                     </div>
@@ -170,8 +170,8 @@
                             <input type="text" id="shp-pin" class="form-input" value="400001" required>
                         </div>
                         <div class="form-group">
-                            <label for="shp-rate" class="form-label">Base Rate (INR â‚¹ / 500g)</label>
-                            <input type="text" id="shp-rate" class="form-input" value="â‚¹48" required>
+                            <label for="shp-rate" class="form-label">Base Rate (INR ₹ / 500g)</label>
+                            <input type="text" id="shp-rate" class="form-input" value="₹48" required>
                         </div>
                     </div>
                     <div class="form-group" style="margin-top: 12px;">
@@ -201,16 +201,16 @@
             <form id="zone-form" novalidate>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="zn-rate" class="form-label">Weight Rate (INR â‚¹)</label>
+                        <label for="zn-rate" class="form-label">Weight Rate (INR ₹)</label>
                         <input type="text" id="zn-rate" class="form-input" required>
                     </div>
                     <div class="form-grid-2">
                         <div class="form-group">
-                            <label for="zn-free" class="form-label">Free Shipping Above (â‚¹)</label>
+                            <label for="zn-free" class="form-label">Free Shipping Above (₹)</label>
                             <input type="text" id="zn-free" class="form-input" required>
                         </div>
                         <div class="form-group">
-                            <label for="zn-cod" class="form-label">COD Surcharge (â‚¹)</label>
+                            <label for="zn-cod" class="form-label">COD Surcharge (₹)</label>
                             <input type="text" id="zn-cod" class="form-input" required>
                         </div>
                     </div>
@@ -312,7 +312,7 @@
                 if (!p) return;
                 openDetailModal({
                     title: p.name,
-                    subtitle: `${p.region} â€¢ ${p.id}`,
+                    subtitle: `${p.region} • ${p.id}`,
                     badge: p.active ? "Active" : "Paused",
                     badgeClass: p.active ? "badge-success" : "badge-neutral",
                     fields: [

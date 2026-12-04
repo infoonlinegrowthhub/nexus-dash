@@ -18,7 +18,7 @@
     <link rel="preload" as="style" href="css/styles.css">
     <link rel="stylesheet" href="css/styles.css">
 
-    <!-- CDN Libraries: Lucide Icons & Chart.js -->
+    <!-- Pinned CDN Libraries: Lucide Icons & Chart.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/1.86.0/lucide.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
@@ -35,7 +35,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -149,10 +149,75 @@
                     </div>
                 </section>
 
-                <!-- 6 KPI METRICS GRID -->
+                <!-- 6 KPI METRICS GRID (Pre-rendered for Zero CLS) -->
                 <section aria-label="Key Performance Indicators">
                     <div class="kpi-grid" id="kpi-cards-grid">
-                        <!-- Rendered dynamically from data/mock.js -->
+                        <div class="kpi-card" id="kpi-total-users">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-primary"><i data-lucide="users" style="width: 17px; height: 17px;"></i></div>
+                                <span class="kpi-trend-pill up"><i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +12.4%</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value">24,582</div>
+                                <div class="kpi-label">Total Users</div>
+                                <div class="kpi-caption">vs previous 30 days</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card" id="kpi-active-sessions">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-info"><i data-lucide="activity" style="width: 17px; height: 17px;"></i></div>
+                                <span class="kpi-trend-pill up"><i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +5.8%</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value">1,842</div>
+                                <div class="kpi-label">Active Sessions</div>
+                                <div class="kpi-caption">Current live buyers</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card" id="kpi-revenue">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-teal"><i data-lucide="indian-rupee" style="width: 17px; height: 17px;"></i></div>
+                                <span class="kpi-trend-pill up"><i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +18.2%</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value">₹48,25,000</div>
+                                <div class="kpi-label">Net Revenue</div>
+                                <div class="kpi-caption">Monthly recurring &amp; orders</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card" id="kpi-new-orders">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-warning"><i data-lucide="shopping-bag" style="width: 17px; height: 17px;"></i></div>
+                                <span class="kpi-trend-pill down"><i data-lucide="trending-down" style="width: 12px; height: 12px;"></i> -2.1%</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value">624</div>
+                                <div class="kpi-label">New Orders</div>
+                                <div class="kpi-caption">Processed this week</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card" id="kpi-open-tasks">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-purple"><i data-lucide="check-square" style="width: 17px; height: 17px;"></i></div>
+                                <span class="kpi-trend-pill up"><i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +4</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value">38</div>
+                                <div class="kpi-label">Open Tasks</div>
+                                <div class="kpi-caption">12 high priority</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card" id="kpi-pending-items">
+                            <div class="kpi-card-header">
+                                <div class="kpi-icon-box tone-danger"><i data-lucide="truck" style="width: 17px; height: 17px;"></i></div>
+                                <span class="kpi-trend-pill down"><i data-lucide="trending-down" style="width: 12px; height: 12px;"></i> -8%</span>
+                            </div>
+                            <div class="kpi-card-body">
+                                <div class="kpi-value">17</div>
+                                <div class="kpi-label">Pending Dispatch</div>
+                                <div class="kpi-caption">Awaiting AWB pickup</div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -325,7 +390,7 @@
                                 <span class="badge badge-info">Commerce</span>
                             </div>
                             <h3 class="template-page-title">Orders</h3>
-                            <p class="template-page-desc">Order ledger in INR (â‚¹) with UPI/Razorpay methods, status filters, and CSV export.</p>
+                            <p class="template-page-desc">Order ledger in INR (₹) with UPI/Razorpay methods, status filters, and CSV export.</p>
                             <a href="orders.html" class="template-page-link"><span>Open View</span> <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></a>
                         </div>
 
@@ -641,7 +706,9 @@
     <script src="js/charts.js"></script>
     <script src="js/app.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
+        function initDashboardHome() {
+            if (window.__dashboardInited) return;
+            window.__dashboardInited = true;
             // Render KPI cards
             const kpiContainer = document.getElementById("kpi-cards-grid");
             if (kpiContainer && typeof KpiMetricsData !== "undefined") {
@@ -704,7 +771,7 @@
                             <td data-label="Activity" style="font-weight: 600;">${item.title}</td>
                             <td data-label="Category" class="cell-nowrap">${item.category}</td>
                             <td data-label="Account" class="cell-nowrap">${item.account}</td>
-                            <td data-label="Budget (â‚¹)" class="cell-nowrap" style="font-weight: 700;">${item.budget}</td>
+                            <td data-label="Budget (₹)" class="cell-nowrap" style="font-weight: 700;">${item.budget}</td>
                             <td data-label="Status" class="cell-nowrap"><span class="badge ${badgeClass}">${item.status}</span></td>
                             <td data-label="Actions" class="cell-nowrap" style="text-align: right;">
                                 <div class="action-btn-group" style="justify-content: flex-end;">
@@ -802,7 +869,12 @@
             // Initialize Lucide & Charts
             if (window.lucide) window.lucide.createIcons();
             if (typeof initCharts === "function") initCharts();
-        });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initDashboardHome);
+        } else {
+            initDashboardHome();
+        }
     </script>
 </body>
 </html>

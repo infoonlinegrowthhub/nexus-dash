@@ -31,7 +31,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -261,7 +261,7 @@
                 }
                 if (threadAvatar) threadAvatar.textContent = activeConv.avatar;
                 if (threadName) threadName.textContent = activeConv.name;
-                if (threadStatus) threadStatus.textContent = `Active now â€¢ ${activeConv.role || "Contact"}`;
+                if (threadStatus) threadStatus.textContent = `Active now • ${activeConv.role || "Contact"}`;
 
                 const messages = (MockMessagesData.threads && MockMessagesData.threads[activeConv.id]) || [];
                 let threadHtml = "";

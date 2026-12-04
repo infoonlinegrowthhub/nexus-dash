@@ -57,7 +57,7 @@ Need custom enterprise features, bespoke ERP/CRM development, full-stack web app
 | | **Product Studio** | [`product-editor.html`](product-editor.html) | Full-page SKU workspace with INR MRP/Cost/Margin%/GST/HSN, variants table, Quill.js & `Product` JSON-LD |
 | | **Categories** | [`categories.html`](categories.html) | Product & Blog taxonomy cards with `.cat-thumb` preview images, parent slug, SEO meta & full CRUD |
 | | **Coupons & Promos** | [`coupons.html`](coupons.html) | INR flat/percentage coupons, min cart spend rules, `.usage-progress` redemption bar, CSV & CRUD |
-| | **GST Invoices & Labels** | [`invoices.html`](invoices.html) | Printable A4 CGST/SGST/IGST Tax Invoice & `4×6` Barcode Courier Label preview (`@media print`) + CRUD |
+| | **GST Invoices & Labels** | [`invoices.html`](invoices.html) | Dual-tab GST Tax Invoice A4 &amp; `4×6` SVG Barcode Label printing (`.print-active`), GST Tax Slabs CRUD &amp; Seller stamp upload |
 | | **Shipping & Logistics** | [`shipping.html`](shipping.html) | Shiprocket, Delhivery, Blue Dart, DTDC, DHL & FedEx toggles + INR zone weight-rate table CRUD |
 | | **Payment Gateways** | [`payments.html`](payments.html) | Razorpay, Cashfree, PhonePe, Paytm UPI, COD & Stripe key modals + live INR/USD currency switcher |
 | **Operations** | **Campaigns** | [`campaigns.html`](campaigns.html) | Search/filter bar, INR `.entity-card` outreach items, toggles, View/Edit/Delete & Quill modal |
@@ -105,6 +105,7 @@ nexus-dash/
 │   ├── editor.js        # Quill.js 2.0.2 wrapper with character/word counters & hidden input sync
 │   ├── forms.js         # Client-side form validation with accessible error states
 │   ├── menu.js          # Sidebar 6-group menu config with sub-editor aliases
+│   ├── media.js         # Client drag-and-drop image compressor & offline SVG barcode generator
 │   ├── modals.js        # Accessible modal dialogs with flex scroll, focus trap & Escape key
 │   ├── tables.js        # DataTable engine (search, sort, pagination, multi-select, CSV export)
 │   └── toast.js         # GPU-composited floating toast notification controller
@@ -163,7 +164,7 @@ Open `config/site.js` and modify `SiteConfig`:
 ```javascript
 const SiteConfig = {
     appName: "Nexus Dash",
-    appSubtitle: "Enterprise Commerce & Ops",
+    appSubtitle: "Commerce & Ops",
     brandDomain: "nexusdash.in",
     canonicalOrigin: "https://nexusdash.in",
     legalEntityName: "Online Growth Hub Pvt. Ltd.",

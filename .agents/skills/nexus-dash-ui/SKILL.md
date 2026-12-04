@@ -65,7 +65,7 @@ Use this skill to reproduce the **exact Nexus Dash UI/UX** in any web project or
 
 4. **Mandatory SEO, AI Search (GEO), Core Web Vitals & Security Architecture**
    - **GEO & LLM Readiness:** Inject dynamic JSON-LD `@graph` (`Organization`, `WebSite`, `WebPage`, `Product`, `BlogPosting`) via `injectDynamicKnowledgeGraph()` (`js/app.js`), maintain `/llms.txt`, and allow `GPTBot`, `ClaudeBot`, `PerplexityBot`, and `Google-Extended` in `/robots.txt`.
-   - **Core Web Vitals (`CLS = 0.000`, `LCP < 1.5s`):** Put `fetchpriority="high"`, `decoding="async"`, explicit `width`/`height` on primary visual/LCP images, animate only GPU-composited `transform: translate3d` + `opacity`, and declare `contain: layout paint; will-change: transform;` on `.toast-container` and `.auth-theme-toggle`.
+   - **Core Web Vitals (`CLS = 0.000`, `LCP < 1.5s`):** Pre-render above-the-fold KPI cards synchronously, keep `[data-lucide]` pre-sized in `css/styles.css` (`16px×16px` / `18px×18px`) so icon hydration causes `0px` shift, declare explicit `.chart-wrapper`/`.donut-wrapper` heights, omit `-webkit-font-smoothing: antialiased` on `body` (crisp Windows legibility), animate only `transform: translate3d` + `opacity`, and declare `contain: layout paint; will-change: transform;` on `.toast-container` and `.auth-theme-toggle`.
    - **Security & Gone URLs:** Guard every `localStorage` / `navigator.serviceWorker` call in `try { ... } catch (e) {}`, enforce single canonical domain 301 redirect and `Options -Indexes` (`.htaccess.example` / `nginx.conf.example`), block `.env`/`.git`/`config/`, and return HTTP `410 Gone` (`410.html`) for permanently retired URLs.
 
 5. **Consistent Script Stack & Full-CRUD Patterns**
@@ -75,9 +75,10 @@ Use this skill to reproduce the **exact Nexus Dash UI/UX** in any web project or
      - `js/modals.js` -> `openModal(id)`, `closeModal(id)`, `confirmAction(title, msg, cb)`, `openDetailModal({ title, subtitle, badge, badgeClass, fields, htmlContent })`
      - `js/forms.js` -> `setupFormValidation(selector, onSuccess)`
      - `js/tables.js` -> `new DataTableController(...)` + `setData(newData)` for live CRUD table updates (server-rendered frameworks reuse the same `.table-responsive-wrapper`, `.data-table`, `td[data-label]`, and `.table-pagination-footer` markup)
-     - `js/editor.js` -> `initEditor(selector, options)` (for Quill.js `2.0.2` rich text fields; requires pinned cdnjs CSS/JS)
+     - `js/editor.js` -> `initEditor(selector, options)` (for Quill.js `2.0.2` rich text + inline uploaded image embedding)
+     - `js/media.js` -> `NexusMedia.optimizeImageFile()`, `NexusMedia.bindDropzone()`, `NexusMedia.renderBarcodeSvg()` (multi-image drag-and-drop upload, canvas compression & offline `4×6` vector AWB barcodes)
      - `js/charts.js` -> `initCharts()`, `initAnalyticsCharts(periodKey)`, `updateAnalyticsPeriod(periodKey)`, `refreshChartsTheme()` (requires pinned Chart.js `4.4.1`)
-     - `js/app.js` -> theme toggle, `formatCurrency()`, `injectDynamicKnowledgeGraph()`, `localStorage` branding persistence (`try/catch` guarded), mobile drawer, user dropdown, global topbar search
+     - `js/app.js` -> synchronous `initNexusApp()`, theme toggle, `formatCurrency()`, `injectDynamicKnowledgeGraph()`, `localStorage` branding/avatar/logo persistence (`try/catch` guarded), mobile drawer, user dropdown, global topbar search
    - **Important for Backend Frameworks (Laravel, CodeIgniter, PHP, Django):** When rendering sidebar links dynamically from server routes instead of static HTML URLs, omit `js/menu.js` (or keep `renderSidebarNavigation` disabled) and render `.sidebar-group` -> `.sidebar-menu-list` -> `.sidebar-link` directly in your server layout partial with `.active` applied to the matching route!
    - **Edit-In-Place Rule:** Never let an Edit flow reuse Create submit logic without tracking an `editingId` state (or `?id=` query param in `product-editor.html` / `post-editor.html`) backed by `NexusStore.load/save`!
 

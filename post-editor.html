@@ -29,7 +29,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -141,10 +141,13 @@
                         <div class="editor-side-column editor-sidebar-sticky">
                             <section class="card-panel">
                                 <div class="card-panel-header">
-                                    <h2 class="panel-title">Publishing &amp; Category</h2>
+                                    <h2 class="panel-title">Publishing, Category &amp; Featured Media</h2>
                                 </div>
                                 <div class="form-group">
-                                    <label for="be-category" class="form-label">Blog Category</label>
+                                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                                        <label for="be-category" class="form-label">Blog Category</label>
+                                        <a href="categories.html" style="font-size:0.74rem; color:var(--color-primary-text); font-weight:600; margin-bottom:6px;">Manage &rarr;</a>
+                                    </div>
                                     <select id="be-category" class="form-select-ctrl"></select>
                                 </div>
                                 <div class="form-grid-2">
@@ -161,8 +164,16 @@
                                     </div>
                                 </div>
                                 <div class="form-group" style="margin-top: 12px;">
-                                    <label for="be-image" class="form-label">Featured LCP Image URL</label>
-                                    <input type="text" id="be-image" class="form-input" value="assets/images/product-placeholder.svg">
+                                    <label class="form-label">Featured LCP Hero Image (Upload or URL)</label>
+                                    <div class="media-dropzone" id="be-media-dropzone" role="button" tabindex="0" aria-label="Upload featured blog image" style="padding: 14px 12px;">
+                                        <input type="file" id="be-image-file" accept="image/*" hidden>
+                                        <div class="media-dropzone-icon"><i data-lucide="upload-cloud" style="width: 17px; height: 17px;"></i></div>
+                                        <div style="font-weight: 600; font-size: 0.82rem; color: var(--color-text-main);">Click or drop Featured Image</div>
+                                        <div style="font-size: 0.72rem; color: var(--color-text-subtle);">Auto-compressed PNG/JPG/WebP/SVG</div>
+                                    </div>
+                                    <input type="text" id="be-image" class="form-input" value="assets/images/product-placeholder.svg" placeholder="Or paste featured image URL..." style="margin-top: 8px;">
+                                    <input type="text" id="be-image-alt" class="form-input" placeholder="Featured image alt text..." style="margin-top: 8px;">
+                                    <img id="be-img-preview" src="assets/images/product-placeholder.svg" alt="Featured article visual" width="320" height="148" fetchpriority="high" decoding="async" class="product-card-img" style="margin-top: 10px;">
                                 </div>
                             </section>
 
@@ -206,6 +217,7 @@
     <script src="js/toast.js"></script>
     <script src="js/modals.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/editor.js"></script>
     <script src="js/app.js"></script>
     <script>
@@ -249,6 +261,8 @@
                     document.getElementById("be-author").value = found.author || "Admin User";
                     document.getElementById("be-status").value = found.status || "Published";
                     document.getElementById("be-image").value = found.image || "assets/images/product-placeholder.svg";
+                    document.getElementById("be-image-alt").value = found.imageAlt || found.title || "";
+                    document.getElementById("be-img-preview").src = found.image || "assets/images/product-placeholder.svg";
                     document.getElementById("be-seo-title").value = found.seoTitle || "";
                     document.getElementById("be-seo-desc").value = found.seoDesc || "";
                     if (found.category) {
@@ -269,6 +283,24 @@
                 syncSchema();
             });
             ["be-slug", "be-author"].forEach(id => document.getElementById(id).addEventListener("input", syncSchema));
+            document.getElementById("be-image").addEventListener("input", (e) => {
+                document.getElementById("be-img-preview").src = e.target.value || "assets/images/product-placeholder.svg";
+            });
+            NexusMedia.bindDropzone({
+                zoneId: "be-media-dropzone",
+                inputId: "be-image-file",
+                maxWidth: 1100,
+                onFilesProcessed: (files) => {
+                    const first = files[0];
+                    if (!first) return;
+                    document.getElementById("be-image").value = first.url;
+                    document.getElementById("be-img-preview").src = first.url;
+                    if (!document.getElementById("be-image-alt").value.trim()) {
+                        document.getElementById("be-image-alt").value = first.alt;
+                    }
+                    showToast("Uploaded featured blog hero image cleanly", "success");
+                }
+            });
             syncSchema();
 
             setupFormValidation("#post-studio-form", () => {
@@ -287,7 +319,8 @@
                     views: editId ? (posts.find(p => p.id === editId)?.views || "0") : "0",
                     date: "Today",
                     readingTime: readMins,
-                    image: document.getElementById("be-image").value.trim(),
+                    image: document.getElementById("be-image").value.trim() || "assets/images/product-placeholder.svg",
+                    imageAlt: document.getElementById("be-image-alt").value.trim(),
                     seoTitle: document.getElementById("be-seo-title").value.trim(),
                     seoDesc: document.getElementById("be-seo-desc").value.trim(),
                     body: editor ? editor.root.innerHTML : ""

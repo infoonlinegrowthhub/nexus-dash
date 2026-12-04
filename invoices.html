@@ -26,7 +26,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -95,15 +95,15 @@
                 <section class="page-header" aria-label="Invoices Header">
                     <div>
                         <h1 class="page-header-title">Billing, GST Invoices &amp; Shipping Labels</h1>
-                        <p class="page-header-subtitle">INR (â‚¹) B2B/B2C tax invoices with CGST/SGST/IGST split &amp; 4Ã—6 courier barcode labels</p>
+                        <p class="page-header-subtitle">INR (₹) GST tax invoices, dynamic GST slabs manager &amp; printable 4×6 courier barcode labels</p>
                     </div>
                     <div class="page-header-actions">
                         <button type="button" class="btn-secondary" id="btn-export-inv-csv">
-                            <i data-lucide="download" style="width: 15px;"></i>
+                            <i data-lucide="download" style="width: 15px; height: 15px;"></i>
                             <span>Export GSTR-1 CSV</span>
                         </button>
                         <button type="button" class="btn-primary" id="btn-open-new-invoice">
-                            <i data-lucide="plus" style="width: 15px;"></i>
+                            <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
                             <span>Generate Invoice</span>
                         </button>
                     </div>
@@ -118,17 +118,17 @@
                                 <span class="badge badge-success">Paid</span>
                             </div>
                             <div class="kpi-card-body">
-                                <div class="kpi-value" id="inv-kpi-collected">â‚¹0</div>
+                                <div class="kpi-value" id="inv-kpi-collected">₹0</div>
                                 <div class="kpi-label">Collected Invoices</div>
                             </div>
                         </div>
                         <div class="kpi-card">
                             <div class="kpi-card-header">
                                 <div class="kpi-icon-box tone-purple"><i data-lucide="percent"></i></div>
-                                <span class="badge badge-info">18% GST</span>
+                                <span class="badge badge-info" id="inv-kpi-slab-badge">GST Active</span>
                             </div>
                             <div class="kpi-card-body">
-                                <div class="kpi-value" id="inv-kpi-gst">â‚¹0</div>
+                                <div class="kpi-value" id="inv-kpi-gst">₹0</div>
                                 <div class="kpi-label">Output GST Collected</div>
                             </div>
                         </div>
@@ -138,7 +138,7 @@
                                 <span class="badge badge-warning">Due</span>
                             </div>
                             <div class="kpi-card-body">
-                                <div class="kpi-value" id="inv-kpi-pending">â‚¹0</div>
+                                <div class="kpi-value" id="inv-kpi-pending">₹0</div>
                                 <div class="kpi-label">Pending Clearance</div>
                             </div>
                         </div>
@@ -155,38 +155,131 @@
                     </div>
                 </section>
 
-                <!-- INVOICES LEDGER TABLE -->
-                <section class="card-panel" aria-label="Invoices Table">
-                    <div class="table-toolbar">
-                        <div class="table-toolbar-left">
-                            <div class="table-search-box">
-                                <i data-lucide="search" class="table-search-icon"></i>
-                                <input type="text" id="inv-search-input" class="table-search-input" placeholder="Search invoice #, order #, customer, GSTIN, AWB..." aria-label="Filter invoices">
+                <!-- DUAL-TAB WORKSPACE: INVOICES & LABELS | GST TAX SLABS & SELLER CONFIG -->
+                <section class="tab-container card-panel" aria-label="Billing and GST Slabs Workspace">
+                    <div class="tab-navigation" role="tablist">
+                        <button type="button" class="tab-btn active" data-tab-target="tab-invoices" role="tab" aria-selected="true">Invoices &amp; 4×6 Labels</button>
+                        <button type="button" class="tab-btn" data-tab-target="tab-tax-slabs" role="tab" aria-selected="false">GST Tax Slabs &amp; Config</button>
+                    </div>
+
+                    <!-- TAB 1: INVOICES LEDGER -->
+                    <div class="tab-pane active" id="tab-invoices" role="tabpanel">
+                        <div class="table-toolbar">
+                            <div class="table-toolbar-left">
+                                <div class="table-search-box">
+                                    <i data-lucide="search" class="table-search-icon"></i>
+                                    <input type="text" id="inv-search-input" class="table-search-input" placeholder="Search invoice #, order #, customer, GSTIN, AWB..." aria-label="Filter invoices">
+                                </div>
+                                <select id="inv-status-filter" class="form-select" aria-label="Filter by invoice status">
+                                    <option value="all">All Statuses</option>
+                                    <option value="Paid">Paid</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
                             </div>
-                            <select id="inv-status-filter" class="form-select" aria-label="Filter by invoice status">
-                                <option value="all">All Statuses</option>
-                                <option value="Paid">Paid</option>
-                                <option value="Pending">Pending</option>
-                            </select>
+                        </div>
+
+                        <div class="table-responsive-wrapper">
+                            <table class="data-table" id="invoices-table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice #</th>
+                                        <th>Customer &amp; GSTIN</th>
+                                        <th>Order / AWB</th>
+                                        <th>Taxable (₹)</th>
+                                        <th>GST Tax (₹)</th>
+                                        <th>Grand Total (₹)</th>
+                                        <th>Status</th>
+                                        <th style="text-align: right;">Print &amp; Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoices-tbody"></tbody>
+                            </table>
                         </div>
                     </div>
 
-                    <div class="table-responsive-wrapper">
-                        <table class="data-table" id="invoices-table">
-                            <thead>
-                                <tr>
-                                    <th>Invoice #</th>
-                                    <th>Customer &amp; GSTIN</th>
-                                    <th>Order / AWB</th>
-                                    <th>Taxable (â‚¹)</th>
-                                    <th>GST (â‚¹)</th>
-                                    <th>Grand Total (â‚¹)</th>
-                                    <th>Status</th>
-                                    <th style="text-align: right;">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="invoices-tbody"></tbody>
-                        </table>
+                    <!-- TAB 2: GST TAX SLABS & SELLER CONFIG -->
+                    <div class="tab-pane" id="tab-tax-slabs" role="tabpanel">
+                        <div class="settings-grid-2" style="align-items: start;">
+                            <!-- Tax Slabs Table CRUD -->
+                            <div style="min-width: 0;">
+                                <div class="card-panel-header">
+                                    <div>
+                                        <h2 class="panel-title">GST Tax Slabs (India &amp; Global)</h2>
+                                        <p class="panel-subtitle">Changes sync automatically to Product Studio &amp; Invoice generation</p>
+                                    </div>
+                                    <button type="button" class="btn-primary btn-sm" id="btn-add-tax-slab">
+                                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                                        <span>Add Slab</span>
+                                    </button>
+                                </div>
+                                <div class="table-responsive-wrapper">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Tax Slab</th>
+                                                <th>Rate</th>
+                                                <th>CGST / SGST</th>
+                                                <th>Status</th>
+                                                <th style="text-align: right;">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tax-slabs-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Seller Invoice & Tax Config Form -->
+                            <form id="tax-config-form" novalidate class="settings-stack">
+                                <div class="card-panel-header" style="margin-bottom: 4px;">
+                                    <div>
+                                        <h2 class="panel-title">Seller Tax Profile &amp; Stamp</h2>
+                                        <p class="panel-subtitle">Displayed on A4 Tax Invoices &amp; 4×6 return labels</p>
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="tc-legal" class="form-label">Legal Entity Name</label>
+                                        <input type="text" id="tc-legal" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tc-gstin" class="form-label">Seller GSTIN</label>
+                                        <input type="text" id="tc-gstin" class="form-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="tc-state" class="form-label">Origin State Code</label>
+                                        <input type="text" id="tc-state" class="form-input" value="27 - Maharashtra" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tc-mode" class="form-label">Catalog Pricing Mode</label>
+                                        <select id="tc-mode" class="form-select-ctrl">
+                                            <option value="inclusive">GST Inclusive (MRP)</option>
+                                            <option value="exclusive">GST Exclusive (+GST)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tc-address" class="form-label">Registered Warehouse &amp; Return Address</label>
+                                    <input type="text" id="tc-address" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Authorized Signatory / Company Stamp</label>
+                                    <div class="inline-preview-row">
+                                        <img id="tc-sig-preview" src="assets/images/product-placeholder.svg" alt="Signature preview" class="inline-preview-box">
+                                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                            <input type="file" id="tc-sig-file" accept="image/*" hidden>
+                                            <button type="button" class="btn-secondary btn-sm" id="tc-sig-upload-btn">
+                                                <i data-lucide="upload" style="width:14px;"></i>
+                                                <span>Upload Signature</span>
+                                            </button>
+                                            <button type="button" class="btn-secondary btn-sm" id="tc-sig-reset-btn">Clear</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary" style="align-self: flex-start;">Save Tax &amp; Seller Profile</button>
+                            </form>
+                        </div>
                     </div>
                 </section>
             </main>
@@ -204,7 +297,7 @@
 
     <!-- GENERATE / EDIT INVOICE MODAL -->
     <div class="modal-overlay" id="modal-invoice" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="modal-dialog" style="max-width: 580px;">
+        <div class="modal-dialog" style="max-width: 620px;">
             <div class="modal-header">
                 <h3 class="modal-title" id="inv-modal-title">Generate Tax Invoice</h3>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
@@ -217,7 +310,7 @@
                             <input type="text" id="inv-customer" class="form-input" required minlength="2">
                         </div>
                         <div class="form-group">
-                            <label for="inv-gstin" class="form-label">Buyer GSTIN</label>
+                            <label for="inv-gstin" class="form-label">Buyer GSTIN (optional for B2C)</label>
                             <input type="text" id="inv-gstin" class="form-input" value="27AABCA9011K1Z5">
                         </div>
                     </div>
@@ -227,8 +320,21 @@
                             <input type="text" id="inv-order" class="form-input" value="ORD-9409" required>
                         </div>
                         <div class="form-group">
-                            <label for="inv-total" class="form-label">Grand Total (â‚¹ INR incl. 18% GST)</label>
+                            <label for="inv-total" class="form-label">Grand Total (₹ INR)</label>
                             <input type="number" id="inv-total" class="form-input" value="59000" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="inv-gst-rate" class="form-label">Applicable GST Slab</label>
+                            <select id="inv-gst-rate" class="form-select-ctrl"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-supply-type" class="form-label">GST Supply Type</label>
+                            <select id="inv-supply-type" class="form-select-ctrl">
+                                <option value="intra">Intra-State (CGST + SGST)</option>
+                                <option value="inter">Inter-State (IGST)</option>
+                            </select>
                         </div>
                     </div>
                     <div class="form-grid-2" style="margin-top: 12px;">
@@ -238,6 +344,7 @@
                                 <option value="Delhivery Air">Delhivery Air</option>
                                 <option value="Shiprocket">Shiprocket</option>
                                 <option value="Blue Dart">Blue Dart</option>
+                                <option value="DTDC Express">DTDC Express</option>
                                 <option value="DHL Express">DHL Express</option>
                             </select>
                         </div>
@@ -249,6 +356,20 @@
                             </select>
                         </div>
                     </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="inv-pin" class="form-label">Destination PIN Code</label>
+                            <input type="text" id="inv-pin" class="form-input" value="400093" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-weight" class="form-label">Shipment Weight</label>
+                            <input type="text" id="inv-weight" class="form-input" value="2.4 kg">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="inv-address" class="form-label">Shipping Address</label>
+                        <input type="text" id="inv-address" class="form-input" value="Plot 18, MIDC East, Mumbai, MH 400093" required>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
@@ -258,18 +379,67 @@
         </div>
     </div>
 
+    <!-- ADD / EDIT TAX SLAB MODAL -->
+    <div class="modal-overlay" id="modal-tax-slab" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="slab-modal-title">Add GST Tax Slab</h3>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
+            </div>
+            <form id="tax-slab-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="slab-name" class="form-label">Tax Slab Label</label>
+                        <input type="text" id="slab-name" class="form-input" placeholder="e.g. GST 18% Standard" required minlength="2">
+                    </div>
+                    <div class="form-grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="slab-rate" class="form-label">Total Tax Rate (%)</label>
+                            <input type="number" id="slab-rate" class="form-input" min="0" max="100" step="0.5" value="18" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="slab-split" class="form-label">Auto Split Preview</label>
+                            <input type="text" id="slab-split" class="form-input" value="CGST 9% + SGST 9% / IGST 18%" readonly>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="slab-hsn" class="form-label">Applicable HSN / SAC Category</label>
+                        <input type="text" id="slab-hsn" class="form-input" placeholder="e.g. IT Hardware & SaaS" required>
+                    </div>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; margin-top:12px; cursor:pointer;">
+                        <input type="checkbox" id="slab-default" style="width:16px; height:16px; accent-color:var(--color-primary);">
+                        <span>Set as Default Store Tax Slab</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-primary">Save Tax Slab</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- PRINT INVOICE / AWB LABEL PREVIEW MODAL -->
     <div class="modal-overlay" id="modal-print-sheet" role="dialog" aria-modal="true" aria-hidden="true">
-        <div class="modal-dialog" style="max-width: 660px;">
+        <div class="modal-dialog" style="max-width: 720px;">
             <div class="modal-header no-print">
                 <h3 class="modal-title" id="print-sheet-title">Tax Invoice Preview</h3>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Close modal">&times;</button>
             </div>
-            <div class="modal-body" id="print-sheet-body"></div>
+            <div class="modal-body">
+                <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+                    <div class="notification-filter-pills" style="margin:0;">
+                        <button type="button" class="filter-pill active" id="sheet-mode-invoice">A4 GST Tax Invoice</button>
+                        <button type="button" class="filter-pill" id="sheet-mode-label">4×6 Shipping Label</button>
+                    </div>
+                    <span style="font-size:0.76rem; color:var(--color-text-subtle);">Prints only the active sheet cleanly (UI chrome hidden)</span>
+                </div>
+                <div id="print-sheet-body"></div>
+            </div>
             <div class="modal-footer no-print">
                 <button type="button" class="btn-secondary" data-close-modal>Close</button>
-                <button type="button" class="btn-primary" onclick="window.print()">
-                    <i data-lucide="printer" style="width: 15px;"></i>
+                <button type="button" class="btn-primary" id="btn-trigger-print">
+                    <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
                     <span>Print / Save PDF</span>
                 </button>
             </div>
@@ -282,25 +452,60 @@
     <script src="js/toast.js"></script>
     <script src="js/modals.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const invoices = NexusStore.load("invoices", MockInvoicesData);
+            const taxSlabs = NexusStore.load("tax_slabs", MockTaxSlabsData);
+            const taxConfig = NexusStore.load("tax_config", MockTaxConfig);
+
             const tbody = document.getElementById("invoices-tbody");
+            const slabsTbody = document.getElementById("tax-slabs-tbody");
             const searchInput = document.getElementById("inv-search-input");
             const statusFilter = document.getElementById("inv-status-filter");
+            const invGstSelect = document.getElementById("inv-gst-rate");
+            const printModal = document.getElementById("modal-print-sheet");
+
             let editingInvId = null;
+            let editingSlabId = null;
+            let currentSheetId = null;
+            let currentSheetMode = "invoice";
+
+            function populateGstSlabSelect() {
+                const active = taxSlabs.filter(s => s.active !== false);
+                const list = active.length ? active : MockTaxSlabsData;
+                invGstSelect.innerHTML = list.map(s =>
+                    `<option value="${s.rate}" ${s.isDefault ? "selected" : ""}>${s.rate}% — ${s.name}</option>`
+                ).join("");
+            }
+
+            function calculateTaxBreakdown(total, gstRate, supplyType) {
+                const rate = Number(gstRate) || 0;
+                const grandTotal = Number(total) || 0;
+                const taxable = rate > 0 ? Math.round(grandTotal / (1 + rate / 100)) : grandTotal;
+                const taxAmt = grandTotal - taxable;
+                const half = (rate / 2).toFixed(1).replace(/\.0$/, "");
+                const label = supplyType === "inter"
+                    ? `IGST ${rate}%`
+                    : `CGST ${half}% + SGST ${half}%`;
+                return { taxable, taxAmt, rate, label, halfTax: Math.round(taxAmt / 2) };
+            }
 
             function syncStats() {
                 const paidTotal = invoices.filter(i => i.status === "Paid").reduce((s, i) => s + Number(i.total), 0);
                 const pendingTotal = invoices.filter(i => i.status !== "Paid").reduce((s, i) => s + Number(i.total), 0);
                 const gstTotal = invoices.reduce((s, i) => s + Number(i.tax), 0);
                 const readyAwb = invoices.filter(i => i.awb && i.awb !== "Pending").length;
+                const defaultSlab = taxSlabs.find(s => s.isDefault) || taxSlabs[0];
 
                 document.getElementById("inv-kpi-collected").textContent = formatCurrency(paidTotal);
                 document.getElementById("inv-kpi-gst").textContent = formatCurrency(gstTotal);
                 document.getElementById("inv-kpi-pending").textContent = formatCurrency(pendingTotal);
                 document.getElementById("inv-kpi-awb").textContent = String(readyAwb);
+                if (defaultSlab) {
+                    document.getElementById("inv-kpi-slab-badge").textContent = `Default ${defaultSlab.rate}%`;
+                }
             }
 
             function renderInvoices() {
@@ -325,13 +530,16 @@
                                 <div class="table-cell-secondary">${inv.courier}: ${inv.awb}</div>
                             </td>
                             <td data-label="Taxable" class="cell-nowrap">${formatCurrency(inv.subtotal)}</td>
-                            <td data-label="GST (18%)" class="cell-nowrap">${formatCurrency(inv.tax)}</td>
-                            <td data-label="Total (â‚¹)" class="cell-nowrap" style="font-weight:700;">${formatCurrency(inv.total)}</td>
+                            <td data-label="GST Tax" class="cell-nowrap">
+                                <div style="font-weight:600;">${formatCurrency(inv.tax)}</div>
+                                <div class="table-cell-secondary">${inv.taxType || "GST 18%"}</div>
+                            </td>
+                            <td data-label="Total (₹)" class="cell-nowrap" style="font-weight:700;">${formatCurrency(inv.total)}</td>
                             <td data-label="Status"><span class="badge ${inv.status === 'Paid' ? 'badge-success' : 'badge-warning'}">${inv.status}</span></td>
                             <td data-label="Actions" style="text-align:right;">
                                 <div class="action-btn-group" style="justify-content:flex-end;">
-                                    <button type="button" class="action-btn action-view" title="View / Print GST Invoice" onclick="printGstInvoice('${inv.id}')"><i data-lucide="file-text" style="width:14px;height:14px;"></i></button>
-                                    <button type="button" class="action-btn action-edit" title="Print 4x6 Shipping Label" onclick="printShippingLabel('${inv.id}')"><i data-lucide="tag" style="width:14px;height:14px;"></i></button>
+                                    <button type="button" class="action-btn action-view" title="Preview / Print A4 GST Invoice" onclick="printGstInvoice('${inv.id}')"><i data-lucide="file-text" style="width:14px;height:14px;"></i></button>
+                                    <button type="button" class="action-btn action-view" style="color:var(--color-info-text); background:var(--color-info-light);" title="Preview / Print 4x6 Barcode Label" onclick="printShippingLabel('${inv.id}')"><i data-lucide="tag" style="width:14px;height:14px;"></i></button>
                                     <button type="button" class="action-btn action-edit" title="Edit Invoice" onclick="editInvoice('${inv.id}')"><i data-lucide="edit-2" style="width:14px;height:14px;"></i></button>
                                     <button type="button" class="action-btn action-delete" title="Delete Invoice" onclick="deleteInvoice('${inv.id}')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
                                 </div>
@@ -343,67 +551,204 @@
                 if (window.lucide) window.lucide.createIcons();
             }
 
-            window.printGstInvoice = (id) => {
-                const inv = invoices.find(x => x.id === id);
+            function renderTaxSlabs() {
+                populateGstSlabSelect();
+                slabsTbody.innerHTML = taxSlabs.map(s => `
+                    <tr>
+                        <td data-label="Tax Slab">
+                            <div style="font-weight:700;">${s.name} ${s.isDefault ? '<span class="badge badge-success" style="margin-left:4px;">Default</span>' : ''}</div>
+                            <div class="table-cell-secondary">${s.hsnGroup}</div>
+                        </td>
+                        <td data-label="Rate" class="cell-nowrap" style="font-weight:700; color:var(--color-primary-text);">${s.rate}%</td>
+                        <td data-label="CGST / SGST" class="cell-nowrap">${s.cgst}% + ${s.sgst}%</td>
+                        <td data-label="Status">
+                            <label class="switch-toggle" aria-label="Toggle tax slab ${s.name}">
+                                <input type="checkbox" class="switch-input" ${s.active !== false ? 'checked' : ''} onchange="toggleSlab('${s.id}', this.checked)">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </td>
+                        <td data-label="Actions" style="text-align:right;">
+                            <div class="action-btn-group" style="justify-content:flex-end;">
+                                <button type="button" class="action-btn action-edit" title="Edit slab" onclick="editSlab('${s.id}')"><i data-lucide="edit-2" style="width:14px;height:14px;"></i></button>
+                                <button type="button" class="action-btn action-delete" title="Delete slab" onclick="deleteSlab('${s.id}')"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            function renderActivePrintSheet() {
+                const inv = invoices.find(x => x.id === currentSheetId);
                 if (!inv) return;
-                document.getElementById("print-sheet-title").textContent = `GST Tax Invoice â€¢ ${inv.id}`;
-                document.getElementById("print-sheet-body").innerHTML = `
-                    <div class="print-invoice-sheet">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--color-border); padding-bottom:14px; margin-bottom:14px;">
-                            <div>
-                                <h2 style="font-size:1.15rem;">TAX INVOICE</h2>
-                                <p style="font-size:0.82rem; color:var(--color-text-muted);">${SiteConfig.legalEntityName || "Online Growth Hub Pvt. Ltd."}</p>
-                                <p style="font-size:0.78rem; color:var(--color-text-subtle);">Seller GSTIN: <strong>${SiteConfig.gstin || "27AABCU9603R1ZM"}</strong></p>
+
+                const isLabel = currentSheetMode === "label";
+                document.getElementById("sheet-mode-invoice").classList.toggle("active", !isLabel);
+                document.getElementById("sheet-mode-label").classList.toggle("active", isLabel);
+
+                const sellerName = taxConfig.legalName || SiteConfig.legalEntityName || "Online Growth Hub Pvt. Ltd.";
+                const sellerGstin = taxConfig.gstin || SiteConfig.gstin || "27AABCU9603R1ZM";
+                const sellerAddress = taxConfig.sellerAddress || "Mumbai, Maharashtra 400051, India";
+                const stateCode = taxConfig.stateCode || SiteConfig.stateCode || "27 - Maharashtra";
+                const isInter = String(inv.taxType || "").includes("IGST");
+                const rateNum = Number(inv.gstRate) || (inv.subtotal > 0 ? Math.round((inv.tax / inv.subtotal) * 100) : 18);
+                const cgstVal = isInter ? 0 : Math.round(inv.tax / 2);
+                const sgstVal = isInter ? 0 : (inv.tax - cgstVal);
+                const igstVal = isInter ? inv.tax : 0;
+
+                if (!isLabel) {
+                    document.getElementById("print-sheet-title").textContent = `A4 GST Tax Invoice • ${inv.id}`;
+                    const logoImg = SiteConfig.brandLogo ? `<img src="${SiteConfig.brandLogo}" alt="${sellerName}" style="max-height:42px; width:auto; margin-bottom:6px; object-fit:contain;">` : "";
+                    const sigHtml = SiteConfig.signatureImg
+                        ? `<img src="${SiteConfig.signatureImg}" alt="Authorized Signatory" style="max-height:44px; width:auto; object-fit:contain; margin-left:auto; display:block;">`
+                        : `<div style="height:36px; border-bottom:1px solid #94a3b8; width:160px; margin-left:auto;"></div>`;
+
+                    document.getElementById("print-sheet-body").innerHTML = `
+                        <div class="print-invoice-sheet">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:2px solid #0f172a; padding-bottom:14px; margin-bottom:14px;">
+                                <div>
+                                    ${logoImg}
+                                    <h2 style="font-size:1.15rem; font-weight:800; color:#0f172a; margin:0 0 4px 0;">TAX INVOICE</h2>
+                                    <div style="font-weight:700; color:#0f172a;">${sellerName}</div>
+                                    <div style="font-size:0.78rem; color:#475569;">${sellerAddress}</div>
+                                    <div style="font-size:0.78rem; color:#334155; margin-top:2px;">Seller GSTIN: <strong>${sellerGstin}</strong> &bull; State: <strong>${stateCode}</strong></div>
+                                </div>
+                                <div style="text-align:right; font-size:0.8rem; color:#0f172a;">
+                                    <div><strong>Invoice #:</strong> ${inv.id}</div>
+                                    <div><strong>Date:</strong> ${inv.date}</div>
+                                    <div><strong>Order #:</strong> ${inv.orderId}</div>
+                                    <div><strong>Status:</strong> ${inv.status}</div>
+                                </div>
                             </div>
-                            <div style="text-align:right; font-size:0.82rem;">
-                                <div><strong>Invoice #:</strong> ${inv.id}</div>
-                                <div><strong>Date:</strong> ${inv.date}</div>
-                                <div><strong>Order #:</strong> ${inv.orderId}</div>
+
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:14px; font-size:0.79rem;">
+                                <div>
+                                    <div style="font-size:0.68rem; text-transform:uppercase; font-weight:700; color:#64748b;">Billed &amp; Shipped To</div>
+                                    <div style="font-weight:700; font-size:0.9rem; color:#0f172a;">${inv.customer}</div>
+                                    <div style="color:#475569;">${inv.address || "Verified Commercial Address"} (PIN: ${inv.pin || "400001"})</div>
+                                    <div style="color:#334155; margin-top:2px;">Buyer GSTIN: <strong>${inv.gstin || "B2C Unregistered"}</strong></div>
+                                </div>
+                                <div style="text-align:right;">
+                                    <div style="font-size:0.68rem; text-transform:uppercase; font-weight:700; color:#64748b;">Payment &amp; Dispatch</div>
+                                    <div><strong>Gateway:</strong> ${inv.gateway || "Razorpay UPI"}</div>
+                                    <div><strong>Courier:</strong> ${inv.courier || "Delhivery"} (${inv.awb || "AWB"})</div>
+                                    <div><strong>Reverse Charge:</strong> No</div>
+                                </div>
+                            </div>
+
+                            <table class="invoice-line-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order Ref / Supply Description</th>
+                                        <th>Taxable Value</th>
+                                        <th>CGST</th>
+                                        <th>SGST</th>
+                                        <th>IGST</th>
+                                        <th style="text-align:right;">Line Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <strong>Fulfilled Order ${inv.orderId}</strong><br>
+                                            <span style="font-size:0.72rem; color:#475569;">GST Classification: ${inv.taxType || ("GST " + rateNum + "%")}</span>
+                                        </td>
+                                        <td>${formatCurrency(inv.subtotal)}</td>
+                                        <td>${cgstVal > 0 ? formatCurrency(cgstVal) : "—"}</td>
+                                        <td>${sgstVal > 0 ? formatCurrency(sgstVal) : "—"}</td>
+                                        <td>${igstVal > 0 ? formatCurrency(igstVal) : "—"}</td>
+                                        <td style="text-align:right; font-weight:700;">${formatCurrency(inv.total)}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-top:16px; padding-top:12px; border-top:1px solid #cbd5e1;">
+                                <div style="font-size:0.74rem; color:#475569; max-width:58%;">
+                                    <strong>Declaration:</strong> We declare that this tax invoice shows the actual INR price of goods/services supplied and all GST particulars are accurate under Indian GST Rules.
+                                </div>
+                                <div style="text-align:right; min-width:190px;">
+                                    <div style="font-size:0.82rem; color:#334155;">Taxable: <strong>${formatCurrency(inv.subtotal)}</strong></div>
+                                    <div style="font-size:0.82rem; color:#334155;">Total Tax: <strong>${formatCurrency(inv.tax)}</strong></div>
+                                    <div style="font-size:1.05rem; font-weight:800; color:#059669; margin:4px 0 10px 0;">Grand Total: ${formatCurrency(inv.total)}</div>
+                                    ${sigHtml}
+                                    <div style="font-size:0.72rem; font-weight:600; color:#475569; margin-top:4px;">For ${sellerName}</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="entity-meta-grid" style="margin-bottom:14px;">
-                            <div class="entity-meta-item"><span class="entity-meta-label">Billed To</span><span class="entity-meta-value">${inv.customer}</span></div>
-                            <div class="entity-meta-item"><span class="entity-meta-label">Buyer GSTIN</span><span class="entity-meta-value">${inv.gstin || "N/A"}</span></div>
-                            <div class="entity-meta-item"><span class="entity-meta-label">Payment Gateway</span><span class="entity-meta-value">${inv.gateway}</span></div>
-                            <div class="entity-meta-item"><span class="entity-meta-label">Tax Type</span><span class="entity-meta-value">${inv.taxType}</span></div>
+                    `;
+                } else {
+                    const awbCode = inv.awb || ("NXS" + inv.orderId.replace(/[^0-9]/g, ""));
+                    const isCod = String(inv.gateway || "").toLowerCase().includes("cod") || inv.status === "Pending";
+                    document.getElementById("print-sheet-title").textContent = `4×6 Courier Barcode Label • ${awbCode}`;
+                    document.getElementById("print-sheet-body").innerHTML = `
+                        <div class="print-label-sheet">
+                            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+                                <div>
+                                    <div style="font-size:1.05rem; font-weight:800; color:#0f172a;">${inv.courier || "Delhivery Air"}</div>
+                                    <div style="font-size:0.7rem; color:#475569; font-weight:600;">ROUTING: BOM/400001 &rarr; DEST/${inv.pin || "400001"}</div>
+                                </div>
+                                <div style="border:2px solid #0f172a; padding:4px 8px; text-align:center; font-weight:800; font-size:0.78rem; color:#0f172a;">
+                                    ${isCod ? "COLLECT / DUE" : "PREPAID"}<br>${formatCurrency(inv.total)}
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:10px; border-bottom:1px dashed #94a3b8; padding-bottom:10px;">
+                                <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; color:#64748b;">Deliver To (Customer):</div>
+                                <div style="font-size:1rem; font-weight:800; color:#0f172a;">${inv.customer}</div>
+                                <div style="font-size:0.8rem; color:#334155;">${inv.address || "Verified Delivery Address"}</div>
+                                <div style="font-size:0.82rem; font-weight:700; color:#0f172a; margin-top:2px;">PIN: ${inv.pin || "400001"} &bull; Buyer GSTIN: ${inv.gstin || "B2C"}</div>
+                            </div>
+
+                            <div style="padding:10px 8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; text-align:center; margin-bottom:10px;">
+                                ${NexusMedia.renderBarcodeSvg(awbCode, 280, 56)}
+                                <div style="font-family:monospace; font-size:1rem; font-weight:800; letter-spacing:0.12em; color:#0f172a; margin-top:6px;">${awbCode}</div>
+                                <div style="font-size:0.7rem; color:#475569;">AWB Waybill &bull; Invoice ${inv.id} &bull; Order ${inv.orderId}</div>
+                            </div>
+
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.76rem; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:8px;">
+                                <div><strong>Weight:</strong> ${inv.weight || "2.4 kg"}</div>
+                                <div style="text-align:right;"><strong>Taxable + GST:</strong> ${inv.taxType || "18%"}</div>
+                            </div>
+
+                            <div style="font-size:0.7rem; color:#475569;">
+                                <strong>Return / Shipped From:</strong> ${sellerName}, ${sellerAddress} (GSTIN: ${sellerGstin})
+                            </div>
                         </div>
-                        <div style="display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--color-border); padding-top:12px; font-size:0.875rem;">
-                            <div style="display:flex; justify-content:space-between;"><span>Taxable Value:</span><strong>${formatCurrency(inv.subtotal)}</strong></div>
-                            <div style="display:flex; justify-content:space-between;"><span>${inv.taxType}:</span><strong>${formatCurrency(inv.tax)}</strong></div>
-                            <div style="display:flex; justify-content:space-between; font-size:1.05rem; border-top:1px dashed var(--color-border); padding-top:8px; margin-top:4px;"><span>Grand Total (INR):</span><strong style="color:var(--color-primary-text);">${formatCurrency(inv.total)}</strong></div>
-                        </div>
-                    </div>
-                `;
+                    `;
+                }
+            }
+
+            window.printGstInvoice = (id) => {
+                currentSheetId = id;
+                currentSheetMode = "invoice";
+                renderActivePrintSheet();
+                printModal.classList.add("print-active");
                 openModal("modal-print-sheet");
             };
 
             window.printShippingLabel = (id) => {
-                const inv = invoices.find(x => x.id === id);
-                if (!inv) return;
-                document.getElementById("print-sheet-title").textContent = `4Ã—6 Courier AWB Label â€¢ ${inv.awb}`;
-                document.getElementById("print-sheet-body").innerHTML = `
-                    <div class="print-invoice-sheet" style="max-width:420px; margin:0 auto; border:2px solid var(--color-text-main);">
-                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--color-text-main); padding-bottom:10px; margin-bottom:10px;">
-                            <strong style="font-size:1.05rem;">${inv.courier || "Delhivery Air"}</strong>
-                            <span class="badge badge-info">PREPAID SURFACE/AIR</span>
-                        </div>
-                        <div style="margin-bottom:12px;">
-                            <span class="detail-label">SHIP TO:</span>
-                            <div style="font-weight:700; font-size:1rem;">${inv.customer}</div>
-                            <div style="font-size:0.82rem; color:var(--color-text-muted);">India â€¢ GSTIN: ${inv.gstin || "B2C"}</div>
-                        </div>
-                        <div style="padding:12px; background:var(--color-surface-subtle); border:1px dashed var(--color-border); text-align:center; margin-bottom:12px;">
-                            <div style="font-family:monospace; font-size:1.15rem; font-weight:800; letter-spacing:0.15em;">*${inv.awb || "AWB00000"}*</div>
-                            <div style="font-size:0.74rem; color:var(--color-text-subtle); margin-top:4px;">AWB Tracking Number â€¢ Order ${inv.orderId}</div>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
-                            <span>Weight: 2.4 kg</span>
-                            <span>Value: ${formatCurrency(inv.total)}</span>
-                        </div>
-                    </div>
-                `;
+                currentSheetId = id;
+                currentSheetMode = "label";
+                renderActivePrintSheet();
+                printModal.classList.add("print-active");
                 openModal("modal-print-sheet");
             };
+
+            document.getElementById("sheet-mode-invoice").addEventListener("click", () => {
+                currentSheetMode = "invoice";
+                renderActivePrintSheet();
+            });
+            document.getElementById("sheet-mode-label").addEventListener("click", () => {
+                currentSheetMode = "label";
+                renderActivePrintSheet();
+            });
+            document.getElementById("btn-trigger-print").addEventListener("click", () => {
+                printModal.classList.add("print-active");
+                setTimeout(() => { window.print(); }, 60);
+            });
+            printModal.querySelectorAll("[data-close-modal]").forEach(btn => {
+                btn.addEventListener("click", () => printModal.classList.remove("print-active"));
+            });
 
             window.editInvoice = (id) => {
                 const inv = invoices.find(x => x.id === id);
@@ -411,11 +756,20 @@
                 editingInvId = id;
                 document.getElementById("inv-modal-title").textContent = `Edit Invoice ${inv.id}`;
                 document.getElementById("inv-customer").value = inv.customer;
-                document.getElementById("inv-gstin").value = inv.gstin;
+                document.getElementById("inv-gstin").value = inv.gstin || "";
                 document.getElementById("inv-order").value = inv.orderId;
                 document.getElementById("inv-total").value = inv.total;
-                document.getElementById("inv-courier").value = inv.courier;
+                const rateVal = String(inv.gstRate ?? 18);
+                if (!Array.from(invGstSelect.options).some(o => o.value === rateVal)) {
+                    invGstSelect.insertAdjacentHTML("beforeend", `<option value="${rateVal}">${rateVal}% GST</option>`);
+                }
+                invGstSelect.value = rateVal;
+                document.getElementById("inv-supply-type").value = String(inv.taxType || "").includes("IGST") ? "inter" : "intra";
+                document.getElementById("inv-courier").value = inv.courier || "Delhivery Air";
                 document.getElementById("inv-status").value = inv.status;
+                document.getElementById("inv-pin").value = inv.pin || "400001";
+                document.getElementById("inv-weight").value = inv.weight || "2.0 kg";
+                document.getElementById("inv-address").value = inv.address || "";
                 openModal("modal-invoice");
             };
 
@@ -434,12 +788,13 @@
                 editingInvId = null;
                 document.getElementById("inv-modal-title").textContent = "Generate Tax Invoice";
                 document.getElementById("invoice-form").reset();
+                populateGstSlabSelect();
                 openModal("modal-invoice");
             });
 
             document.getElementById("btn-export-inv-csv").addEventListener("click", () => {
-                const csv = "InvoiceID,OrderID,Customer,GSTIN,TaxableINR,GSTINR,TotalINR,AWB,Status\n" +
-                    invoices.map(i => `"${i.id}","${i.orderId}","${i.customer}","${i.gstin}",${i.subtotal},${i.tax},${i.total},"${i.awb}","${i.status}"`).join("\n");
+                const csv = "InvoiceID,OrderID,Customer,GSTIN,TaxableINR,GSTINR,TotalINR,TaxSlab,AWB,Status\n" +
+                    invoices.map(i => `"${i.id}","${i.orderId}","${i.customer}","${i.gstin}",${i.subtotal},${i.tax},${i.total},"${i.taxType}","${i.awb}","${i.status}"`).join("\n");
                 const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
                 const a = document.createElement("a");
                 a.href = URL.createObjectURL(blob);
@@ -452,31 +807,37 @@
 
             if (searchInput) searchInput.addEventListener("input", renderInvoices);
             if (statusFilter) statusFilter.addEventListener("change", renderInvoices);
-            renderInvoices();
 
             setupFormValidation("#invoice-form", (form) => {
                 const total = parseFloat(document.getElementById("inv-total").value) || 0;
-                const subtotal = Math.round(total / 1.18);
-                const tax = total - subtotal;
+                const gstRate = parseFloat(invGstSelect.value) || 0;
+                const supplyType = document.getElementById("inv-supply-type").value;
+                const { taxable, taxAmt, label } = calculateTaxBreakdown(total, gstRate, supplyType);
+
                 const customer = document.getElementById("inv-customer").value.trim();
                 const gstin = document.getElementById("inv-gstin").value.trim();
                 const orderId = document.getElementById("inv-order").value.trim();
                 const courier = document.getElementById("inv-courier").value;
                 const status = document.getElementById("inv-status").value;
+                const pin = document.getElementById("inv-pin").value.trim() || "400001";
+                const weight = document.getElementById("inv-weight").value.trim() || "2.0 kg";
+                const address = document.getElementById("inv-address").value.trim();
 
                 if (editingInvId) {
                     const existing = invoices.find(x => x.id === editingInvId);
-                    if (existing) Object.assign(existing, { customer, gstin, orderId, subtotal, tax, total, courier, status });
-                    showToast(`Updated ${editingInvId}`, "success");
+                    if (existing) Object.assign(existing, { customer, gstin, orderId, subtotal: taxable, tax: taxAmt, total, gstRate, taxType: label, courier, status, pin, weight, address });
+                    showToast(`Updated ${editingInvId} (${label})`, "success");
                 } else {
+                    const prefix = taxConfig.invoicePrefix || "INV-2026-";
                     invoices.unshift({
-                        id: "INV-2026-" + Math.floor(1007 + Math.random() * 800),
-                        orderId, customer, gstin, subtotal, tax, total,
-                        taxType: "IGST 18%", gateway: "Razorpay UPI",
-                        awb: "SHP-" + Math.floor(10000000 + Math.random() * 89999999),
-                        courier, date: "Today", status
+                        id: prefix + Math.floor(1007 + Math.random() * 800),
+                        orderId, customer, gstin,
+                        subtotal: taxable, tax: taxAmt, total, gstRate,
+                        taxType: label, gateway: "Razorpay UPI",
+                        awb: "NXS-" + Math.floor(10000000 + Math.random() * 89999999),
+                        courier, pin, weight, address, date: "Today", status
                     });
-                    showToast(`Generated new tax invoice for ${customer}`, "success");
+                    showToast(`Generated ${label} tax invoice for ${customer}`, "success");
                 }
                 editingInvId = null;
                 NexusStore.save("invoices", invoices);
@@ -484,6 +845,154 @@
                 closeModal("modal-invoice");
                 form.reset();
             });
+
+            // GST Tax Slabs CRUD
+            window.toggleSlab = (id, checked) => {
+                const s = taxSlabs.find(x => x.id === id);
+                if (!s) return;
+                s.active = checked;
+                NexusStore.save("tax_slabs", taxSlabs);
+                renderTaxSlabs();
+                showToast(`Tax slab "${s.name}" ${checked ? "activated" : "disabled"}`, "info");
+            };
+
+            window.editSlab = (id) => {
+                const s = taxSlabs.find(x => x.id === id);
+                if (!s) return;
+                editingSlabId = id;
+                document.getElementById("slab-modal-title").textContent = `Edit Slab: ${s.name}`;
+                document.getElementById("slab-name").value = s.name;
+                document.getElementById("slab-rate").value = s.rate;
+                document.getElementById("slab-hsn").value = s.hsnGroup;
+                document.getElementById("slab-default").checked = Boolean(s.isDefault);
+                document.getElementById("slab-rate").dispatchEvent(new Event("input"));
+                openModal("modal-tax-slab");
+            };
+
+            window.deleteSlab = (id) => {
+                if (taxSlabs.length <= 1) {
+                    showToast("Keep at least one GST tax slab active", "warning");
+                    return;
+                }
+                const idx = taxSlabs.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const s = taxSlabs[idx];
+                confirmAction("Delete GST Slab", `Delete tax slab "${s.name}" (${s.rate}%)?`, () => {
+                    taxSlabs.splice(idx, 1);
+                    if (s.isDefault && taxSlabs[0]) taxSlabs[0].isDefault = true;
+                    NexusStore.save("tax_slabs", taxSlabs);
+                    renderTaxSlabs();
+                    syncStats();
+                    showToast(`Removed tax slab "${s.name}"`, "success");
+                });
+            };
+
+            document.getElementById("btn-add-tax-slab").addEventListener("click", () => {
+                editingSlabId = null;
+                document.getElementById("slab-modal-title").textContent = "Add GST Tax Slab";
+                document.getElementById("tax-slab-form").reset();
+                document.getElementById("slab-rate").value = 18;
+                document.getElementById("slab-rate").dispatchEvent(new Event("input"));
+                openModal("modal-tax-slab");
+            });
+
+            document.getElementById("slab-rate").addEventListener("input", (e) => {
+                const r = parseFloat(e.target.value) || 0;
+                const half = (r / 2).toFixed(2).replace(/\.00$/, "").replace(/(\.[1-9])0$/, "$1");
+                document.getElementById("slab-split").value = `CGST ${half}% + SGST ${half}% / IGST ${r}%`;
+            });
+
+            setupFormValidation("#tax-slab-form", (form) => {
+                const name = document.getElementById("slab-name").value.trim();
+                const rate = parseFloat(document.getElementById("slab-rate").value) || 0;
+                const hsnGroup = document.getElementById("slab-hsn").value.trim();
+                const isDefault = document.getElementById("slab-default").checked;
+                const half = Number((rate / 2).toFixed(2));
+
+                if (isDefault) taxSlabs.forEach(s => s.isDefault = false);
+
+                if (editingSlabId) {
+                    const existing = taxSlabs.find(x => x.id === editingSlabId);
+                    if (existing) Object.assign(existing, { name, rate, cgst: half, sgst: half, igst: rate, hsnGroup, isDefault });
+                    showToast(`Updated GST slab "${name}" (${rate}%)`, "success");
+                } else {
+                    taxSlabs.push({
+                        id: "TAX-" + Math.floor(10 + Math.random() * 90),
+                        name, rate, cgst: half, sgst: half, igst: rate,
+                        hsnGroup, isDefault, active: true
+                    });
+                    showToast(`Added GST slab "${name}" (${rate}%)`, "success");
+                }
+                editingSlabId = null;
+                NexusStore.save("tax_slabs", taxSlabs);
+                renderTaxSlabs();
+                syncStats();
+                closeModal("modal-tax-slab");
+                form.reset();
+            });
+
+            // Seller Tax Profile & Stamp Upload
+            document.getElementById("tc-legal").value = taxConfig.legalName || SiteConfig.legalEntityName || "";
+            document.getElementById("tc-gstin").value = taxConfig.gstin || SiteConfig.gstin || "";
+            document.getElementById("tc-state").value = taxConfig.stateCode || SiteConfig.stateCode || "27 - Maharashtra";
+            document.getElementById("tc-mode").value = taxConfig.priceMode || SiteConfig.taxMode || "inclusive";
+            document.getElementById("tc-address").value = taxConfig.sellerAddress || "";
+            document.getElementById("tc-sig-preview").src = SiteConfig.signatureImg || "assets/images/product-placeholder.svg";
+
+            document.getElementById("tc-sig-upload-btn").addEventListener("click", () => {
+                document.getElementById("tc-sig-file").click();
+            });
+            document.getElementById("tc-sig-file").addEventListener("change", async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const dataUrl = await NexusMedia.optimizeImageFile(file, { maxWidth: 400 });
+                SiteConfig.signatureImg = dataUrl;
+                document.getElementById("tc-sig-preview").src = dataUrl;
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.signatureImg = dataUrl;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                showToast("Uploaded authorized GST invoice signature", "success");
+            });
+            document.getElementById("tc-sig-reset-btn").addEventListener("click", () => {
+                SiteConfig.signatureImg = "";
+                document.getElementById("tc-sig-preview").src = "assets/images/product-placeholder.svg";
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.signatureImg = "";
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                showToast("Cleared invoice signature image", "info");
+            });
+
+            setupFormValidation("#tax-config-form", () => {
+                taxConfig.legalName = document.getElementById("tc-legal").value.trim();
+                taxConfig.gstin = document.getElementById("tc-gstin").value.trim();
+                taxConfig.stateCode = document.getElementById("tc-state").value.trim();
+                taxConfig.priceMode = document.getElementById("tc-mode").value;
+                taxConfig.sellerAddress = document.getElementById("tc-address").value.trim();
+
+                SiteConfig.legalEntityName = taxConfig.legalName;
+                SiteConfig.gstin = taxConfig.gstin;
+                SiteConfig.stateCode = taxConfig.stateCode;
+                SiteConfig.taxMode = taxConfig.priceMode;
+                NexusStore.save("tax_config", taxConfig);
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    Object.assign(saved, {
+                        legalEntityName: taxConfig.legalName,
+                        gstin: taxConfig.gstin,
+                        stateCode: taxConfig.stateCode,
+                        taxMode: taxConfig.priceMode
+                    });
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                showToast("Saved Seller Tax Profile & Invoice Config", "success");
+            });
+
+            renderTaxSlabs();
+            renderInvoices();
         });
     </script>
 </body>

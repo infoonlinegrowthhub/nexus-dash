@@ -9,7 +9,7 @@ const EditorToolbars = {
         [{ header: 1 }, { header: 2 }, { header: 3 }],
         [{ list: "ordered" }, { list: "bullet" }],
         ["blockquote", "code-block"],
-        ["link", "clean"]
+        ["link", "image", "clean"]
     ],
     compact: [
         ["bold", "italic"],
@@ -30,7 +30,40 @@ function initEditor(selector, options = {}) {
         theme: "snow",
         placeholder: placeholder,
         modules: {
-            toolbar: toolbarConfig
+            toolbar: {
+                container: toolbarConfig,
+                handlers: isCompact ? {} : {
+                    image: () => {
+                        const fileInput = document.createElement("input");
+                        fileInput.type = "file";
+                        fileInput.accept = "image/*";
+                        fileInput.click();
+                        fileInput.addEventListener("change", async () => {
+                            const file = fileInput.files && fileInput.files[0];
+                            if (!file) return;
+                            try {
+                                const imgUrl = (typeof NexusMedia !== "undefined")
+                                    ? await NexusMedia.optimizeImageFile(file, { maxWidth: 1100 })
+                                    : await new Promise((resolve) => {
+                                        const r = new FileReader();
+                                        r.onload = () => resolve(r.result);
+                                        r.readAsDataURL(file);
+                                    });
+                                const range = quill.getSelection(true) || { index: quill.getLength() };
+                                quill.insertEmbed(range.index, "image", imgUrl, "user");
+                                quill.setSelection(range.index + 1);
+                                if (options.hiddenInputId) {
+                                    const hiddenInput = document.getElementById(options.hiddenInputId);
+                                    if (hiddenInput) hiddenInput.value = quill.root.innerHTML;
+                                }
+                                if (typeof showToast === "function") showToast("Embedded uploaded image cleanly", "success");
+                            } catch (err) {
+                                if (typeof showToast === "function") showToast("Failed to embed image", "danger");
+                            }
+                        });
+                    }
+                }
+            }
         }
     });
 

@@ -27,7 +27,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -106,7 +106,8 @@
                 <div class="tab-container card-panel">
                     <!-- Tab Navigation -->
                     <div class="tab-navigation" role="tablist">
-                        <button type="button" class="tab-btn active" data-tab-target="tab-profile" role="tab" aria-selected="true">Profile</button>
+                        <button type="button" class="tab-btn active" data-tab-target="tab-profile" role="tab" aria-selected="true">Profile &amp; Branding</button>
+                        <button type="button" class="tab-btn" data-tab-target="tab-tax" role="tab" aria-selected="false">Tax &amp; GST Slabs</button>
                         <button type="button" class="tab-btn" data-tab-target="tab-security" role="tab" aria-selected="false">Security</button>
                         <button type="button" class="tab-btn" data-tab-target="tab-appearance" role="tab" aria-selected="false">Appearance</button>
                         <button type="button" class="tab-btn" data-tab-target="tab-billing" role="tab" aria-selected="false">Billing</button>
@@ -126,7 +127,21 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="set-contact-email" class="form-label">Support Email</label>
-                                    <input type="email" id="set-contact-email" class="form-input" value="support@example.com" required>
+                                    <input type="email" id="set-contact-email" class="form-input" value="support@nexusdash.in" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Brand Logo (Sidebar &amp; GST Tax Invoices)</label>
+                                    <div class="inline-preview-row">
+                                        <img id="set-logo-preview" src="assets/images/favicon-96.svg" alt="Store Logo preview" class="inline-preview-box">
+                                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                            <input type="file" id="set-logo-file" accept="image/*" hidden>
+                                            <button type="button" class="btn-secondary btn-sm" id="set-logo-upload-btn">
+                                                <i data-lucide="upload" style="width:14px;"></i>
+                                                <span>Upload Logo</span>
+                                            </button>
+                                            <button type="button" class="btn-secondary btn-sm" id="set-logo-reset-btn">Reset</button>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
                                     <button type="submit" class="btn-primary">Save Changes</button>
@@ -166,6 +181,52 @@
                         </div>
                     </div>
 
+                    <!-- 1B. Tax & GST Slabs Configuration Tab -->
+                    <div class="tab-pane" id="tab-tax" role="tabpanel">
+                        <div class="settings-grid-2">
+                            <form id="settings-tax-config-form" novalidate class="settings-stack">
+                                <div class="form-group">
+                                    <label for="set-gstin" class="form-label">Seller Legal GSTIN</label>
+                                    <input type="text" id="set-gstin" class="form-input" value="27AABCU9603R1ZM" required>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="set-state-code" class="form-label">Place of Origin State Code</label>
+                                        <input type="text" id="set-state-code" class="form-input" value="27 - Maharashtra" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="set-tax-mode" class="form-label">Catalog Price Tax Mode</label>
+                                        <select id="set-tax-mode" class="form-select-ctrl">
+                                            <option value="inclusive">GST Inclusive (MRP includes GST)</option>
+                                            <option value="exclusive">GST Exclusive (+GST at checkout)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+                                    <button type="submit" class="btn-primary">Save Tax Config</button>
+                                    <a href="invoices.html?tab=tax-slabs" class="btn-secondary">Manage Custom Tax Slabs &rarr;</a>
+                                </div>
+                            </form>
+
+                            <div class="settings-stack">
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Active GST Slabs Overview</div>
+                                        <div class="settings-row-desc" id="set-slabs-summary">0%, 5%, 12%, 18% (Default), 28%</div>
+                                    </div>
+                                    <span class="badge badge-success">Synced</span>
+                                </div>
+                                <div class="settings-row">
+                                    <div>
+                                        <div class="settings-row-title">Auto CGST+SGST / IGST Split</div>
+                                        <div class="settings-row-desc">Automatically applies intra-state CGST+SGST vs inter-state IGST on A4 invoices</div>
+                                    </div>
+                                    <span class="badge badge-info">Enabled</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 2. Security Tab -->
                     <div class="tab-pane" id="tab-security" role="tabpanel">
                         <div class="settings-grid-2">
@@ -173,14 +234,14 @@
                                 <div class="form-group">
                                     <label for="cur-pass" class="form-label">Current Password</label>
                                     <div class="password-wrapper">
-                                        <input type="password" id="cur-pass" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required minlength="6">
+                                        <input type="password" id="cur-pass" class="form-input" placeholder="••••••••" required minlength="6">
                                         <button type="button" class="password-toggle-btn" aria-label="Show password"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label for="new-pass" class="form-label">New Password</label>
                                     <div class="password-wrapper">
-                                        <input type="password" id="new-pass" class="form-input" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required minlength="8">
+                                        <input type="password" id="new-pass" class="form-input" placeholder="••••••••" required minlength="8">
                                         <button type="button" class="password-toggle-btn" aria-label="Show password"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
                                     </div>
                                 </div>
@@ -318,28 +379,88 @@
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            const taxSlabs = NexusStore.load("tax_slabs", MockTaxSlabsData);
+            const taxConfig = NexusStore.load("tax_config", MockTaxConfig);
+
             document.getElementById("set-app-name").value = SiteConfig.appName;
             document.getElementById("set-subtitle").value = SiteConfig.appSubtitle;
+            document.getElementById("set-contact-email").value = SiteConfig.supportEmail || "support@nexusdash.in";
+            document.getElementById("set-logo-preview").src = SiteConfig.brandLogo || "assets/images/favicon-96.svg";
+            document.getElementById("set-gstin").value = taxConfig.gstin || SiteConfig.gstin;
+            document.getElementById("set-state-code").value = taxConfig.stateCode || SiteConfig.stateCode;
+            document.getElementById("set-tax-mode").value = taxConfig.priceMode || SiteConfig.taxMode || "inclusive";
+            document.getElementById("set-slabs-summary").textContent = taxSlabs.filter(s => s.active !== false).map(s => `${s.rate}%${s.isDefault ? " (Default)" : ""}`).join(", ");
+
+            document.getElementById("set-logo-upload-btn").addEventListener("click", () => {
+                document.getElementById("set-logo-file").click();
+            });
+            document.getElementById("set-logo-file").addEventListener("change", async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const dataUrl = await NexusMedia.optimizeImageFile(file, { maxWidth: 320 });
+                SiteConfig.brandLogo = dataUrl;
+                document.getElementById("set-logo-preview").src = dataUrl;
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.brandLogo = dataUrl;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                populateSiteConfig();
+                showToast("Store brand logo updated across sidebar & invoices", "success");
+            });
+            document.getElementById("set-logo-reset-btn").addEventListener("click", () => {
+                SiteConfig.brandLogo = "";
+                document.getElementById("set-logo-preview").src = "assets/images/favicon-96.svg";
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.brandLogo = "";
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                populateSiteConfig();
+                showToast("Brand logo reset to badge", "info");
+            });
 
             setupFormValidation("#profile-settings-form", () => {
                 const appName = document.getElementById("set-app-name").value.trim();
                 const appSubtitle = document.getElementById("set-subtitle").value.trim();
+                const supportEmail = document.getElementById("set-contact-email").value.trim();
 
                 SiteConfig.appName = appName;
                 SiteConfig.appSubtitle = appSubtitle;
+                SiteConfig.supportEmail = supportEmail;
 
                 try {
                     const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
                     saved.appName = appName;
                     saved.appSubtitle = appSubtitle;
+                    saved.supportEmail = supportEmail;
                     localStorage.setItem("nexus_site_config", JSON.stringify(saved));
                 } catch (e) {}
 
                 populateSiteConfig();
-                showToast("Workspace settings saved & persisted", "success");
+                showToast("Workspace branding saved & persisted", "success");
+            });
+
+            setupFormValidation("#settings-tax-config-form", () => {
+                taxConfig.gstin = document.getElementById("set-gstin").value.trim();
+                taxConfig.stateCode = document.getElementById("set-state-code").value.trim();
+                taxConfig.priceMode = document.getElementById("set-tax-mode").value;
+                SiteConfig.gstin = taxConfig.gstin;
+                SiteConfig.stateCode = taxConfig.stateCode;
+                SiteConfig.taxMode = taxConfig.priceMode;
+                NexusStore.save("tax_config", taxConfig);
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.gstin = taxConfig.gstin;
+                    saved.stateCode = taxConfig.stateCode;
+                    saved.taxMode = taxConfig.taxMode;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (e) {}
+                showToast("GST & Tax configuration saved cleanly", "success");
             });
 
             setupFormValidation("#security-settings-form", (form) => {

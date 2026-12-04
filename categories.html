@@ -26,7 +26,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -169,8 +169,20 @@
                         </div>
                     </div>
                     <div class="form-group" style="margin-top: 12px;">
-                        <label for="cat-image" class="form-label">Category Image URL</label>
-                        <input type="text" id="cat-image" class="form-input" value="assets/images/product-placeholder.svg" required>
+                        <label for="cat-image" class="form-label">Category Image (Upload or URL)</label>
+                        <div class="inline-preview-row">
+                            <img id="cat-img-preview" src="assets/images/product-placeholder.svg" alt="Category thumbnail" class="inline-preview-box">
+                            <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                    <input type="file" id="cat-image-file" accept="image/*" hidden>
+                                    <button type="button" class="btn-secondary btn-sm" id="cat-upload-btn">
+                                        <i data-lucide="upload" style="width:14px;"></i>
+                                        <span>Upload Image</span>
+                                    </button>
+                                </div>
+                                <input type="text" id="cat-image" class="form-input" value="assets/images/product-placeholder.svg" required>
+                            </div>
+                        </div>
                     </div>
                     <div class="form-group" style="margin-top: 12px;">
                         <label for="cat-seo-title" class="form-label">SEO Meta Title</label>
@@ -195,6 +207,7 @@
     <script src="js/toast.js"></script>
     <script src="js/modals.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -270,7 +283,7 @@
                 if (!c) return;
                 openDetailModal({
                     title: c.name,
-                    subtitle: `${c.type} Taxonomy â€¢ /${c.slug}`,
+                    subtitle: `${c.type} Taxonomy • /${c.slug}`,
                     badge: c.active ? "Visible" : "Hidden",
                     badgeClass: c.active ? "badge-success" : "badge-neutral",
                     fields: [
@@ -294,6 +307,7 @@
                 document.getElementById("cat-name").value = c.name;
                 document.getElementById("cat-slug").value = c.slug;
                 document.getElementById("cat-image").value = c.image;
+                document.getElementById("cat-img-preview").src = c.image || "assets/images/product-placeholder.svg";
                 document.getElementById("cat-seo-title").value = c.seoTitle || "";
                 document.getElementById("cat-seo-desc").value = c.seoDesc || "";
                 openModal("modal-category");
@@ -318,6 +332,7 @@
                 document.getElementById("category-form").reset();
                 document.getElementById("cat-parent").value = "Root";
                 document.getElementById("cat-image").value = "assets/images/product-placeholder.svg";
+                document.getElementById("cat-img-preview").src = "assets/images/product-placeholder.svg";
                 openModal("modal-category");
             });
 
@@ -325,6 +340,21 @@
                 if (!editingCatId) {
                     document.getElementById("cat-slug").value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
                 }
+            });
+
+            document.getElementById("cat-image").addEventListener("input", (e) => {
+                document.getElementById("cat-img-preview").src = e.target.value || "assets/images/product-placeholder.svg";
+            });
+            document.getElementById("cat-upload-btn").addEventListener("click", () => {
+                document.getElementById("cat-image-file").click();
+            });
+            document.getElementById("cat-image-file").addEventListener("change", async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const dataUrl = await NexusMedia.optimizeImageFile(file, { maxWidth: 400 });
+                document.getElementById("cat-image").value = dataUrl;
+                document.getElementById("cat-img-preview").src = dataUrl;
+                showToast("Category thumbnail uploaded", "success");
             });
 
             if (searchInput) searchInput.addEventListener("input", renderCategories);

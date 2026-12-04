@@ -26,7 +26,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -95,7 +95,7 @@
                 <section class="page-header" aria-label="Payment Gateways Header">
                     <div>
                         <h1 class="page-header-title">Indian &amp; International Payment Gateways</h1>
-                        <p class="page-header-subtitle">UPI Intent, RuPay, NetBanking, COD, Cards, Live/Sandbox API keys &amp; INR (â‚¹) default currency setup</p>
+                        <p class="page-header-subtitle">UPI Intent, RuPay, NetBanking, COD, Cards, Live/Sandbox API keys &amp; INR (₹) default currency setup</p>
                     </div>
                     <div class="page-header-actions">
                         <button type="button" class="btn-primary" id="btn-open-new-pg">
@@ -115,14 +115,14 @@
                             </div>
                             <select id="pg-region-filter" class="form-select" aria-label="Filter by region">
                                 <option value="all">All Regions (India &amp; Global)</option>
-                                <option value="India">India Gateways (INR â‚¹)</option>
+                                <option value="India">India Gateways (INR ₹)</option>
                                 <option value="International">International Gateways</option>
                             </select>
                             <select id="default-currency-select" class="form-select" aria-label="Default store currency">
-                                <option value="INR">Default Currency: INR (â‚¹)</option>
+                                <option value="INR">Default Currency: INR (₹)</option>
                                 <option value="USD">Default Currency: USD ($)</option>
-                                <option value="EUR">Default Currency: EUR (â‚¬)</option>
-                                <option value="GBP">Default Currency: GBP (Â£)</option>
+                                <option value="EUR">Default Currency: EUR (€)</option>
+                                <option value="GBP">Default Currency: GBP (£)</option>
                             </select>
                         </div>
                     </div>
@@ -284,7 +284,7 @@
                 if (!g) return;
                 openDetailModal({
                     title: g.name,
-                    subtitle: `${g.region} Gateway â€¢ ${g.id}`,
+                    subtitle: `${g.region} Gateway • ${g.id}`,
                     badge: g.mode,
                     badgeClass: g.mode === "Live" ? "badge-success" : "badge-warning",
                     fields: [
@@ -348,7 +348,7 @@
                 } else {
                     gateways.unshift({
                         id: "PG-" + Math.floor(10 + Math.random() * 90),
-                        name, region, methods, currencies: region === "India" ? "INR (â‚¹)" : "USD, EUR, INR",
+                        name, region, methods, currencies: region === "India" ? "INR (₹)" : "USD, EUR, INR",
                         fee, mode, keyId, active: true, description: `Configured ${region} payment gateway supporting ${methods}.`
                     });
                     showToast(`Added ${name}`, "success");

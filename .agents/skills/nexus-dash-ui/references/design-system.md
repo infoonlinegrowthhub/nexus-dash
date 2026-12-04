@@ -69,9 +69,9 @@ Use this specification whenever customizing colors, spacing, typography, charts,
 
 ### Zero-Overflow & Core Web Vitals Rules
 - Every flex or grid container holding tables or `<canvas>` charts MUST maintain `min-width: 0; max-width: 100%;` and grid tracks MUST use `minmax(0, ...)` or `minmax(min(100%, <min>), 1fr)`. Never use bare `1fr` or fixed pixel widths on grid/flex panels.
-- **LCP & Zero CLS (`0.000`)**: Animate only `transform: translate3d(...)` and `opacity` (e.g., `.toast-item`, `.toast-fade-out`); pre-declare `width`/`height` + `fetchpriority="high"` on primary hero images; set `contain: layout paint; will-change: transform;` on `.toast-container` and `.auth-theme-toggle`.
-- **Single-Icon Theme & Notification Badges**: `.theme-icon` uses a single visible `<i data-lucide>` swapped via `setTheme()`. `.btn-badge` inside `.icon-btn` MUST remain strictly positioned top-right as a dot — never grouped with `.sidebar-badge` pill padding.
-- **Print Styling**: `@media print` hides `.sidebar`, `.topbar`, `.page-header`, and modal chrome so `.print-invoice-sheet` prints crisp A4 GST invoices and `4×6` barcode courier labels directly.
+- **LCP & Zero CLS (`0.000`)**: Keep `.brand-title`/`.brand-subtitle` single-line (`white-space: nowrap; text-overflow: ellipsis`), keep `[data-lucide]` pre-allocated dimensions (`16px`–`20px`) + `.chart-wrapper` (`245px`) / `.donut-wrapper` (`205px`) explicit heights, avoid deferring initial above-the-fold KPI HTML hydration past initial frame, animate only `transform: translate3d(...)` and `opacity`, and set `contain: layout paint; will-change: transform;` on `.toast-container` and `.auth-theme-toggle`.
+- **Spacious Media Galleries**: Render product images cleanly with `object-fit: contain` (never cropped), use `.media-dropzone` + `.media-gallery-grid` -> `.media-thumb-card` (`aspect-ratio: 1 / 1`) in main editor columns (`1.7fr`) instead of narrow sidebars.
+- **Print Styling**: `@media print` sets `.app-container, .toast-container, .modal-overlay:not(.print-active) { display: none !important; }` and forces `.modal-overlay.print-active` onto clean `#ffffff` paper so `.print-invoice-sheet` (A4 GST Tax Invoice) and `.print-label-sheet` (`4×6` Thermal SVG Barcode Label) print cleanly with zero dashboard cards leaking.
 
 ---
 

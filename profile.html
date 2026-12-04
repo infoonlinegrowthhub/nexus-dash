@@ -27,7 +27,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -117,10 +117,18 @@
                             <div class="profile-avatar-lg">
                                 <span class="user-initials">AU</span>
                             </div>
-                            <div>
+                            <div style="flex:1; min-width: 180px;">
                                 <h2 class="panel-title" style="font-size: 1.15rem;" id="profile-display-name">Admin User</h2>
                                 <p class="panel-subtitle" id="profile-display-role">Administrator &bull; Primary Workspace Owner</p>
-                                <span class="badge badge-success" style="margin-top: 8px;">Verified Account</span>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; align-items:center;">
+                                    <span class="badge badge-success">Verified</span>
+                                    <input type="file" id="prof-avatar-file" accept="image/*" hidden>
+                                    <button type="button" class="btn-secondary btn-sm" id="prof-avatar-upload-btn">
+                                        <i data-lucide="camera" style="width:13px;"></i>
+                                        <span>Upload Photo</span>
+                                    </button>
+                                    <button type="button" class="btn-secondary btn-sm" id="prof-avatar-reset-btn" title="Revert to initials">Reset</button>
+                                </div>
                             </div>
                         </div>
 
@@ -230,6 +238,7 @@
     <script src="js/menu.js"></script>
     <script src="js/toast.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -238,10 +247,39 @@
                 document.getElementById("prof-email").value = SiteConfig.currentUser.email;
                 document.getElementById("prof-title").value = SiteConfig.currentUser.role;
                 document.getElementById("profile-display-name").textContent = SiteConfig.currentUser.name;
-                document.getElementById("profile-display-role").textContent = `${SiteConfig.currentUser.role} â€¢ Primary Workspace Owner`;
+                document.getElementById("profile-display-role").textContent = `${SiteConfig.currentUser.role} • Primary Workspace Owner`;
                 document.getElementById("profile-summary-email").textContent = SiteConfig.currentUser.email;
             }
             syncProfileDisplay();
+
+            document.getElementById("prof-avatar-upload-btn").addEventListener("click", () => {
+                document.getElementById("prof-avatar-file").click();
+            });
+
+            document.getElementById("prof-avatar-file").addEventListener("change", async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const dataUrl = await NexusMedia.optimizeImageFile(file, { maxWidth: 360 });
+                SiteConfig.currentUser.avatarUrl = dataUrl;
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.currentUser = SiteConfig.currentUser;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                populateSiteConfig();
+                showToast("Profile avatar updated across dashboard", "success");
+            });
+
+            document.getElementById("prof-avatar-reset-btn").addEventListener("click", () => {
+                SiteConfig.currentUser.avatarUrl = "";
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.currentUser = SiteConfig.currentUser;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                populateSiteConfig();
+                showToast("Reverted to crisp initials badge", "info");
+            });
 
             setupFormValidation("#profile-edit-form", () => {
                 const newName = document.getElementById("prof-name").value.trim();
@@ -262,6 +300,35 @@
 
                 populateSiteConfig();
                 syncProfileDisplay();
+
+            document.getElementById("prof-avatar-upload-btn").addEventListener("click", () => {
+                document.getElementById("prof-avatar-file").click();
+            });
+
+            document.getElementById("prof-avatar-file").addEventListener("change", async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const dataUrl = await NexusMedia.optimizeImageFile(file, { maxWidth: 360 });
+                SiteConfig.currentUser.avatarUrl = dataUrl;
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.currentUser = SiteConfig.currentUser;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                populateSiteConfig();
+                showToast("Profile avatar updated across dashboard", "success");
+            });
+
+            document.getElementById("prof-avatar-reset-btn").addEventListener("click", () => {
+                SiteConfig.currentUser.avatarUrl = "";
+                try {
+                    const saved = JSON.parse(localStorage.getItem("nexus_site_config") || "{}");
+                    saved.currentUser = SiteConfig.currentUser;
+                    localStorage.setItem("nexus_site_config", JSON.stringify(saved));
+                } catch (err) {}
+                populateSiteConfig();
+                showToast("Reverted to crisp initials badge", "info");
+            });
                 showToast("Profile updated & saved locally", "success");
             });
         });

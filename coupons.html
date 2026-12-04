@@ -26,7 +26,7 @@
                     <div class="brand-badge">N</div>
                     <div class="brand-details">
                         <span class="brand-title site-brand-title">Nexus Dash</span>
-                        <span class="brand-subtitle site-brand-subtitle">Enterprise Commerce &amp; Ops</span>
+                        <span class="brand-subtitle site-brand-subtitle">Commerce &amp; Ops</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" id="mobile-menu-close-btn" aria-label="Close sidebar">
@@ -120,7 +120,7 @@
                             <select id="cpn-type-filter" class="form-select" aria-label="Filter by discount type">
                                 <option value="all">All Discount Types</option>
                                 <option value="Percentage">Percentage (%)</option>
-                                <option value="Flat INR">Flat INR (â‚¹)</option>
+                                <option value="Flat INR">Flat INR (₹)</option>
                                 <option value="Free Shipping">Free Shipping</option>
                             </select>
                         </div>
@@ -159,7 +159,7 @@
                             <label for="cpn-type" class="form-label">Discount Type</label>
                             <select id="cpn-type" class="form-select-ctrl">
                                 <option value="Percentage">Percentage (%)</option>
-                                <option value="Flat INR">Flat INR (â‚¹)</option>
+                                <option value="Flat INR">Flat INR (₹)</option>
                                 <option value="Free Shipping">Free Shipping</option>
                             </select>
                         </div>
@@ -167,11 +167,11 @@
                     <div class="form-grid-2" style="margin-top: 12px;">
                         <div class="form-group">
                             <label for="cpn-discount" class="form-label">Discount Display Value</label>
-                            <input type="text" id="cpn-discount" class="form-input" placeholder="20% or â‚¹500" required>
+                            <input type="text" id="cpn-discount" class="form-input" placeholder="20% or ₹500" required>
                         </div>
                         <div class="form-group">
-                            <label for="cpn-min" class="form-label">Min Order Value (â‚¹)</label>
-                            <input type="text" id="cpn-min" class="form-input" value="â‚¹999" required>
+                            <label for="cpn-min" class="form-label">Min Order Value (₹)</label>
+                            <input type="text" id="cpn-min" class="form-input" value="₹999" required>
                         </div>
                     </div>
                     <div class="form-grid-2" style="margin-top: 12px;">
@@ -285,7 +285,7 @@
                 if (!c) return;
                 openDetailModal({
                     title: c.code,
-                    subtitle: `${c.type} Offer â€¢ ${c.id}`,
+                    subtitle: `${c.type} Offer • ${c.id}`,
                     badge: c.active ? "Active" : "Paused",
                     badgeClass: c.active ? "badge-success" : "badge-warning",
                     fields: [
@@ -331,7 +331,7 @@
                 document.getElementById("cpn-modal-title").textContent = "Create Promo Coupon";
                 document.getElementById("cpn-submit-btn").textContent = "Create Coupon";
                 document.getElementById("coupon-form").reset();
-                document.getElementById("cpn-min").value = "â‚¹999";
+                document.getElementById("cpn-min").value = "₹999";
                 document.getElementById("cpn-limit").value = 500;
                 document.getElementById("cpn-expiry").value = "31 Dec 2026";
                 openModal("modal-coupon");
@@ -371,7 +371,7 @@
                     coupons.unshift({
                         id: "CPN-" + Math.floor(10 + Math.random() * 90),
                         code, type, discount, value: parseFloat(discount.replace(/[^0-9.]/g, "")) || 0,
-                        minOrder, maxCap: "â‚¹1,000", used: 0, limit, expiry, active: true, desc
+                        minOrder, maxCap: "₹1,000", used: 0, limit, expiry, active: true, desc
                     });
                     showToast(`Created coupon ${code}`, "success");
                 }
